@@ -3,435 +3,231 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Полка Lovesheri</title>
-<meta name="theme-color" content="#f6efdf">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#C1604F">
+<title>Полка Lovesheri</title>
 <style>
   :root{
-    --bg:#f6efdf; --card:#fffdf7; --ink:#4a3b32; --muted:#9a8778;
-    --accent:#c96f5f; --accent-dark:#b85c4e; --line:#eadfce; --ok:#7a9a6d;
+    --bg:#FAF3E7; --card:#FFFDF8; --accent:#C1604F; --accent-soft:#E8B4A5;
+    --text:#4A3B32; --muted:#9A8A7D; --line:#EFE3D2;
   }
-  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
-  body{margin:0; font-family:'Segoe UI',system-ui,sans-serif; background:var(--bg); color:var(--ink)}
-  header{background:linear-gradient(135deg,#f9f2e2,#f3e6cd); padding:14px 16px 10px; border-bottom:1px solid var(--line)}
-  h1{margin:0; font-size:20px; display:flex; align-items:center; gap:8px}
-  h1 .logo{width:30px;height:30px;border-radius:8px;object-fit:cover}
-  .topbtns{display:flex; gap:8px; margin-top:10px}
-  .topbtns button{flex:1}
-  button{font-family:inherit; font-size:14px; border:none; border-radius:12px; padding:10px 14px; background:var(--accent); color:#fff; cursor:pointer}
-  button:active{background:var(--accent-dark)}
-  button.ghost{background:#fff; color:var(--accent); border:1px solid var(--line)}
-  button.small{padding:6px 10px; font-size:13px; border-radius:9px}
-  nav{display:flex; background:var(--card); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:5}
-  nav button{flex:1; background:none; color:var(--muted); border-radius:0; padding:12px 4px; font-size:14px; font-weight:600; border-bottom:2px solid transparent}
-  nav button.act{color:var(--accent); border-bottom-color:var(--accent)}
-  main{padding:12px 12px 90px; max-width:640px; margin:0 auto}
-  .search{width:100%; padding:10px 14px; border-radius:12px; border:1px solid var(--line); background:var(--card); font-size:15px; margin-bottom:10px; color:var(--ink)}
-  .card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:12px; margin-bottom:10px; position:relative}
-  .card h3{margin:0 0 6px; font-size:16px}
-  .row{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
-  .pill{background:#f6ead8; color:#8a6a52; border-radius:20px; padding:3px 10px; font-size:12px}
-  .qty{font-size:15px; font-weight:700; color:var(--accent-dark)}
-  .muted{color:var(--muted); font-size:13px}
-  .photo{width:100%; max-height:170px; object-fit:cover; border-radius:12px; margin-bottom:8px}
-  .thumb{width:56px; height:56px; object-fit:cover; border-radius:10px; flex-shrink:0}
-  .flex{display:flex; gap:10px; align-items:flex-start}
-  .grow{flex:1; min-width:0}
-  .fab{position:fixed; bottom:18px; right:16px; border-radius:26px; padding:14px 20px; font-size:15px; box-shadow:0 4px 14px rgba(184,92,78,.35); z-index:6}
-  form{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px; margin-bottom:12px}
-  label{display:block; font-size:13px; color:var(--muted); margin:10px 0 4px}
-  input,select,textarea{width:100%; padding:10px 12px; border-radius:11px; border:1px solid var(--line); background:#fff; font-size:15px; font-family:inherit; color:var(--ink)}
-  .grid{display:grid; grid-template-columns:1fr 1fr; gap:0 10px}
-  .savebar{display:flex; gap:8px; margin-top:14px}
-  .savebar button{flex:1; padding:12px}
-  .hist{border-left:3px solid var(--accent); padding:8px 12px; background:var(--card); border-radius:0 12px 12px 0; margin-bottom:8px}
-  .hist b{font-size:14px}
-  .hist .muted{margin-top:2px}
-  .empty{text-align:center; color:var(--muted); padding:30px 10px}
-  .hidden{display:none!important}
-  .danger{color:#b3402e; font-size:12px; cursor:pointer; margin-top:6px}
-  .itemrow{display:flex; gap:8px; align-items:center; margin-bottom:8px}
-  .itemrow select{flex:1}
-  .itemrow input{width:90px}
-  .sum{font-weight:700; margin-top:8px}
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  body{margin:0; font-family:'Segoe UI',system-ui,sans-serif; background:var(--bg); color:var(--text);}
+  header{padding:10px 14px 6px; display:flex; align-items:center; gap:10px;}
+  header img{width:44px; height:44px; border-radius:12px; box-shadow:0 1px 4px rgba(74,59,50,.18);}
+  header h1{font-size:20px; margin:0; font-weight:700;}
+  header .top-actions{margin-left:auto; display:flex; gap:8px;}
+  .btn-icon{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:8px 10px; font-size:17px; cursor:pointer;}
+  nav{display:flex; padding:0 14px; gap:4px; border-bottom:2px solid var(--line);}
+  nav button{flex:1; background:none; border:none; padding:10px 4px; font-size:15px; font-weight:600; color:var(--muted); border-bottom:3px solid transparent; cursor:pointer;}
+  nav button.active{color:var(--accent); border-bottom-color:var(--accent);}
+  main{padding:12px 14px 90px;}
+  .search{width:100%; padding:11px 14px; border-radius:14px; border:1px solid var(--line); background:var(--card); font-size:15px; color:var(--text); margin-bottom:12px;}
+  .fab{position:fixed; right:16px; bottom:20px; background:var(--accent); color:#fff; border:none; border-radius:28px; padding:14px 22px; font-size:16px; font-weight:600; box-shadow:0 4px 14px rgba(193,96,79,.4); cursor:pointer;}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:12px 14px; margin-bottom:10px;}
+  .card h3{margin:0 0 4px; font-size:16px;}
+  .card .meta{font-size:13px; color:var(--muted); line-height:1.5;}
+  .card .row{display:flex; align-items:center; gap:8px; margin-top:8px; flex-wrap:wrap;}
+  .chip{font-size:12px; background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:3px 9px; color:var(--text);}
+  .chip.warn{background:#FBEAE7; border-color:#F0C8C0; color:#A6543F;}
+  .link-btn{display:inline-flex; align-items:center; gap:5px; font-size:13px; color:var(--accent); background:#FBEFE9; border:none; border-radius:10px; padding:5px 10px; cursor:pointer; text-decoration:none;}
+  .mini{background:none; border:none; font-size:16px; cursor:pointer; padding:4px; color:var(--muted);}
+  .empty{text-align:center; color:var(--muted); padding:40px 20px; font-size:15px; line-height:1.6;}
+  .overlay{position:fixed; inset:0; background:rgba(74,59,50,.45); display:none; align-items:flex-end; z-index:20;}
+  .overlay.open{display:flex;}
+  .sheet{background:var(--bg); border-radius:20px 20px 0 0; width:100%; max-height:92vh; overflow:auto; padding:16px 16px 26px;}
+  .sheet h2{margin:0 0 12px; font-size:18px;}
+  label{display:block; font-size:13px; color:var(--muted); margin:10px 0 4px;}
+  input,textarea,select{width:100%; padding:11px 12px; border-radius:12px; border:1px solid var(--line); background:var(--card); font-size:15px; color:var(--text);}
+  .btn-main{width:100%; margin-top:16px; background:var(--accent); color:#fff; border:none; border-radius:14px; padding:13px; font-size:16px; font-weight:600; cursor:pointer;}
+  .btn-ghost{width:100%; margin-top:8px; background:none; color:var(--muted); border:none; padding:10px; font-size:14px; cursor:pointer;}
+  .mat-row{display:flex; gap:8px; align-items:center; margin-top:8px;}
+  .mat-row select{flex:2;}
+  .mat-row input{flex:1; min-width:60px;}
+  .mat-row .mini{font-size:20px;}
+  .total-line{margin-top:12px; font-size:15px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 12px; display:flex; justify-content:space-between;}
+  .toast{position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:var(--text); color:#FAF3E7; padding:10px 18px; border-radius:20px; font-size:14px; opacity:0; transition:opacity .3s; pointer-events:none; z-index:50;}
+  .toast.show{opacity:1;}
+  .log-item{display:flex; gap:10px; padding:10px 2px; border-bottom:1px solid var(--line); font-size:14px;}
+  .log-item .d{color:var(--muted); font-size:12px; white-space:nowrap;}
 </style>
 </head>
 <body>
 <header>
-  <h1><img class="logo" src="icon-192.png" alt=""> Полка Lovesheri</h1>
-  <div class="topbtns">
-    <button class="ghost" onclick="exportData()">💾 Копия</button>
-    <button class="ghost" onclick="document.getElementById('importFile').click()">📥 Восстановить</button>
+  <img src="icon-192.png" alt="">
+  <h1>Полка Lovesheri</h1>
+  <div class="top-actions">
+    <button class="btn-icon" onclick="doBackup()" title="Сохранить копию">💾</button>
+    <button class="btn-icon" onclick="document.getElementById('restoreFile').click()" title="Восстановить">📥</button>
+    <input type="file" id="restoreFile" accept=".json" style="display:none" onchange="doRestore(this)">
   </div>
-  <input type="file" id="importFile" accept=".json" class="hidden" onchange="importData(this)">
 </header>
-
 <nav>
-  <button id="tab-stock" class="act" onclick="showTab('stock')">Склад</button>
-  <button id="tab-items" onclick="showTab('items')">Изделия</button>
-  <button id="tab-hist" onclick="showTab('hist')">История</button>
+  <button class="active" data-tab="stock" onclick="setTab('stock')">Склад</button>
+  <button data-tab="products" onclick="setTab('products')">Изделия</button>
+  <button data-tab="log" onclick="setTab('log')">История</button>
 </nav>
-
-<main>
-  <!-- СКЛАД -->
-  <section id="sec-stock">
-    <input class="search" id="search" placeholder="Поиск по названию или составу…" oninput="renderStock()">
-    <div id="stockList"></div>
-  </section>
-
-  <!-- ИЗДЕЛИЯ -->
-  <section id="sec-items" class="hidden">
-    <div id="itemsList"></div>
-  </section>
-
-  <!-- ИСТОРИЯ -->
-  <section id="sec-hist" class="hidden">
-    <div id="histList"></div>
-  </section>
-
-  <!-- ФОРМА МАТЕРИАЛА -->
-  <section id="sec-form" class="hidden">
-    <h2 id="formTitle" style="font-size:18px">Новый материал</h2>
-    <form onsubmit="saveMaterial(event)">
-      <button type="button" class="ghost" style="width:100%" onclick="document.getElementById('ph').click()">📷 Фото</button>
-      <input type="file" id="ph" accept="image/*" class="hidden" onchange="pickPhoto(this)">
-      <img id="phPreview" class="photo hidden">
-      <label>Название *</label><input id="f-name" required>
-      <label>Состав</label><input id="f-comp" placeholder="шерсть, хлопок…">
-      <label>Толщина нити / характеристика</label><input id="f-thick" placeholder="толстая, 3 мм…">
-      <div class="grid">
-        <div><label>Количество *</label><input id="f-qty" type="number" step="0.01" min="0" required></div>
-        <div><label>Единица</label>
-          <select id="f-unit"><option>шт</option><option>моток</option><option>г</option><option>м</option></select>
-        </div>
-        <div><label>Метраж 1 мотка (м)</label><input id="f-len" type="number" step="0.01" min="0"></div>
-        <div><label>Вес 1 мотка (г)</label><input id="f-weight" type="number" step="0.01" min="0"></div>
-      </div>
-      <label>Заплатила за всё количество (₽)</label><input id="f-cost" type="number" step="0.01" min="0">
-      <label>Цена за единицу</label><input id="f-price" readonly placeholder="—">
-      <label>Заметка</label><input id="f-note">
-      <div class="savebar">
-        <button type="button" class="ghost" onclick="hideForm()">Отмена</button>
-        <button type="submit">Сохранить</button>
-      </div>
-    </form>
-  </section>
-
-  <!-- ФОРМА РАСХОДА -->
-  <section id="sec-use" class="hidden">
-    <h2 style="font-size:18px">Расход</h2>
-    <form onsubmit="saveUse(event)">
-      <label>Материал</label><select id="u-mat" required></select>
-      <label>Потратила (количество)</label><input id="u-qty" type="number" step="0.01" min="0.01" required>
-      <label>Дата</label><input id="u-date" type="date">
-      <label>Заметка</label><input id="u-note">
-      <div class="savebar">
-        <button type="button" class="ghost" onclick="hideForm()">Отмена</button>
-        <button type="submit">Списать</button>
-      </div>
-    </form>
-  </section>
-
-  <!-- ФОРМА ИЗДЕЛИЯ -->
-  <section id="sec-itemform" class="hidden">
-    <h2 style="font-size:18px">Новое изделие</h2>
-    <form onsubmit="saveItem(event)">
-      <label>Название изделия *</label><input id="i-name" required>
-      <div id="i-rows"></div>
-      <button type="button" class="ghost" style="width:100%; margin-top:4px" onclick="addRow()">＋ материал</button>
-      <label style="margin-top:12px"><input type="checkbox" id="i-writeoff" checked style="width:auto; margin-right:8px">Списать материалы со склада</label>
-      <div class="sum muted" id="i-sum"></div>
-      <div class="savebar">
-        <button type="button" class="ghost" onclick="hideForm()">Отмена</button>
-        <button type="submit">Сохранить изделие</button>
-      </div>
-    </form>
-  </section>
-</main>
-
-<button class="fab hidden" id="fab" onclick="addClick()">＋ Добавить</button>
-
+<main id="main"></main>
+<button class="fab" id="fab" onclick="openAdd()">+ Добавить</button>
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeSheet()"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
 <script>
-const CACHE_WAY = 'polka-lovesheri-v2';
-let db = JSON.parse(localStorage.getItem(CACHE_WAY) || '{"stock":[],"items":[],"hist":[]}');
-let editingId = null;
-let itemRows = [];
+const KEY='polka_lovesheri_v2';
+let state = load();
+function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {yarns:[],products:[],log:[]}; }catch(e){ return {yarns:[],products:[],log:[]}; } }
+function save(){ localStorage.setItem(KEY, JSON.stringify(state)); }
+function toast(t){ const el=document.getElementById('toast'); el.textContent=t; el.classList.add('show'); setTimeout(()=>el.classList.remove('show'),2200); }
+function setTab(t){ state.tab=t; save(); document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t)); render(); }
+function esc(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function fmt(n){ return (Math.round(n*100)/100).toLocaleString('ru-RU'); }
+let tab = state.tab || 'stock';
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
 
-function save(){ localStorage.setItem(CACHE_WAY, JSON.stringify(db)); }
-
-function showTab(t){
-  for(const s of ['stock','items','hist']) document.getElementById('sec-'+s).classList.add('hidden');
-  document.getElementById('sec-'+t).classList.remove('hidden');
-  for(const b of ['stock','items','hist']) document.getElementById('tab-'+b).classList.toggle('act', b===t);
-  const fab = document.getElementById('fab');
-  fab.classList.remove('hidden');
-  if(t==='stock') renderStock(); if(t==='items') renderItems(); if(t==='hist') renderHist();
-}
-
-function addClick(){
-  const t = document.querySelector('nav .act').id;
-  if(t==='tab-stock') openForm(); else if(t==='tab-items') openItemForm();
-}
-
-/* ---- МАТЕРИАЛЫ ---- */
-function esc(s){ return (s||'').toString().replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
-
-function renderStock(){
-  const q = (document.getElementById('search').value||'').toLowerCase();
-  const list = db.stock.filter(m =>
-    !q || (m.name+' '+(m.comp||'')+' '+(m.note||'')).toLowerCase().includes(q));
-  const el = document.getElementById('stockList');
-  if(!list.length){ el.innerHTML = '<div class="empty">Пока пусто. Нажми «＋ Добавить», чтобы занести первый моток 🧶</div>'; return; }
-  el.innerHTML = list.map(m => `
-    <div class="card">
-      <div class="flex">
-        ${m.photo?`<img class="thumb" src="${m.photo}">`:''}
-        <div class="grow">
-          <h3>${esc(m.name)}</h3>
-          <div class="row">
-            ${m.comp?`<span class="pill">${esc(m.comp)}</span>`:''}
-            ${m.thick?`<span class="pill">${esc(m.thick)}</span>`:''}
-          </div>
-          <div class="qty" style="margin-top:6px">${m.qty} ${esc(m.unit)}</div>
-          <div class="muted">${m.price?m.price+' ₽ за '+esc(m.unit):''}${m.price&&m.note?' · ':''}${esc(m.note||'')}</div>
-          <div class="danger" onclick="delMaterial('${m.id}')">удалить</div>
-        </div>
-      </div>
-    </div>`).join('');
-}
-
-let photoData = null;
-function openForm(m){
-  editingId = m? m.id : null;
-  photoData = m? m.photo : null;
-  document.getElementById('formTitle').textContent = m? 'Редактировать материал' : 'Новый материал';
-  document.getElementById('f-name').value = m? m.name : '';
-  document.getElementById('f-comp').value = m? (m.comp||'') : '';
-  document.getElementById('f-thick').value = m? (m.thick||'') : '';
-  document.getElementById('f-qty').value = m? m.qty : '';
-  document.getElementById('f-unit').value = m? (m.unit||'шт') : 'шт';
-  document.getElementById('f-len').value = m? (m.len||'') : '';
-  document.getElementById('f-weight').value = m? (m.weight||'') : '';
-  document.getElementById('f-cost').value = m? (m.total||'') : '';
-  document.getElementById('f-price').value = m&&m.price? m.price+' ₽' : '';
-  document.getElementById('f-note').value = m? (m.note||'') : '';
-  const prev = document.getElementById('phPreview');
-  if(photoData){ prev.src = photoData; prev.classList.remove('hidden'); } else prev.classList.add('hidden');
-  hideSections(); document.getElementById('sec-form').classList.remove('hidden');
-  document.getElementById('fab').classList.add('hidden');
-  window.scrollTo(0,0);
-}
-function hideForm(){ showTab(document.querySelector('nav .act').id.replace('tab-','')); }
-
-function pickPhoto(inp){
-  const f = inp.files[0]; if(!f) return;
-  const r = new FileReader();
-  r.onload = e => {
-    const img = new Image();
-    img.onload = () => {
-      const max = 800, k = Math.min(1, max/Math.max(img.width, img.height));
-      const c = document.createElement('canvas');
-      c.width = Math.round(img.width*k); c.height = Math.round(img.height*k);
-      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-      photoData = c.toDataURL('image/jpeg',0.7);
-      const prev = document.getElementById('phPreview'); prev.src = photoData; prev.classList.remove('hidden');
-    };
-    img.src = e.target.result;
-  };
-  r.readAsDataURL(f);
-}
-
-document.getElementById('f-cost').addEventListener('input', e => {
-  const qty = parseFloat(document.getElementById('f-qty').value)||0;
-  const cost = parseFloat(e.target.value)||0;
-  document.getElementById('f-price').value = (qty>0 && cost>0) ? (cost/qty).toFixed(2)+' ₽' : '';
-});
-
-function saveMaterial(ev){
-  ev.preventDefault();
-  const qty = parseFloat(document.getElementById('f-qty').value)||0;
-  const cost = parseFloat(document.getElementById('f-cost').value)||0;
-  const rec = {
-    id: editingId || ('m'+Date.now()),
-    name: document.getElementById('f-name').value.trim(),
-    comp: document.getElementById('f-comp').value.trim(),
-    thick: document.getElementById('f-thick').value.trim(),
-    qty: qty,
-    unit: document.getElementById('f-unit').value,
-    len: parseFloat(document.getElementById('f-len').value)||null,
-    weight: parseFloat(document.getElementById('f-weight').value)||null,
-    total: cost||null,
-    price: (qty>0&&cost>0)? +(cost/qty).toFixed(2) : null,
-    note: document.getElementById('f-note').value.trim(),
-    photo: photoData
-  };
-  if(editingId){
-    const i = db.stock.findIndex(x=>x.id===editingId);
-    const old = db.stock[i];
-    db.stock[i] = rec;
-    if(rec.qty>old.qty) addHist('Пополнение', `${rec.name}: +${rec.qty-old.qty} ${rec.unit}`);
-    if(rec.qty<old.qty) addHist('Расход', `${rec.name}: −${old.qty-rec.qty} ${rec.unit}`);
-  } else {
-    db.stock.push(rec);
-    addHist('Поступление', `${rec.name}: ${rec.qty} ${rec.unit}`, cost||null);
+function render(){
+  const m=document.getElementById('main');
+  const q=(document.querySelector('.search')?.value||'').toLowerCase();
+  if(tab==='stock'){
+    let list=state.yarns.filter(y=>!q||y.name.toLowerCase().includes(q)||y.comp.toLowerCase().includes(q));
+    let h=`<input class="search" placeholder="Поиск по названию или составу…" value="${esc(q)}" oninput="render()">`;
+    if(!list.length) h+=`<div class="empty">Пока пусто. Нажми «+ Добавить»,<br>чтобы занести первый моток 🧶</div>`;
+    list.forEach(y=>{
+      h+=`<div class="card"><h3>${esc(y.name)}</h3><div class="meta">${esc(y.comp)||'состав не указан'}${y.weight?' • '+y.weight+' г':''}${y.price?' • '+fmt(y.price)+' ₽':''}</div><div class="row">`;
+      if(y.link) h+=`<a class="link-btn" href="${esc(y.link)}" target="_blank" rel="noopener">🔗 Где покупали</a>`;
+      h+=`<button class="mini" onclick="editYarn('${y.id}')" title="Изменить">✎</button><button class="mini" onclick="delYarn('${y.id}')" title="Удалить">🗑</button></div></div>`;
+    });
+    m.innerHTML=h;
+    document.getElementById('fab').textContent='+ Добавить';
   }
-  save(); hideForm();
-}
-
-function delMaterial(id){
-  if(!confirm('Удалить материал со склада?')) return;
-  const m = db.stock.find(x=>x.id===id);
-  db.stock = db.stock.filter(x=>x.id!==id);
-  addHist('Удаление', m? m.name : '');
-  save(); renderStock();
-}
-
-/* ---- РАСХОД ---- */
-function openUse(matId){
-  if(!db.stock.length){ alert('Сначала добавь материалы на склад'); return; }
-  document.getElementById('u-mat').innerHTML = db.stock.map(m=>`<option value="${m.id}" ${m.id===matId?'selected':''}>${esc(m.name)} (${m.qty} ${esc(m.unit)})</option>`).join('');
-  document.getElementById('u-date').value = new Date().toISOString().slice(0,10);
-  document.getElementById('u-qty').value = ''; document.getElementById('u-note').value = '';
-  hideSections(); document.getElementById('sec-use').classList.remove('hidden');
-  document.getElementById('fab').classList.add('hidden'); window.scrollTo(0,0);
-}
-function saveUse(ev){
-  ev.preventDefault();
-  const id = document.getElementById('u-mat').value;
-  const q = parseFloat(document.getElementById('u-qty').value)||0;
-  const m = db.stock.find(x=>x.id===id);
-  if(!m || q<=0) return;
-  if(q > m.qty){ if(!confirm('На складе только '+m.qty+' '+m.unit+'. Списать всё?')) return; }
-  const real = Math.min(q, m.qty);
-  m.qty = +(m.qty - real).toFixed(2);
-  addHist('Расход', `${m.name}: −${real} ${m.unit}`, real*(m.price||0), document.getElementById('u-date').value, document.getElementById('u-note').value.trim());
-  save(); hideForm();
-}
-
-/* ---- ИЗДЕЛИЯ ---- */
-function openItemForm(){
-  if(!db.stock.length){ alert('Сначала добавь материалы на склад'); return; }
-  itemRows = [];
-  document.getElementById('i-name').value = '';
-  document.getElementById('i-writeoff').checked = true;
-  addRow(); updateSum();
-  hideSections(); document.getElementById('sec-itemform').classList.remove('hidden');
-  document.getElementById('fab').classList.add('hidden'); window.scrollTo(0,0);
-}
-function addRow(){
-  itemRows.push({mat:'', qty:''});
-  renderRows();
-}
-function renderRows(){
-  document.getElementById('i-rows').innerHTML = itemRows.map((r,i)=>`
-    <div class="itemrow">
-      <select onchange="itemRows[${i}].mat=this.value; updateSum()">
-        <option value="">— выбери материал —</option>
-        ${db.stock.map(m=>`<option value="${m.id}" ${r.mat===m.id?'selected':''}>${esc(m.name)} (${m.qty} ${esc(m.unit)})</option>`).join('')}
-      </select>
-      <input type="number" step="0.01" min="0" placeholder="кол-во" value="${r.qty}" oninput="itemRows[${i}].qty=this.value; updateSum()">
-      <button type="button" class="ghost small" onclick="itemRows.splice(${i},1); renderRows()">✕</button>
-    </div>`).join('');
-}
-function updateSum(){
-  let s = 0;
-  for(const r of itemRows){
-    const m = db.stock.find(x=>x.id===r.mat);
-    if(m) s += (parseFloat(r.qty)||0) * (m.price||0);
+  if(tab==='products'){
+    let h=`<input class="search" placeholder="Поиск по изделиям…" value="${esc(q)}" oninput="render()">`;
+    if(!state.products.length) h+=`<div class="empty">Изделий пока нет.<br>Добавь первое — списать материалы<br>и узнать себестоимость 🪡</div>`;
+    state.products.filter(p=>!q||p.name.toLowerCase().includes(q)).forEach(p=>{
+      let mats=(p.mats||[]).map(m=>{const y=state.yarns.find(x=>x.id===m.id); return (y?esc(y.name):'?')+' — '+m.g+' г';}).join('<br>');
+      h+=`<div class="card"><h3>${esc(p.name)}</h3><div class="meta">${mats||'без материалов'}</div><div class="row"><span class="chip">Себестоимость: <b>${fmt(p.cost)} ₽</b></span><button class="mini" onclick="delProduct('${p.id}')">🗑</button></div></div>`;
+    });
+    m.innerHTML=h;
+    document.getElementById('fab').textContent='+ Изделие';
   }
-  document.getElementById('i-sum').textContent = s>0 ? 'Себестоимость: '+s.toFixed(2)+' ₽' : '';
-}
-function saveItem(ev){
-  ev.preventDefault();
-  const name = document.getElementById('i-name').value.trim();
-  const rows = itemRows.filter(r=>r.mat && parseFloat(r.qty)>0);
-  if(!rows.length){ alert('Добавь хотя бы один материал'); return; }
-  const doWo = document.getElementById('i-writeoff').checked;
-  let cost = 0; const parts = [];
-  for(const r of rows){
-    const m = db.stock.find(x=>x.id===r.mat);
-    const q = parseFloat(r.qty);
-    cost += q*(m.price||0);
-    parts.push(`${m.name}: ${q} ${m.unit}`);
-    if(doWo){ m.qty = +(m.qty - Math.min(q,m.qty)).toFixed(2); }
+  if(tab==='log'){
+    let h=`<div class="empty" style="padding:16px 8px">Всё, что происходило на полке</div>`;
+    if(!state.log.length) h+=`<div class="empty">История пока пуста</div>`;
+    state.log.forEach(e=>{ h+=`<div class="log-item"><span class="d">${esc(e.d)}</span><span>${esc(e.t)}</span></div>`; });
+    m.innerHTML=h;
+    document.getElementById('fab').style.display='none';
   }
-  db.items.push({id:'i'+Date.now(), name, parts, cost:+cost.toFixed(2), date:new Date().toISOString().slice(0,10)});
-  addHist('Изделие', `${name} — ${parts.join(', ')}`, cost);
-  save(); hideForm();
+  if(tab!=='log') document.getElementById('fab').style.display='';
 }
-function delItem(id){
-  if(!confirm('Удалить изделие из списка?')) return;
-  db.items = db.items.filter(x=>x.id!==id);
-  save(); renderItems();
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+function now(){ return new Date().toLocaleDateString('ru-RU',{day:'2-digit',month:'2-digit'})+' '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}); }
+function log(t){ state.log.unshift({d:now(),t}); if(state.log.length>200) state.log.pop(); }
+
+function openAdd(){ if(tab==='stock') openYarnForm(); else openProductForm(); }
+function closeSheet(){ document.getElementById('overlay').classList.remove('open'); }
+
+function openYarnForm(id){
+  const y=id?state.yarns.find(v=>v.id===id):{};
+  document.getElementById('sheet').innerHTML=`<h2>${id?'Изменить моток':'Новый моток'}</h2>
+  <label>Название (марка, цвет)</label><input id="f-name" value="${esc(y.name||'')}" placeholder="Например: Ализе Беби, молочный">
+  <label>Состав</label><input id="f-comp" value="${esc(y.comp||'')}" placeholder="Например: 50% шерсть, 50% акрил">
+  <label>Вес, г</label><input id="f-weight" type="number" inputmode="decimal" value="${y.weight||''}" placeholder="100">
+  <label>Цена, ₽</label><input id="f-price" type="number" inputmode="decimal" value="${y.price||''}" placeholder="350">
+  <label>Ссылка, откуда покупали</label><input id="f-link" type="url" inputmode="url" value="${esc(y.link||'')}" placeholder="https://…">
+  <label>Комментарий</label><input id="f-note" value="${esc(y.note||'')}" placeholder="Партия, скидка и т.п.">
+  <button class="btn-main" onclick="saveYarn('${id||''}')">Сохранить</button>
+  <button class="btn-ghost" onclick="closeSheet()">Отмена</button>`;
+  document.getElementById('overlay').classList.add('open');
 }
-function renderItems(){
-  const el = document.getElementById('itemsList');
-  if(!db.items.length){ el.innerHTML = '<div class="empty">Изделий пока нет. Нажми «＋ Добавить» 🧶</div>'; return; }
-  el.innerHTML = db.items.slice().reverse().map(it=>`
-    <div class="card">
-      <div class="flex">
-        <div class="grow">
-          <h3>${esc(it.name)}</h3>
-          <div class="muted">${esc(it.parts.join(', '))}</div>
-          <div class="qty" style="margin-top:6px">Себестоимость: ${it.cost} ₽</div>
-          <div class="muted">${it.date}</div>
-          <div class="danger" onclick="delItem('${it.id}')">удалить</div>
-        </div>
-      </div>
-    </div>`).join('');
+function saveYarn(id){
+  const name=document.getElementById('f-name').value.trim();
+  if(!name){ toast('Напишите название'); return; }
+  const data={name, comp:document.getElementById('f-comp').value.trim(),
+    weight:+document.getElementById('f-weight').value||0,
+    price:+document.getElementById('f-price').value||0,
+    link:document.getElementById('f-link').value.trim(),
+    note:document.getElementById('f-note').value.trim()};
+  if(id){ Object.assign(state.yarns.find(v=>v.id===id), data); log('Изменён моток «'+name+'»'); }
+  else { state.yarns.unshift(Object.assign({id:uid()}, data)); log('Добавлен моток «'+name+'»'); }
+  save(); closeSheet(); render(); toast('Сохранено 🧶');
+}
+function delYarn(id){
+  const y=state.yarns.find(v=>v.id===id);
+  if(confirm('Удалить моток «'+y.name+'» со склада?')){ state.yarns=state.yarns.filter(v=>v.id!==id); log('Удалён моток «'+y.name+'»'); save(); render(); }
+}
+function editYarn(id){ openYarnForm(id); }
+
+function openProductForm(){
+  if(!state.yarns.length){ toast('Сначала добавьте мотки на склад'); return; }
+  let opts=state.yarns.map(y=>`<option value="${y.id}">${esc(y.name)}</option>`).join('');
+  document.getElementById('sheet').innerHTML=`<h2>Новое изделие</h2>
+  <label>Название</label><input id="p-name" placeholder="Например: шарф Гарри Поттер">
+  <label>Материалы</label><div id="mats"></div>
+  <button class="btn-ghost" onclick="addMat()">+ добавить материал</button>
+  <div class="total-line"><span>Себестоимость</span><b id="p-cost">0 ₽</b></div>
+  <button class="btn-main" onclick="saveProduct()">Сохранить и списать</button>
+  <button class="btn-ghost" onclick="closeSheet()">Отмена</button>`;
+  addMat();
+  document.getElementById('overlay').classList.add('open');
+}
+function addMat(){
+  const d=document.createElement('div'); d.className='mat-row';
+  d.innerHTML=`<select onchange="calcCost()">${state.yarns.map(y=>`<option value="${y.id}">${esc(y.name)}</option>`).join('')}</select>
+  <input type="number" inputmode="decimal" placeholder="г" oninput="calcCost()"><button class="mini" onclick="this.parentNode.remove();calcCost()">✕</button>`;
+  document.getElementById('mats').appendChild(d); calcCost();
+}
+function calcCost(){
+  let total=0;
+  document.querySelectorAll('.mat-row').forEach(r=>{
+    const id=r.querySelector('select').value, g=+r.querySelector('input').value||0;
+    const y=state.yarns.find(v=>v.id===id);
+    if(y) total+=(y.weight? (y.price/y.weight)*g : 0);
+  });
+  document.getElementById('p-cost').textContent=fmt(total)+' ₽';
+}
+function saveProduct(){
+  const name=document.getElementById('p-name').value.trim();
+  if(!name){ toast('Напишите название изделия'); return; }
+  const mats=[]; let cost=0;
+  document.querySelectorAll('.mat-row').forEach(r=>{
+    const id=r.querySelector('select').value, g=+r.querySelector('input').value||0;
+    const y=state.yarns.find(v=>v.id===id);
+    if(y&&g>0){ mats.push({id,g}); cost+=(y.weight? (y.price/y.weight)*g : 0); y.weight=Math.max(0,y.weight-g); }
+  });
+  if(!mats.length){ toast('Добавьте хотя бы один материал'); return; }
+  state.products.unshift({id:uid(),name,mats,cost});
+  log('Изделие «'+name+'» — списано, себестоимость '+fmt(cost)+' ₽');
+  save(); closeSheet(); setTab('products'); toast('Изделие записано ✂️');
+}
+function delProduct(id){
+  const p=state.products.find(v=>v.id===id);
+  if(confirm('Удалить изделие «'+p.name+'»? Списанные материалы не вернутся.')){
+    state.products=state.products.filter(v=>v.id!==id); log('Удалено изделие «'+p.name+'»'); save(); render();
+  }
 }
 
-/* ---- ИСТОРИЯ ---- */
-function addHist(type, text, sum, date, note){
-  db.hist.push({type, text, sum: sum? +(+sum).toFixed(2):null, date: date||new Date().toISOString().slice(0,10), note: note||''});
-  if(db.hist.length>500) db.hist = db.hist.slice(-500);
+function doBackup(){
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download='polka-lovesheri-'+new Date().toISOString().slice(0,10)+'.json'; a.click();
+  toast('Копия сохранена 💾');
 }
-function renderHist(){
-  const el = document.getElementById('histList');
-  if(!db.hist.length){ el.innerHTML = '<div class="empty">История пока пуста</div>'; return; }
-  el.innerHTML = db.hist.slice().reverse().map(h=>`
-    <div class="hist">
-      <b>${esc(h.type)}</b> <span class="muted">· ${h.date}</span>
-      ${h.sum?` <b style="float:right">${h.sum} ₽</b>`:''}
-      <div class="muted">${esc(h.text)}${h.note?' · '+esc(h.note):''}</div>
-    </div>`).join('');
-}
-
-function hideSections(){
-  for(const s of ['stock','items','hist','form','use','itemform'])
-    document.getElementById('sec-'+s).classList.add('hidden');
-}
-
-/* ---- КОПИЯ / ВОССТАНОВЛЕНИЕ ---- */
-function exportData(){
-  const blob = new Blob([JSON.stringify(db)], {type:'application/json'});
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'polka-lovesheri-' + new Date().toISOString().slice(0,10) + '.json';
-  a.click();
-}
-function importData(inp){
-  const f = inp.files[0]; if(!f) return;
-  const r = new FileReader();
-  r.onload = e => {
+function doRestore(inp){
+  const f=inp.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=()=>{
     try{
-      const d = JSON.parse(e.target.result);
-      db = {
-        stock: d.stock||d.materials||[],
-        items: d.items||d.products||[],
-        hist: d.hist||d.history||[]
-      };
-      save(); showTab('stock'); alert('Склад восстановлен: материалов — '+db.stock.length);
-    }catch(err){ alert('Не получилось прочитать копию 😕'); }
+      const d=JSON.parse(r.result);
+      if(!d.yarns) throw 0;
+      state={yarns:d.yarns||[],products:d.products||[],log:d.log||[],tab:'stock'};
+      save(); render(); toast('Склад восстановлен 📥');
+    }catch(e){ toast('Не удалось прочитать копию'); }
+    inp.value='';
   };
   r.readAsText(f);
-  inp.value = '';
 }
 
-showTab('stock');
-if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+render();
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>
