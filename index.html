@@ -3,329 +3,334 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#f7efe1">
+<meta name="theme-color" content="#F7F0DF">
 <title>Полка Lovesheri</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <style>
 :root{
-  --bg:#f7efe1; --card:#fffdf8; --ink:#4a3b2f; --soft:#8a7a68;
-  --accent:#b9604a; --accent-soft:#e8c9b8; --line:#e9dcc7; --chip:#f3e8d6;
+  --bg:#F7F0DF; --card:#FFFBF2; --ink:#4A3A32; --soft:#8A7568;
+  --accent:#C96A63; --accent-dark:#A94F48; --line:#E8DCC8;
 }
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;
-  min-height:100vh;padding-bottom:110px}
-header{padding:14px 16px 10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-header img{width:40px;height:40px;border-radius:12px;object-fit:cover}
-h1{font-size:22px;font-weight:600;letter-spacing:.3px;flex:1}
-.hbtns{display:flex;gap:8px}
-.hbtn{background:var(--card);border:1.5px solid var(--accent-soft);color:var(--accent);
-  border-radius:14px;padding:9px 13px;font-family:inherit;font-size:14px;font-weight:600;
-  display:flex;align-items:center;gap:6px}
-.hbtn:active{background:var(--chip)}
-nav{display:flex;border-bottom:2px solid var(--line);padding:0 8px;position:sticky;top:0;
-  background:var(--bg);z-index:5}
-nav button{flex:1;background:none;border:none;color:var(--soft);font-family:inherit;
-  font-size:16px;padding:12px 4px;border-bottom:3px solid transparent;font-weight:600}
-nav button.on{color:var(--accent);border-bottom-color:var(--accent)}
-main{padding:14px 14px 0}
-#search{width:100%;padding:13px 16px;border:1.5px solid var(--line);border-radius:16px;
-  background:var(--card);font-family:inherit;font-size:16px;color:var(--ink);outline:none}
-#search:focus{border-color:var(--accent-soft)}
-.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;
-  padding:12px;margin-top:12px;display:flex;gap:12px}
-.thumb{width:86px;height:86px;border-radius:14px;object-fit:cover;flex-shrink:0;
-  border:1px solid var(--line);background:var(--chip)}
-.thumbph{width:86px;height:86px;border-radius:14px;flex-shrink:0;display:flex;
-  align-items:center;justify-content:center;background:var(--chip);border:1px solid var(--line)}
-.cinfo{flex:1;min-width:0}
-.cname{font-size:17px;font-weight:600;margin-bottom:4px}
-.chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:5px}
-.chip{background:var(--chip);border-radius:8px;padding:2px 8px;font-size:12.5px;color:var(--soft)}
-.cnums{font-size:13.5px;color:var(--ink);line-height:1.45}
-.cnote{font-size:13px;color:var(--soft);font-style:italic;margin-top:3px}
-.cbtns{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;align-items:center}
-.cbtn{background:var(--chip);border:none;border-radius:10px;padding:6px 11px;
-  font-family:inherit;font-size:13px;color:var(--ink)}
-.cbtn.del{color:var(--accent)}
-.cbtn:active{background:var(--accent-soft)}
-.empty{text-align:center;color:var(--soft);padding:60px 20px;font-size:16px;line-height:1.6}
-.fab{position:fixed;right:18px;bottom:22px;background:var(--accent);color:#fff;border:none;
-  border-radius:26px;padding:15px 22px;font-family:inherit;font-size:17px;font-weight:600;
-  box-shadow:0 6px 16px rgba(185,96,74,.35)}
-.hidden{display:none!important}
-/* modal */
-.mask{position:fixed;inset:0;background:rgba(74,59,47,.45);z-index:20;display:flex;
-  align-items:flex-end;justify-content:center}
-.modal{background:var(--bg);width:100%;max-width:520px;max-height:92vh;overflow-y:auto;
-  border-radius:24px 24px 0 0;padding:18px 16px 30px}
-.modal h2{font-size:19px;margin-bottom:14px;text-align:center}
-.fld{margin-bottom:11px}
-.fld label{display:block;font-size:13.5px;color:var(--soft);margin-bottom:4px}
-.fld input,.fld select,.fld textarea{width:100%;padding:11px 13px;border:1.5px solid var(--line);
-  border-radius:12px;background:var(--card);font-family:inherit;font-size:15.5px;color:var(--ink);outline:none}
-.fld textarea{resize:vertical;min-height:54px}
-.row2{display:flex;gap:9px}
-.row2 .fld{flex:1}
-.photozone{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-.photozone .prev{width:74px;height:74px;border-radius:14px;object-fit:cover;border:1px solid var(--line)}
-.photozone .prevph{width:74px;height:74px;border-radius:14px;background:var(--chip);
-  border:1px solid var(--line);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.pbtns{display:flex;flex-direction:column;gap:6px}
-.pbtns button{background:var(--card);border:1.5px solid var(--accent-soft);color:var(--accent);
-  border-radius:10px;padding:8px 12px;font-family:inherit;font-size:13.5px}
-.savebtn{width:100%;background:var(--accent);color:#fff;border:none;border-radius:16px;
-  padding:14px;font-family:inherit;font-size:17px;font-weight:600;margin-top:6px}
-/* изделия */
-.pcard{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:13px;margin-top:12px}
-.pname{font-size:17px;font-weight:600}
-.pcost{color:var(--accent);font-weight:600}
-.pline{font-size:13.5px;color:var(--soft);margin-top:3px}
-/* история */
-.hrow{background:var(--card);border:1.5px solid var(--line);border-radius:14px;
-  padding:10px 13px;margin-top:9px;font-size:14px}
-.hdate{font-size:12px;color:var(--soft)}
-/* toast */
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;background:var(--ink);
-  color:#fff;padding:10px 18px;border-radius:14px;font-size:14px;z-index:50;opacity:0;
-  transition:opacity .3s;pointer-events:none}
-#toast.show{opacity:1}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+body{margin:0; font-family:'Segoe UI',system-ui,sans-serif; background:var(--bg); color:var(--ink)}
+header{background:linear-gradient(180deg,#F3E8D2,#F7F0DF); padding:14px 16px 10px; position:sticky; top:0; z-index:10; box-shadow:0 1px 0 var(--line)}
+.hrow{display:flex; align-items:center; gap:10px}
+.logo{width:42px; height:42px; border-radius:12px; object-fit:cover; box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{font-size:22px; margin:0; letter-spacing:.2px}
+.hbtns{display:flex; gap:8px; margin-top:10px}
+.hbtn{flex:1; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:9px 6px; font-size:13.5px; color:var(--ink); text-align:center; cursor:pointer}
+nav{display:flex; background:var(--card); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:9}
+nav button{flex:1; padding:12px 4px; border:none; background:none; font-size:14.5px; color:var(--soft); border-bottom:3px solid transparent; font-weight:600}
+nav button.on{color:var(--accent-dark); border-bottom-color:var(--accent)}
+main{padding:14px 14px 90px; max-width:720px; margin:0 auto}
+.search{width:100%; padding:12px 14px; border-radius:14px; border:1px solid var(--line); background:var(--card); font-size:15px; color:var(--ink); outline:none}
+.fab{position:fixed; right:18px; bottom:22px; background:var(--accent); color:#fff; border:none; border-radius:28px; padding:15px 22px; font-size:16px; font-weight:600; box-shadow:0 4px 14px rgba(169,79,72,.35); cursor:pointer; z-index:20}
+.fab:active{transform:scale(.97)}
+.card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:12px; margin-bottom:12px; display:flex; gap:12px; align-items:flex-start}
+.thumb{width:72px; height:72px; border-radius:12px; object-fit:cover; flex-shrink:0; background:#F9F1E0}
+.thumb.ph{display:flex; align-items:center; justify-content:center}
+.thumb.ph svg{width:100%; height:100%}
+.cbody{flex:1; min-width:0}
+.cname{font-weight:700; font-size:16px}
+.csub{font-size:13px; color:var(--soft); margin-top:2px}
+.cqty{display:inline-block; margin-top:6px; background:#F3E8D2; color:var(--accent-dark); border-radius:10px; padding:3px 9px; font-size:13px; font-weight:600}
+.cacts{display:flex; gap:6px; margin-top:8px; flex-wrap:wrap}
+.cbtn{border:1px solid var(--line); background:#FDF7EA; border-radius:10px; padding:5px 10px; font-size:13px; color:var(--ink); cursor:pointer; text-decoration:none}
+.empty{text-align:center; color:var(--soft); padding:50px 20px; font-size:15px; line-height:1.6}
+.overlay{position:fixed; inset:0; background:rgba(74,58,50,.45); z-index:30; display:none; align-items:flex-end; justify-content:center}
+.overlay.show{display:flex}
+.sheet{background:var(--bg); width:100%; max-width:720px; max-height:92vh; overflow-y:auto; border-radius:22px 22px 0 0; padding:18px 16px 30px}
+.sheet h2{margin:0 0 14px; font-size:19px}
+label{display:block; font-size:13px; color:var(--soft); margin:12px 0 4px; font-weight:600}
+input[type=text],input[type=number],input[type=url],textarea,select{width:100%; padding:11px 12px; border-radius:12px; border:1px solid var(--line); background:var(--card); font-size:15px; color:var(--ink); outline:none; font-family:inherit}
+textarea{min-height:70px; resize:vertical}
+.row2{display:flex; gap:10px}
+.row2>div{flex:1}
+.photoPick{display:flex; align-items:center; gap:12px}
+.photoPrev{width:64px; height:64px; border-radius:12px; object-fit:cover; background:#F9F1E0}
+.photoPh{width:64px; height:64px; border-radius:12px; background:#F9F1E0; display:flex; align-items:center; justify-content:center}
+.pbtn{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 14px; font-size:14px; color:var(--ink); cursor:pointer}
+.primary{width:100%; margin-top:18px; background:var(--accent); color:#fff; border:none; border-radius:14px; padding:14px; font-size:16px; font-weight:600; cursor:pointer}
+.secondary{width:100%; margin-top:10px; background:var(--card); color:var(--accent-dark); border:1px solid var(--line); border-radius:14px; padding:12px; font-size:15px; font-weight:600; cursor:pointer}
+.hrow-item{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:11px 14px; margin-bottom:10px; font-size:14px}
+.hdate{color:var(--soft); font-size:12px; margin-top:3px}
+.sect{font-size:13px; color:var(--soft); font-weight:700; margin:16px 0 6px; text-transform:uppercase; letter-spacing:.5px}
+.total{background:#F3E8D2; border-radius:14px; padding:12px 14px; font-size:15px; display:flex; justify-content:space-between; margin-top:10px}
+.total b{color:var(--accent-dark)}
 </style>
 </head>
 <body>
 <header>
-  <img src="icon-192.png" alt="">
-  <h1>Полка Lovesheri</h1>
-  <div class="hbtns">
-    <button class="hbtn" onclick="doBackup()">💾 Копия</button>
-    <button class="hbtn" onclick="document.getElementById('impfile').click()">📥 Восстановить</button>
+  <div class="hrow">
+    <img class="logo" src="icon-192.png" alt="">
+    <h1>Полка Lovesheri</h1>
   </div>
-  <input type="file" id="impfile" accept=".json,application/json" class="hidden" onchange="doRestore(this)">
+  <div class="hbtns">
+    <button class="hbtn" onclick="backup()">💾 Копия</button>
+    <button class="hbtn" onclick="document.getElementById('restoreFile').click()">📥 Восстановить</button>
+    <input type="file" id="restoreFile" accept=".json" style="display:none" onchange="restore(event)">
+  </div>
 </header>
 <nav>
-  <button id="tab-st" class="on" onclick="showTab('st')">Склад</button>
-  <button id="tab-pr" onclick="showTab('pr')">Изделия</button>
-  <button id="tab-hi" onclick="showTab('hi')">История</button>
+  <button class="on" id="tabShelf" onclick="switchTab('shelf')">Склад</button>
+  <button id="tabMakes" onclick="switchTab('makes')">Изделия</button>
+  <button id="tabHist" onclick="switchTab('hist')">История</button>
 </nav>
-<main>
-  <section id="sec-st">
-    <input id="search" type="search" placeholder="Поиск по названию или материалу…" oninput="renderStock()">
-    <div id="stocklist"></div>
-  </section>
-  <section id="sec-pr" class="hidden">
-    <div id="prodlist"></div>
-  </section>
-  <section id="sec-hi" class="hidden">
-    <div id="histlist"></div>
-  </section>
-</main>
-<button class="fab" id="fab" onclick="fabClick()">+ Добавить</button>
-<div class="mask hidden" id="mask">
-  <div class="modal" id="modal"></div>
+<main id="main"></main>
+<button class="fab" onclick="openForm()">+ Положить на полку</button>
+
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeForm()">
+  <div class="sheet" id="sheet"></div>
 </div>
-<div id="toast"></div>
 
 <script>
-const UNITS=["моток","бобина","г","кг","шт","мл","лист","набор"];
-const YARN_SVG='<svg viewBox="0 0 60 60" width="52" height="52"><circle cx="30" cy="30" r="22" fill="#d98f7f"/><circle cx="30" cy="30" r="22" fill="none" stroke="#b9604a" stroke-width="2"/><path d="M10 26 C 22 20, 40 20, 50 27 M10 33 C 22 27, 40 27, 50 34 M13 40 C 24 34, 38 34, 46 40 M16 45 C 26 41, 34 41, 42 45" fill="none" stroke="#b9604a" stroke-width="2" stroke-linecap="round"/><path d="M46 40 C 52 44, 54 48, 53 52" fill="none" stroke="#b9604a" stroke-width="2.4" stroke-linecap="round"/></svg>';
-let DB={items:[],products:[],hist:[],seq:1};
-let curTab='st';
-function load(){try{const r=localStorage.getItem('polkaLovesheri');if(r)DB=Object.assign(DB,JSON.parse(r));}catch(e){}}
-function save(){localStorage.setItem('polkaLovesheri',JSON.stringify(DB));}
-function esc(s){return (s||'').toString().replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
-function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2200);}
-function fmtDate(ts){const d=new Date(ts);return d.toLocaleDateString('ru-RU')+' '+d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});}
-function addHist(text){DB.hist.unshift({t:Date.now(),text});DB.hist=DB.hist.slice(0,300);}
+const UNITS = ['моток','бобина','г','кг','шт','мл','лист','набор'];
+const YARN_SVG = `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="58" fill="#F9F1E0"/><g><circle cx="59" cy="60" r="28" fill="#C96A63"/><path d="M33 52 C42 45 78 44 86 53" stroke="#A94F48" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M31.5 61 C43 53 77 53 87 63" stroke="#A94F48" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M33.5 71 C45 63 75 63 84.5 73" stroke="#A94F48" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M41 81 C50 75 70 75 77 81" stroke="#A94F48" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M86 74 C 97 70 103 82 95 92 C 88 99 78 96 80 89" stroke="#C96A63" stroke-width="4.5" fill="none" stroke-linecap="round"/></g></svg>`;
 
-/* нормализация старых копий: состав -> материал */
-function normItem(it){
-  return {id:it.id||DB.seq++,name:it.name||'',material:it.material||it.sostav||'',
-    color:it.color||'',thick:it.thick||it.tolshina||'',qty:it.qty||0,unit:it.unit||'шт',
-    meters:it.meters||'',weight:it.weight||'',price:it.price||0,link:it.link||'',
-    note:it.note||'',photo:it.photo||''};
-}
-load();DB.items=(DB.items||[]).map(normItem);
+let items = JSON.parse(localStorage.getItem('polka_items')||'[]');
+let makes = JSON.parse(localStorage.getItem('polka_makes')||'[]');
+let hist  = JSON.parse(localStorage.getItem('polka_hist')||'[]');
+let tab = 'shelf';
+let editId = null;
 
-function showTab(t){
-  curTab=t;
-  ['st','pr','hi'].forEach(x=>{document.getElementById('sec-'+x).classList.toggle('hidden',x!==t);
-    document.getElementById('tab-'+x).classList.toggle('on',x===t);});
-  document.getElementById('fab').textContent=t==='st'?'+ Добавить':'+ Изделие';
+function save(){ localStorage.setItem('polka_items', JSON.stringify(items));
+  localStorage.setItem('polka_makes', JSON.stringify(makes));
+  localStorage.setItem('polka_hist', JSON.stringify(hist)); }
+function log(text){ hist.unshift({d:new Date().toISOString(), t:text}); hist = hist.slice(0,300); }
+function esc(s){ return (s||'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function fmt(n){ if(n===undefined||n===null||n==='') return ''; const v=Number(n); return isNaN(v)? String(n) : (Math.round(v*100)/100).toString().replace('.',','); }
+
+function switchTab(t){ tab=t;
+  document.getElementById('tabShelf').classList.toggle('on', t==='shelf');
+  document.getElementById('tabMakes').classList.toggle('on', t==='makes');
+  document.getElementById('tabHist').classList.toggle('on', t==='hist');
   render();
 }
-function render(){renderStock();renderProds();renderHist();}
-function fabClick(){if(curTab==='pr')openProdForm();else openForm();}
 
-/* --- склад --- */
-function renderStock(){
-  const q=(document.getElementById('search').value||'').toLowerCase();
-  const list=DB.items.filter(i=>!q||(i.name+' '+i.material+' '+i.color).toLowerCase().includes(q));
-  const el=document.getElementById('stocklist');
-  if(!list.length){el.innerHTML='<div class="empty">'+(q?'Ничего не нашлось 🤷':'Пока пусто. Нажми «+ Добавить»,<br>чтобы занести первый моток 🧶')+'</div>';return;}
-  el.innerHTML=list.map(it=>{
-    const photo=it.photo?'<img class="thumb" src="'+it.photo+'">':'<div class="thumbph">'+YARN_SVG+'</div>';
-    const chips=[it.material?'🧵 '+esc(it.material):'',it.color?'🎨 '+esc(it.color):'',it.thick?'📏 '+esc(it.thick):''].filter(Boolean)
-      .map(c=>'<span class="chip">'+c+'</span>').join('');
-    let nums=[];
-    if(it.meters)nums.push(it.meters+' м');
-    if(it.weight)nums.push(it.weight+' г');
-    nums.push(Number(it.qty).toLocaleString('ru-RU')+' '+esc(it.unit));
-    if(it.price)nums.push(Number(it.price).toLocaleString('ru-RU')+' ₽');
-    return '<div class="card">'+photo+
-      '<div class="cinfo"><div class="cname">'+esc(it.name)+'</div>'+
-      (chips?'<div class="chips">'+chips+'</div>':'')+
-      '<div class="cnums">'+nums.join(' · ')+'</div>'+
-      (it.note?'<div class="cnote">'+esc(it.note)+'</div>':'')+
-      '<div class="cbtns">'+
-      (it.link?'<button class="cbtn" onclick="openLink('+it.id+')">🔗 Где покупали</button>':'')+
-      '<button class="cbtn" onclick="editItem('+it.id+')">✎</button>'+
-      '<button class="cbtn del" onclick="delItem('+it.id+')">🗑</button>'+
-      '</div></div></div>';
+function placeholder(){ return '<div class="thumb ph">'+YARN_SVG+'</div>'; }
+
+function render(){
+  const m = document.getElementById('main');
+  if(tab==='shelf') m.innerHTML = renderShelf();
+  if(tab==='makes') m.innerHTML = renderMakes();
+  if(tab==='hist')  m.innerHTML = renderHist();
+}
+
+function renderShelf(){
+  const q = (document.getElementById('q_'+tab) ? '' : '');
+  let html = '<input class="search" id="searchBox" placeholder="Поиск по названию или материалу…" oninput="renderShelfList()" value="'+esc(window._q||'')+'">';
+  html += '<div id="shelfList">' + shelfList(window._q||'') + '</div>';
+  return html;
+}
+function shelfList(q){
+  const query = (q||'').trim().toLowerCase();
+  const list = items.filter(i=> !query || (i.name+' '+(i.material||'')+' '+(i.color||'')).toLowerCase().includes(query));
+  if(!items.length) return '<div class="empty">Пока пусто.<br>Нажми «+ Положить на полку»,<br>чтобы занести первый моток 🧶</div>';
+  if(!list.length) return '<div class="empty">Ничего не нашлось 🔍</div>';
+  return list.map(i=>{
+    const qty = fmt(i.qty)+' '+(i.unit||'');
+    const sub = [i.material, i.color, i.thickness].filter(Boolean).map(esc).join(' · ');
+    let acts = '';
+    if(i.link) acts += '<a class="cbtn" href="'+esc(i.link)+'" target="_blank" rel="noopener">🔗 Где покупали</a>';
+    acts += '<button class="cbtn" onclick="openForm(\''+i.id+'\')">✎ Изменить</button>';
+    acts += '<button class="cbtn" onclick="delItem(\''+i.id+'\')">✕</button>';
+    return '<div class="card">'+(i.photo? '<img class="thumb" src="'+i.photo+'">' : placeholder())+
+      '<div class="cbody"><div class="cname">'+esc(i.name)+'</div>'+
+      (sub? '<div class="csub">'+sub+'</div>':'')+
+      (i.notes? '<div class="csub">📝 '+esc(i.notes)+'</div>':'')+
+      '<div><span class="cqty">'+esc(qty)+'</span></div>'+
+      '<div class="cacts">'+acts+'</div></div></div>';
   }).join('');
 }
-function openLink(id){const it=DB.items.find(x=>x.id===id);if(it&&it.link)window.open(it.link,'_blank');}
+function renderShelfList(){ window._q = document.getElementById('searchBox').value; document.getElementById('shelfList').innerHTML = shelfList(window._q); }
 
-/* --- фото --- */
-function pickPhoto(){document.getElementById('f-photo').click();}
-function onPhoto(inp){
-  const f=inp.files[0];if(!f)return;
-  const rd=new FileReader();
-  rd.onload=e=>{const img=new Image();img.onload=()=>{
-    const mx=800,sc=Math.min(1,mx/Math.max(img.width,img.height));
-    const c=document.createElement('canvas');c.width=img.width*sc;c.height=img.height*sc;
-    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-    const url=c.toDataURL('image/jpeg',.72);
-    document.getElementById('photoprev').innerHTML='<img class="prev" src="'+url+'">';
-    document.getElementById('photodata').value=url;
-  };img.src=e.target.result;};
-  rd.readAsDataURL(f);
+function renderMakes(){
+  let html = '';
+  if(!makes.length) html += '<div class="empty">Изделий пока нет.<br>Заведи первое — и считай себестоимость 🧶</div>';
+  makes.forEach(p=>{
+    let cost = 0, rows='';
+    (p.uses||[]).forEach(u=>{
+      const it = items.find(x=>x.id===u.itemId);
+      let share = 0;
+      if(it){ const q = Number(it.qty)||0; share = q>0 ? (Number(it.cost)||0) * (Number(u.amount)||0)/q : (Number(u.manual)||0); }
+      cost += share;
+      rows += '<div class="csub">• '+esc(it? it.name : 'материал удалён')+' — '+esc(fmt(u.amount))+' '+(u.unit||'')+' → '+fmt(Math.round(share*100)/100)+' ₽</div>';
+    });
+    const profit = (Number(p.price)||0) - cost;
+    html += '<div class="card"><div class="cbody"><div class="cname">'+esc(p.name)+'</div>'+rows+
+      '<div class="total"><span>Себестоимость</span><b>'+fmt(Math.round(cost*100)/100)+' ₽</b></div>'+
+      (p.price? '<div class="total"><span>Цена продажи '+fmt(p.price)+' ₽</span><b>'+(profit>=0?'+':'')+fmt(Math.round(profit*100)/100)+' ₽</b></div>':'')+
+      '<div class="cacts"><button class="cbtn" onclick="openMake(\''+p.id+'\')">✎ Изменить</button>'+
+      '<button class="cbtn" onclick="delMake(\''+p.id+'\')">✕</button></div></div></div>';
+  });
+  html += '<button class="secondary" onclick="openMake()">+ Новое изделие</button>';
+  return html;
 }
-function clearPhoto(){document.getElementById('photoprev').innerHTML='<div class="prevph">'+YARN_SVG+'</div>';document.getElementById('photodata').value='';}
 
-/* --- форма мотка --- */
-function itemForm(it){
-  const u=UNITS.map(x=>'<option'+((it?it.unit:'моток')===x?' selected':'')+'>'+x+'</option>').join('');
-  return '<h2>'+(it?'Редактировать':'Новый моток')+'</h2>'+
-  '<div class="photozone"><div id="photoprev">'+(it&&it.photo?'<img class="prev" src="'+it.photo+'">':'<div class="prevph">'+YARN_SVG+'</div>')+'</div>'+
-  '<div class="pbtns"><button onclick="pickPhoto()">📷 Прикрепить фото</button>'+
-  '<button onclick="clearPhoto()">✕ Убрать</button></div></div>'+
-  '<input type="file" id="f-photo" accept="image/*" class="hidden" onchange="onPhoto(this)">'+
-  '<input type="hidden" id="photodata" value="'+(it&&it.photo?it.photo.replace(/"/g,'&quot;'):'')+'">'+
-  '<div class="fld"><label>Название</label><input id="f-name" value="'+esc(it?it.name:'')+'" placeholder="Например: Nako Elbrus"></div>'+
-  '<div class="fld"><label>Материал</label><input id="f-material" value="'+esc(it?it.material:'')+'" placeholder="Хлопок 60%, акрил 40%"></div>'+
-  '<div class="row2"><div class="fld"><label>Цвет</label><input id="f-color" value="'+esc(it?it.color:'')+'" placeholder="Пудровый"></div>'+
-  '<div class="fld"><label>Толщина нити / характеристика</label><input id="f-thick" value="'+esc(it?it.thick:'')+'" placeholder="250 м / 100 г"></div></div>'+
-  '<div class="row2"><div class="fld"><label>Количество</label><input id="f-qty" type="number" step="any" inputmode="decimal" value="'+(it?it.qty:'')+'"></div>'+
-  '<div class="fld"><label>Единица</label><select id="f-unit">'+u+'</select></div></div>'+
-  '<div class="row2"><div class="fld"><label>Метраж, м</label><input id="f-meters" type="number" inputmode="decimal" value="'+(it?it.meters:'')+'"></div>'+
-  '<div class="fld"><label>Вес, г</label><input id="f-weight" type="number" inputmode="decimal" value="'+(it?it.weight:'')+'"></div></div>'+
-  '<div class="fld"><label>Стоимость, ₽</label><input id="f-price" type="number" step="any" inputmode="decimal" value="'+(it?it.price:'')+'"></div>'+
-  '<div class="fld"><label>Ссылка, откуда покупали</label><input id="f-link" type="url" inputmode="url" value="'+esc(it?it.link:'')+'" placeholder="https://…"></div>'+
-  '<div class="fld"><label>Заметка</label><textarea id="f-note" placeholder="Партия, магазин, примечания…">'+esc(it?it.note:'')+'</textarea></div>'+
-  '<button class="savebtn" onclick="saveItem('+(it?it.id:0)+')">Сохранить</button>';
+function renderHist(){
+  if(!hist.length) return '<div class="empty">История пока пуста 📜</div>';
+  return hist.map(h=>{
+    const d = new Date(h.d);
+    const ds = d.toLocaleDateString('ru-RU')+' '+d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+    return '<div class="hrow-item">'+esc(h.t)+'<div class="hdate">'+ds+'</div></div>';
+  }).join('');
 }
-function openForm(){document.getElementById('modal').innerHTML=itemForm(null);
-  document.getElementById('mask').classList.remove('hidden');}
-function editItem(id){document.getElementById('modal').innerHTML=itemForm(DB.items.find(x=>x.id===id));
-  document.getElementById('mask').classList.remove('hidden');}
-function closeModal(){document.getElementById('mask').classList.add('hidden');}
-document.getElementById('mask').addEventListener('click',e=>{if(e.target.id==='mask')closeModal();});
-function saveItem(id){
-  const name=document.getElementById('f-name').value.trim();
-  if(!name){toast('Напиши хотя бы название 🙂');return;}
-  const data={name,material:document.getElementById('f-material').value.trim(),
-    color:document.getElementById('f-color').value.trim(),thick:document.getElementById('f-thick').value.trim(),
-    qty:parseFloat(document.getElementById('f-qty').value)||0,unit:document.getElementById('f-unit').value,
-    meters:document.getElementById('f-meters').value,weight:document.getElementById('f-weight').value,
-    price:parseFloat(document.getElementById('f-price').value)||0,
-    link:document.getElementById('f-link').value.trim(),note:document.getElementById('f-note').value.trim(),
-    photo:document.getElementById('photodata').value};
-  if(id){const it=DB.items.find(x=>x.id===id);Object.assign(it,data);addHist('✎ Изменила: '+name);}
-  else{DB.items.push(Object.assign({id:DB.seq++},data));addHist('➕ На полку: '+name+' ('+data.qty+' '+data.unit+')');}
-  save();closeModal();render();toast('Сохранено 💾');
+
+function openForm(id){
+  editId = id||null;
+  const it = id? items.find(x=>x.id===id) : {};
+  const unitOpts = UNITS.map(u=>'<option'+(it.unit===u?' selected':'')+'>'+u+'</option>').join('');
+  document.getElementById('sheet').innerHTML =
+    '<h2>'+(id? 'Изменить материал' : 'Что кладём на полку?')+'</h2>'+
+    '<div class="photoPick"><div id="photoBox">'+(it.photo? '<img class="photoPrev" id="photoPrev" src="'+it.photo+'">' : '<div class="photoPh" id="photoPrev">'+YARN_SVG+'</div>')+'</div>'+
+    '<button class="pbtn" onclick="document.getElementById(\'photoInp\').click()">📷 Прикрепить фото</button>'+
+    '<button class="pbtn" id="photoDel" onclick="clearPhoto()" style="display:'+(it.photo?'inline-block':'none')+'">Убрать</button>'+
+    '<input type="file" id="photoInp" accept="image/*" style="display:none" onchange="pickPhoto(event)"></div>'+
+    '<label>Название</label><input type="text" id="f_name" value="'+esc(it.name||'')+'" placeholder="Например: Пряжа Альпака, розовая">'+
+    '<label>Материал</label><input type="text" id="f_material" value="'+esc(it.material||'')+'" placeholder="Хлопок 60%, акрил, дерево…">'+
+    '<div class="row2"><div><label>Цвет</label><input type="text" id="f_color" value="'+esc(it.color||'')+'"></div>'+
+    '<div><label>Толщина нити / характеристика</label><input type="text" id="f_thick" value="'+esc(it.thickness||'')+'" placeholder="250 м/100 г, №4…"></div></div>'+
+    '<div class="row2"><div><label>Количество</label><input type="number" id="f_qty" step="any" inputmode="decimal" value="'+esc(it.qty!==undefined?it.qty:'')+'"></div>'+
+    '<div><label>Единица</label><select id="f_unit">'+unitOpts+'</select></div></div>'+
+    '<div class="row2"><div><label>Метраж, м</label><input type="number" id="f_meters" step="any" inputmode="decimal" value="'+esc(it.meters!==undefined?it.meters:'')+'"></div>'+
+    '<div><label>Вес, г</label><input type="number" id="f_grams" step="any" inputmode="decimal" value="'+esc(it.grams!==undefined?it.grams:'')+'"></div></div>'+
+    '<label>Стоимость, ₽</label><input type="number" id="f_cost" step="any" inputmode="decimal" value="'+esc(it.cost!==undefined?it.cost:'')+'">'+
+    '<label>Ссылка, откуда покупали</label><input type="url" id="f_link" inputmode="url" value="'+esc(it.link||'')+'" placeholder="https://…">'+
+    '<label>Заметки</label><textarea id="f_notes" placeholder="Партия, продавец, что понравилось…">'+esc(it.notes||'')+'</textarea>'+
+    '<button class="primary" onclick="saveForm()">'+(id? 'Сохранить' : 'Положить на полку')+'</button>'+
+    (id? '<button class="secondary" onclick="closeForm()">Отмена</button>':'');
+  document.getElementById('overlay').classList.add('show');
+  window._photo = it.photo||null;
+}
+function closeForm(){ document.getElementById('overlay').classList.remove('show'); editId=null; window._photo=null; }
+
+function pickPhoto(ev){
+  const f = ev.target.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = e=>{
+    const im = new Image();
+    im.onload = ()=>{
+      const max = 800, k = Math.min(1, max/Math.max(im.width, im.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(im.width*k); c.height = Math.round(im.height*k);
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+      window._photo = c.toDataURL('image/jpeg', 0.72);
+      document.getElementById('photoBox').innerHTML = '<img class="photoPrev" id="photoPrev" src="'+window._photo+'">';
+      const d = document.getElementById('photoDel'); if(d) d.style.display='inline-block';
+    };
+    im.src = e.target.result;
+  };
+  r.readAsDataURL(f);
+}
+function clearPhoto(){ window._photo = null;
+  document.getElementById('photoBox').innerHTML = '<div class="photoPh" id="photoPrev">'+YARN_SVG+'</div>';
+  document.getElementById('photoDel').style.display='none';
+  document.getElementById('photoInp').value='';
+}
+
+function saveForm(){
+  const name = document.getElementById('f_name').value.trim();
+  if(!name){ alert('Напишите название — хотя бы «Моток без имени» 🧶'); return; }
+  const rec = {
+    id: editId || ('i'+Date.now()),
+    name,
+    material: document.getElementById('f_material').value.trim(),
+    color: document.getElementById('f_color').value.trim(),
+    thickness: document.getElementById('f_thick').value.trim(),
+    qty: parseFloat(document.getElementById('f_qty').value) || '',
+    unit: document.getElementById('f_unit').value,
+    meters: parseFloat(document.getElementById('f_meters').value) || '',
+    grams: parseFloat(document.getElementById('f_grams').value) || '',
+    cost: parseFloat(document.getElementById('f_cost').value) || '',
+    link: document.getElementById('f_link').value.trim(),
+    notes: document.getElementById('f_notes').value.trim(),
+    photo: window._photo || null
+  };
+  if(editId){
+    const i = items.findIndex(x=>x.id===editId);
+    items[i] = rec; log('Изменено: '+name);
+  } else { items.unshift(rec); log('На полку положено: '+name); }
+  save(); closeForm(); render();
 }
 function delItem(id){
-  const it=DB.items.find(x=>x.id===id);
-  if(confirm('Убрать «'+it.name+'» с полки?')){DB.items=DB.items.filter(x=>x.id!==id);
-    addHist('🗑 Убрала: '+it.name);save();render();toast('Убрала');}
+  const it = items.find(x=>x.id===id);
+  if(!confirm('Убрать «'+(it?it.name:'')+'» с полки?')) return;
+  items = items.filter(x=>x.id!==id); log('Убрано с полки: '+(it?it.name:''));
+  save(); render();
 }
 
-/* --- изделия --- */
-function renderProds(){
-  const el=document.getElementById('prodlist');
-  if(!DB.products.length){el.innerHTML='<div class="empty">Здесь будут изделия:<br>списываешь материалы — видишь себестоимость 🧶</div>';return;}
-  el.innerHTML=DB.products.map(p=>{
-    const lines=(p.lines||[]).map(l=>'<div class="pline">'+esc(l.name)+' — '+l.qty+' '+esc(l.unit)+' · '+Math.round(l.cost)+' ₽</div>').join('');
-    return '<div class="pcard"><div class="pname">'+esc(p.name)+'</div>'+
-    '<div style="margin-top:4px">Себестоимость материалов: <span class="pcost">'+Math.round(p.cost).toLocaleString('ru-RU')+' ₽</span></div>'+lines+
-    '<div class="pline" style="margin-top:5px">'+fmtDate(p.t)+'</div>'+
-    '<div class="cbtns"><button class="cbtn del" onclick="delProd('+p.id+')">🗑</button></div></div>';
-  }).join('');
+function openMake(id){
+  const p = id? makes.find(x=>x.id===id) : {uses:[]};
+  let usesHtml = '';
+  (p.uses||[]).forEach((u,idx)=>{
+    usesHtml += '<div class="row2" style="margin-top:8px; align-items:end">'+
+      '<div style="flex:2"><label>Материал</label><select onchange="setUse('+idx+',\'itemId\',this.value)">'+
+      items.map(i=>'<option value="'+i.id+'"'+(u.itemId===i.id?' selected':'')+'>'+esc(i.name)+'</option>').join('')+
+      '</select></div>'+
+      '<div><label>Израсходовано</label><input type="number" step="any" inputmode="decimal" value="'+esc(u.amount!==undefined?u.amount:'')+'" onchange="setUse('+idx+',\'amount\',this.value)"></div>'+
+      '<div style="flex:0 0 auto"><button class="pbtn" onclick="delUse('+idx+')">✕</button></div></div>';
+  });
+  document.getElementById('sheet').innerHTML =
+    '<h2>'+(id? 'Изделие' : 'Новое изделие')+'</h2>'+
+    '<label>Название изделия</label><input type="text" id="m_name" value="'+esc(p.name||'')+'" placeholder="Например: Шарф для Карины">'+
+    '<label>Цена продажи, ₽ (необязательно)</label><input type="number" id="m_price" step="any" inputmode="decimal" value="'+esc(p.price!==undefined?p.price:'')+'">'+
+    '<div class="sect">Материалы</div>'+ usesHtml +
+    '<button class="pbtn" style="margin-top:10px" onclick="addUse()">+ Добавить материал</button>'+
+    '<button class="primary" onclick="saveMake(\''+(id||'')+'\')">Сохранить изделие</button>'+
+    '<button class="secondary" onclick="closeForm()">Отмена</button>';
+  window._make = JSON.parse(JSON.stringify(p));
+  if(!window._make.uses) window._make.uses = [];
+  document.getElementById('overlay').classList.add('show');
 }
-function openProdForm(){
-  if(!DB.items.length){toast('Сначала занеси материалы на склад');return;}
-  document.getElementById('modal').innerHTML='<h2>Новое изделие</h2>'+
-  '<div class="fld"><label>Название изделия</label><input id="p-name" placeholder="Шарф для Карины"></div>'+
-  '<div id="prows"></div>'+
-  '<button class="cbtn" style="margin-top:6px" onclick="addProw()">+ Добавить материал</button>'+
-  '<button class="savebtn" onclick="saveProd()">Списать и сохранить</button>';
-  addProw();
-  document.getElementById('mask').classList.remove('hidden');
+function setUse(idx, field, val){ window._make.uses[idx][field] = val; if(field==='itemId'){ const it=items.find(x=>x.id===val); if(it) window._make.uses[idx].unit = it.unit; } }
+function addUse(){ window._make.uses.push({itemId: items.length? items[0].id : '', amount:'', unit: items.length? items[0].unit : ''}); openMake(window._make.id); }
+function delUse(idx){ window._make.uses.splice(idx,1); openMake(window._make.id); }
+function saveMake(id){
+  const name = document.getElementById('m_name').value.trim();
+  if(!name){ alert('Дайте изделию название 🙂'); return; }
+  window._make.name = name;
+  window._make.price = parseFloat(document.getElementById('m_price').value) || '';
+  if(id){ const i = makes.findIndex(x=>x.id===id); makes[i] = window._make; log('Изменено изделие: '+name); }
+  else { window._make.id = 'p'+Date.now(); makes.unshift(window._make); log('Создано изделие: '+name); }
+  save(); closeForm(); render();
 }
-function addProw(){
-  const d=document.createElement('div');d.className='fld';d.dataset.row='1';
-  const opts=DB.items.map(i=>'<option value="'+i.id+'">'+esc(i.name)+' ('+i.qty+' '+esc(i.unit)+')</option>').join('');
-  d.innerHTML='<select class="p-item">'+opts+'</select><input class="p-qty" type="number" step="any" inputmode="decimal" placeholder="Расход" style="margin-top:6px">';
-  document.getElementById('prows').appendChild(d);
-}
-function saveProd(){
-  const name=document.getElementById('p-name').value.trim();
-  if(!name){toast('Напиши название изделия');return;}
-  const rows=document.querySelectorAll('#prows [data-row]');let lines=[],cost=0;
-  for(const r of rows){
-    const iid=+r.querySelector('.p-item').value, q=parseFloat(r.querySelector('.p-qty').value);
-    if(!q)continue;
-    const it=DB.items.find(x=>x.id===iid);if(!it)continue;
-    const per=it.qty?it.price/it.qty:0, c=per*q;
-    lines.push({name:it.name,qty:q,unit:it.unit,cost:c});cost+=c;
-    it.qty=Math.max(0,it.qty-q);
-  }
-  DB.products.unshift({id:DB.seq++,name,cost,lines,t:Date.now()});
-  addHist('🧶 Изделие: '+name+' — себестоимость '+Math.round(cost)+' ₽');
-  save();closeModal();render();toast('Изделие записано 🧶');
-}
-function delProd(id){DB.products=DB.products.filter(p=>p.id!==id);save();renderProds();}
-
-/* --- история --- */
-function renderHist(){
-  const el=document.getElementById('histlist');
-  if(!DB.hist.length){el.innerHTML='<div class="empty">История пока пуста 📖</div>';return;}
-  el.innerHTML=DB.hist.map(h=>'<div class="hrow">'+esc(h.text)+'<div class="hdate">'+fmtDate(h.t)+'</div></div>').join('');
+function delMake(id){
+  const p = makes.find(x=>x.id===id);
+  if(!confirm('Удалить изделие «'+(p?p.name:'')+'»?')) return;
+  makes = makes.filter(x=>x.id!==id); log('Удалено изделие: '+(p?p.name:''));
+  save(); render();
 }
 
-/* --- копия / восстановление --- */
-function doBackup(){
-  const blob=new Blob([JSON.stringify(DB,null,1)],{type:'application/json'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
-  a.download='polka-lovesheri-'+new Date().toISOString().slice(0,10)+'.json';a.click();
-  toast('Копия сохранена 💾');
+function backup(){
+  const data = JSON.stringify({items, makes, hist, v:3}, null, 1);
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([data], {type:'application/json'}));
+  a.download = 'polka-lovesheri-' + new Date().toISOString().slice(0,10) + '.json';
+  a.click();
+  log('Сделана копия склада'); save();
 }
-function doRestore(inp){
-  const f=inp.files[0];if(!f)return;
-  const rd=new FileReader();
-  rd.onload=e=>{
+function restore(ev){
+  const f = ev.target.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = e=>{
     try{
-      const d=JSON.parse(e.target.result);
-      if(!Array.isArray(d.items))throw 0;
-      if(!confirm('Заменить текущий склад на копию?'))return;
-      DB={items:d.items.map(normItem),products:d.products||[],hist:d.hist||[],seq:d.seq||DB.seq};
-      save();render();toast('Склад восстановлен 🧺');
-    }catch(err){toast('Не получилось прочитать копию 😕');}
+      const d = JSON.parse(e.target.result);
+      if(d.items) items = d.items;
+      if(d.makes) makes = d.makes;
+      if(d.hist) hist = d.hist;
+      // старые копии: поле "состав" -> "материал"
+      items.forEach(i=>{ if(i.sostav && !i.material) i.material = i.sostav; });
+      save(); log('Склад восстановлен из копии'); save(); render();
+      alert('Склад восстановлен 🧶');
+    }catch(err){ alert('Не получилось прочитать копию — проверьте, что это файл из «💾 Копия»'); }
   };
-  rd.readAsText(f);inp.value='';
+  r.readAsText(f);
+  ev.target.value='';
 }
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js'); }
 render();
 </script>
 </body>
