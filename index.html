@@ -2,297 +2,330 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f7efe1">
 <title>Полка Lovesheri</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<meta name="theme-color" content="#f5efe2">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,sans-serif;background:#f5efe2;color:#4a3b32;padding-bottom:90px}
-header{background:#f0e6d2;padding:12px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #e3d5bd}
-header img{width:42px;height:42px;border-radius:10px}
-header h1{font-size:20px;color:#7a4a35;flex:1}
-.hbtn{background:#fff;border:1px solid #e3d5bd;border-radius:10px;padding:8px 10px;font-size:14px;color:#7a4a35;text-decoration:none;cursor:pointer}
-.tabs{display:flex;background:#faf5ea;border-bottom:2px solid #e3d5bd}
-.tab{flex:1;text-align:center;padding:12px 0;font-size:16px;color:#8a7a6a;cursor:pointer;border-bottom:3px solid transparent}
-.tab.act{color:#b3593f;font-weight:600;border-bottom-color:#b3593f}
-.search{margin:12px 14px;padding:11px 14px;border:1px solid #e3d5bd;border-radius:12px;background:#fff;font-size:15px;width:calc(100% - 28px)}
-.list{padding:6px 14px}
-.card{background:#fff;border-radius:14px;padding:12px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start;box-shadow:0 1px 3px rgba(0,0,0,.05)}
-.ph{width:52px;height:52px;border-radius:10px;object-fit:cover;background:#f0e6d2;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:26px}
-.cbody{flex:1;min-width:0}
-.cname{font-weight:600;font-size:16px;color:#4a3b32}
-.cmeta{font-size:13px;color:#8a7a6a;margin-top:2px;line-height:1.45}
-.cact{margin-top:6px;display:flex;gap:8px;flex-wrap:wrap}
-.cbtn{border:none;border-radius:8px;padding:5px 10px;font-size:13px;cursor:pointer;background:#f5efe2;color:#7a4a35}
-.cbtn.del{color:#b3593f}
-alink{color:#b3593f;text-decoration:none}
-.fab{position:fixed;bottom:22px;right:20px;background:#b3593f;color:#fff;border:none;border-radius:28px;padding:15px 24px;font-size:16px;font-weight:600;box-shadow:0 4px 12px rgba(0,0,0,.25);cursor:pointer}
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;align-items:flex-end;justify-content:center;z-index:10}
-.overlay.show{display:flex}
-.sheet{background:#faf5ea;width:100%;max-width:560px;border-radius:18px 18px 0 0;padding:18px 16px 26px;max-height:88vh;overflow:auto}
-.sheet h2{font-size:18px;color:#7a4a35;margin-bottom:12px}
-.field{margin-bottom:10px}
-.field label{display:block;font-size:13px;color:#8a7a6a;margin-bottom:4px}
-.field input,.field select{width:100%;padding:10px 12px;border:1px solid #e3d5bd;border-radius:10px;font-size:15px;background:#fff}
-.row2{display:flex;gap:10px}
-.row2 .field{flex:1}
-.save{width:100%;padding:13px;border:none;border-radius:12px;background:#b3593f;color:#fff;font-size:16px;font-weight:600;margin-top:6px;cursor:pointer}
-.photopick{display:flex;align-items:center;gap:10px}
-.photopick img{width:56px;height:56px;border-radius:10px;object-fit:cover;background:#f0e6d2}
-.small{font-size:12px;color:#8a7a6a}
-.hist{background:#fff;border-radius:12px;padding:11px 14px;margin-bottom:8px;font-size:14px}
-.hist .d{color:#8a7a6a;font-size:12px}
-.empty{text-align:center;color:#a08d7a;padding:50px 20px;font-size:16px;line-height:1.6}
-.prow{display:flex;gap:8px;margin-bottom:8px;align-items:center}
-.prow select{flex:2;padding:9px;border:1px solid #e3d5bd;border-radius:10px;background:#fff;font-size:14px}
-.prow input{flex:1;padding:9px;border:1px solid #e3d5bd;border-radius:10px;font-size:14px}
-.prow button{border:none;background:#f0e6d2;border-radius:8px;padding:9px 10px;cursor:pointer}
-.total{background:#f0e6d2;border-radius:10px;padding:10px 12px;font-size:15px;color:#7a4a35;font-weight:600;margin:8px 0}
+:root{
+  --bg:#f7efe1; --card:#fffdf8; --ink:#4a3b2f; --soft:#8a7a68;
+  --accent:#b9604a; --accent-soft:#e8c9b8; --line:#e9dcc7; --chip:#f3e8d6;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;
+  min-height:100vh;padding-bottom:110px}
+header{padding:14px 16px 10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header img{width:40px;height:40px;border-radius:12px;object-fit:cover}
+h1{font-size:22px;font-weight:600;letter-spacing:.3px;flex:1}
+.hbtns{display:flex;gap:8px}
+.hbtn{background:var(--card);border:1.5px solid var(--accent-soft);color:var(--accent);
+  border-radius:14px;padding:9px 13px;font-family:inherit;font-size:14px;font-weight:600;
+  display:flex;align-items:center;gap:6px}
+.hbtn:active{background:var(--chip)}
+nav{display:flex;border-bottom:2px solid var(--line);padding:0 8px;position:sticky;top:0;
+  background:var(--bg);z-index:5}
+nav button{flex:1;background:none;border:none;color:var(--soft);font-family:inherit;
+  font-size:16px;padding:12px 4px;border-bottom:3px solid transparent;font-weight:600}
+nav button.on{color:var(--accent);border-bottom-color:var(--accent)}
+main{padding:14px 14px 0}
+#search{width:100%;padding:13px 16px;border:1.5px solid var(--line);border-radius:16px;
+  background:var(--card);font-family:inherit;font-size:16px;color:var(--ink);outline:none}
+#search:focus{border-color:var(--accent-soft)}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;
+  padding:12px;margin-top:12px;display:flex;gap:12px}
+.thumb{width:86px;height:86px;border-radius:14px;object-fit:cover;flex-shrink:0;
+  border:1px solid var(--line);background:var(--chip)}
+.thumbph{width:86px;height:86px;border-radius:14px;flex-shrink:0;display:flex;
+  align-items:center;justify-content:center;background:var(--chip);border:1px solid var(--line)}
+.cinfo{flex:1;min-width:0}
+.cname{font-size:17px;font-weight:600;margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:5px}
+.chip{background:var(--chip);border-radius:8px;padding:2px 8px;font-size:12.5px;color:var(--soft)}
+.cnums{font-size:13.5px;color:var(--ink);line-height:1.45}
+.cnote{font-size:13px;color:var(--soft);font-style:italic;margin-top:3px}
+.cbtns{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;align-items:center}
+.cbtn{background:var(--chip);border:none;border-radius:10px;padding:6px 11px;
+  font-family:inherit;font-size:13px;color:var(--ink)}
+.cbtn.del{color:var(--accent)}
+.cbtn:active{background:var(--accent-soft)}
+.empty{text-align:center;color:var(--soft);padding:60px 20px;font-size:16px;line-height:1.6}
+.fab{position:fixed;right:18px;bottom:22px;background:var(--accent);color:#fff;border:none;
+  border-radius:26px;padding:15px 22px;font-family:inherit;font-size:17px;font-weight:600;
+  box-shadow:0 6px 16px rgba(185,96,74,.35)}
+.hidden{display:none!important}
+/* modal */
+.mask{position:fixed;inset:0;background:rgba(74,59,47,.45);z-index:20;display:flex;
+  align-items:flex-end;justify-content:center}
+.modal{background:var(--bg);width:100%;max-width:520px;max-height:92vh;overflow-y:auto;
+  border-radius:24px 24px 0 0;padding:18px 16px 30px}
+.modal h2{font-size:19px;margin-bottom:14px;text-align:center}
+.fld{margin-bottom:11px}
+.fld label{display:block;font-size:13.5px;color:var(--soft);margin-bottom:4px}
+.fld input,.fld select,.fld textarea{width:100%;padding:11px 13px;border:1.5px solid var(--line);
+  border-radius:12px;background:var(--card);font-family:inherit;font-size:15.5px;color:var(--ink);outline:none}
+.fld textarea{resize:vertical;min-height:54px}
+.row2{display:flex;gap:9px}
+.row2 .fld{flex:1}
+.photozone{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.photozone .prev{width:74px;height:74px;border-radius:14px;object-fit:cover;border:1px solid var(--line)}
+.photozone .prevph{width:74px;height:74px;border-radius:14px;background:var(--chip);
+  border:1px solid var(--line);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pbtns{display:flex;flex-direction:column;gap:6px}
+.pbtns button{background:var(--card);border:1.5px solid var(--accent-soft);color:var(--accent);
+  border-radius:10px;padding:8px 12px;font-family:inherit;font-size:13.5px}
+.savebtn{width:100%;background:var(--accent);color:#fff;border:none;border-radius:16px;
+  padding:14px;font-family:inherit;font-size:17px;font-weight:600;margin-top:6px}
+/* изделия */
+.pcard{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:13px;margin-top:12px}
+.pname{font-size:17px;font-weight:600}
+.pcost{color:var(--accent);font-weight:600}
+.pline{font-size:13.5px;color:var(--soft);margin-top:3px}
+/* история */
+.hrow{background:var(--card);border:1.5px solid var(--line);border-radius:14px;
+  padding:10px 13px;margin-top:9px;font-size:14px}
+.hdate{font-size:12px;color:var(--soft)}
+/* toast */
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;background:var(--ink);
+  color:#fff;padding:10px 18px;border-radius:14px;font-size:14px;z-index:50;opacity:0;
+  transition:opacity .3s;pointer-events:none}
+#toast.show{opacity:1}
 </style>
 </head>
 <body>
 <header>
   <img src="icon-192.png" alt="">
   <h1>Полка Lovesheri</h1>
-  <button class="hbtn" onclick="doExport()">💾 Копия</button>
-  <button class="hbtn" onclick="document.getElementById('impfile').click()">📥 Восстановить</button>
-  <input type="file" id="impfile" accept=".json,application/json" style="display:none" onchange="doImport(this)">
+  <div class="hbtns">
+    <button class="hbtn" onclick="doBackup()">💾 Копия</button>
+    <button class="hbtn" onclick="document.getElementById('impfile').click()">📥 Восстановить</button>
+  </div>
+  <input type="file" id="impfile" accept=".json,application/json" class="hidden" onchange="doRestore(this)">
 </header>
-<div class="tabs">
-  <div class="tab act" id="tab0" onclick="setTab(0)">Склад</div>
-  <div class="tab" id="tab1" onclick="setTab(1)">Изделия</div>
-  <div class="tab" id="tab2" onclick="setTab(2)">История</div>
+<nav>
+  <button id="tab-st" class="on" onclick="showTab('st')">Склад</button>
+  <button id="tab-pr" onclick="showTab('pr')">Изделия</button>
+  <button id="tab-hi" onclick="showTab('hi')">История</button>
+</nav>
+<main>
+  <section id="sec-st">
+    <input id="search" type="search" placeholder="Поиск по названию или материалу…" oninput="renderStock()">
+    <div id="stocklist"></div>
+  </section>
+  <section id="sec-pr" class="hidden">
+    <div id="prodlist"></div>
+  </section>
+  <section id="sec-hi" class="hidden">
+    <div id="histlist"></div>
+  </section>
+</main>
+<button class="fab" id="fab" onclick="fabClick()">+ Добавить</button>
+<div class="mask hidden" id="mask">
+  <div class="modal" id="modal"></div>
 </div>
-<div id="searchwrap"><input class="search" id="q" placeholder="Поиск по названию или составу…" oninput="render()"></div>
-<div class="list" id="content"></div>
-<button class="fab" onclick="openForm()">+ Добавить</button>
-
-<div class="overlay" id="ovl">
-  <div class="sheet" id="sheet"></div>
-</div>
+<div id="toast"></div>
 
 <script>
-const KEY='polka_lovesheri_v1';
-let db={materials:[],products:[],history:[]};
-let tab=0, editId=null, prodRows=[];
+const UNITS=["моток","бобина","г","кг","шт","мл","лист","набор"];
+const YARN_SVG='<svg viewBox="0 0 60 60" width="52" height="52"><circle cx="30" cy="30" r="22" fill="#d98f7f"/><circle cx="30" cy="30" r="22" fill="none" stroke="#b9604a" stroke-width="2"/><path d="M10 26 C 22 20, 40 20, 50 27 M10 33 C 22 27, 40 27, 50 34 M13 40 C 24 34, 38 34, 46 40 M16 45 C 26 41, 34 41, 42 45" fill="none" stroke="#b9604a" stroke-width="2" stroke-linecap="round"/><path d="M46 40 C 52 44, 54 48, 53 52" fill="none" stroke="#b9604a" stroke-width="2.4" stroke-linecap="round"/></svg>';
+let DB={items:[],products:[],hist:[],seq:1};
+let curTab='st';
+function load(){try{const r=localStorage.getItem('polkaLovesheri');if(r)DB=Object.assign(DB,JSON.parse(r));}catch(e){}}
+function save(){localStorage.setItem('polkaLovesheri',JSON.stringify(DB));}
+function esc(s){return (s||'').toString().replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2200);}
+function fmtDate(ts){const d=new Date(ts);return d.toLocaleDateString('ru-RU')+' '+d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});}
+function addHist(text){DB.hist.unshift({t:Date.now(),text});DB.hist=DB.hist.slice(0,300);}
 
-(function load(){
-  try{
-    const s=localStorage.getItem(KEY);
-    if(s){const d=JSON.parse(s); if(d&&typeof d==='object'){db=Object.assign(db,d);}}
-  }catch(e){}
-})();
+/* нормализация старых копий: состав -> материал */
+function normItem(it){
+  return {id:it.id||DB.seq++,name:it.name||'',material:it.material||it.sostav||'',
+    color:it.color||'',thick:it.thick||it.tolshina||'',qty:it.qty||0,unit:it.unit||'шт',
+    meters:it.meters||'',weight:it.weight||'',price:it.price||0,link:it.link||'',
+    note:it.note||'',photo:it.photo||''};
+}
+load();DB.items=(DB.items||[]).map(normItem);
 
-function save(){try{localStorage.setItem(KEY,JSON.stringify(db));}catch(e){alert('Не удалось сохранить: слишком много данных (фото). Удалите часть фото или сделайте копию.');}}
-function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
-function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-function money(n){return (Math.round(n*100)/100).toLocaleString('ru-RU')+' ₽';}
-function log(text){db.history.unshift({ts:Date.now(),text}); if(db.history.length>400)db.history.length=400;}
-function stockG(m){return (m.weight||0)*(m.count||0);}
+function showTab(t){
+  curTab=t;
+  ['st','pr','hi'].forEach(x=>{document.getElementById('sec-'+x).classList.toggle('hidden',x!==t);
+    document.getElementById('tab-'+x).classList.toggle('on',x===t);});
+  document.getElementById('fab').textContent=t==='st'?'+ Добавить':'+ Изделие';
+  render();
+}
+function render(){renderStock();renderProds();renderHist();}
+function fabClick(){if(curTab==='pr')openProdForm();else openForm();}
 
-function setTab(t){tab=t;
- for(let i=0;i<3;i++)document.getElementById('tab'+i).classList.toggle('act',i===t);
- document.getElementById('searchwrap').style.display=(t===2)?'none':'block';
- render();
+/* --- склад --- */
+function renderStock(){
+  const q=(document.getElementById('search').value||'').toLowerCase();
+  const list=DB.items.filter(i=>!q||(i.name+' '+i.material+' '+i.color).toLowerCase().includes(q));
+  const el=document.getElementById('stocklist');
+  if(!list.length){el.innerHTML='<div class="empty">'+(q?'Ничего не нашлось 🤷':'Пока пусто. Нажми «+ Добавить»,<br>чтобы занести первый моток 🧶')+'</div>';return;}
+  el.innerHTML=list.map(it=>{
+    const photo=it.photo?'<img class="thumb" src="'+it.photo+'">':'<div class="thumbph">'+YARN_SVG+'</div>';
+    const chips=[it.material?'🧵 '+esc(it.material):'',it.color?'🎨 '+esc(it.color):'',it.thick?'📏 '+esc(it.thick):''].filter(Boolean)
+      .map(c=>'<span class="chip">'+c+'</span>').join('');
+    let nums=[];
+    if(it.meters)nums.push(it.meters+' м');
+    if(it.weight)nums.push(it.weight+' г');
+    nums.push(Number(it.qty).toLocaleString('ru-RU')+' '+esc(it.unit));
+    if(it.price)nums.push(Number(it.price).toLocaleString('ru-RU')+' ₽');
+    return '<div class="card">'+photo+
+      '<div class="cinfo"><div class="cname">'+esc(it.name)+'</div>'+
+      (chips?'<div class="chips">'+chips+'</div>':'')+
+      '<div class="cnums">'+nums.join(' · ')+'</div>'+
+      (it.note?'<div class="cnote">'+esc(it.note)+'</div>':'')+
+      '<div class="cbtns">'+
+      (it.link?'<button class="cbtn" onclick="openLink('+it.id+')">🔗 Где покупали</button>':'')+
+      '<button class="cbtn" onclick="editItem('+it.id+')">✎</button>'+
+      '<button class="cbtn del" onclick="delItem('+it.id+')">🗑</button>'+
+      '</div></div></div>';
+  }).join('');
+}
+function openLink(id){const it=DB.items.find(x=>x.id===id);if(it&&it.link)window.open(it.link,'_blank');}
+
+/* --- фото --- */
+function pickPhoto(){document.getElementById('f-photo').click();}
+function onPhoto(inp){
+  const f=inp.files[0];if(!f)return;
+  const rd=new FileReader();
+  rd.onload=e=>{const img=new Image();img.onload=()=>{
+    const mx=800,sc=Math.min(1,mx/Math.max(img.width,img.height));
+    const c=document.createElement('canvas');c.width=img.width*sc;c.height=img.height*sc;
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    const url=c.toDataURL('image/jpeg',.72);
+    document.getElementById('photoprev').innerHTML='<img class="prev" src="'+url+'">';
+    document.getElementById('photodata').value=url;
+  };img.src=e.target.result;};
+  rd.readAsDataURL(f);
+}
+function clearPhoto(){document.getElementById('photoprev').innerHTML='<div class="prevph">'+YARN_SVG+'</div>';document.getElementById('photodata').value='';}
+
+/* --- форма мотка --- */
+function itemForm(it){
+  const u=UNITS.map(x=>'<option'+((it?it.unit:'моток')===x?' selected':'')+'>'+x+'</option>').join('');
+  return '<h2>'+(it?'Редактировать':'Новый моток')+'</h2>'+
+  '<div class="photozone"><div id="photoprev">'+(it&&it.photo?'<img class="prev" src="'+it.photo+'">':'<div class="prevph">'+YARN_SVG+'</div>')+'</div>'+
+  '<div class="pbtns"><button onclick="pickPhoto()">📷 Прикрепить фото</button>'+
+  '<button onclick="clearPhoto()">✕ Убрать</button></div></div>'+
+  '<input type="file" id="f-photo" accept="image/*" class="hidden" onchange="onPhoto(this)">'+
+  '<input type="hidden" id="photodata" value="'+(it&&it.photo?it.photo.replace(/"/g,'&quot;'):'')+'">'+
+  '<div class="fld"><label>Название</label><input id="f-name" value="'+esc(it?it.name:'')+'" placeholder="Например: Nako Elbrus"></div>'+
+  '<div class="fld"><label>Материал</label><input id="f-material" value="'+esc(it?it.material:'')+'" placeholder="Хлопок 60%, акрил 40%"></div>'+
+  '<div class="row2"><div class="fld"><label>Цвет</label><input id="f-color" value="'+esc(it?it.color:'')+'" placeholder="Пудровый"></div>'+
+  '<div class="fld"><label>Толщина нити / характеристика</label><input id="f-thick" value="'+esc(it?it.thick:'')+'" placeholder="250 м / 100 г"></div></div>'+
+  '<div class="row2"><div class="fld"><label>Количество</label><input id="f-qty" type="number" step="any" inputmode="decimal" value="'+(it?it.qty:'')+'"></div>'+
+  '<div class="fld"><label>Единица</label><select id="f-unit">'+u+'</select></div></div>'+
+  '<div class="row2"><div class="fld"><label>Метраж, м</label><input id="f-meters" type="number" inputmode="decimal" value="'+(it?it.meters:'')+'"></div>'+
+  '<div class="fld"><label>Вес, г</label><input id="f-weight" type="number" inputmode="decimal" value="'+(it?it.weight:'')+'"></div></div>'+
+  '<div class="fld"><label>Стоимость, ₽</label><input id="f-price" type="number" step="any" inputmode="decimal" value="'+(it?it.price:'')+'"></div>'+
+  '<div class="fld"><label>Ссылка, откуда покупали</label><input id="f-link" type="url" inputmode="url" value="'+esc(it?it.link:'')+'" placeholder="https://…"></div>'+
+  '<div class="fld"><label>Заметка</label><textarea id="f-note" placeholder="Партия, магазин, примечания…">'+esc(it?it.note:'')+'</textarea></div>'+
+  '<button class="savebtn" onclick="saveItem('+(it?it.id:0)+')">Сохранить</button>';
+}
+function openForm(){document.getElementById('modal').innerHTML=itemForm(null);
+  document.getElementById('mask').classList.remove('hidden');}
+function editItem(id){document.getElementById('modal').innerHTML=itemForm(DB.items.find(x=>x.id===id));
+  document.getElementById('mask').classList.remove('hidden');}
+function closeModal(){document.getElementById('mask').classList.add('hidden');}
+document.getElementById('mask').addEventListener('click',e=>{if(e.target.id==='mask')closeModal();});
+function saveItem(id){
+  const name=document.getElementById('f-name').value.trim();
+  if(!name){toast('Напиши хотя бы название 🙂');return;}
+  const data={name,material:document.getElementById('f-material').value.trim(),
+    color:document.getElementById('f-color').value.trim(),thick:document.getElementById('f-thick').value.trim(),
+    qty:parseFloat(document.getElementById('f-qty').value)||0,unit:document.getElementById('f-unit').value,
+    meters:document.getElementById('f-meters').value,weight:document.getElementById('f-weight').value,
+    price:parseFloat(document.getElementById('f-price').value)||0,
+    link:document.getElementById('f-link').value.trim(),note:document.getElementById('f-note').value.trim(),
+    photo:document.getElementById('photodata').value};
+  if(id){const it=DB.items.find(x=>x.id===id);Object.assign(it,data);addHist('✎ Изменила: '+name);}
+  else{DB.items.push(Object.assign({id:DB.seq++},data));addHist('➕ На полку: '+name+' ('+data.qty+' '+data.unit+')');}
+  save();closeModal();render();toast('Сохранено 💾');
+}
+function delItem(id){
+  const it=DB.items.find(x=>x.id===id);
+  if(confirm('Убрать «'+it.name+'» с полки?')){DB.items=DB.items.filter(x=>x.id!==id);
+    addHist('🗑 Убрала: '+it.name);save();render();toast('Убрала');}
 }
 
-function render(){
- const q=(document.getElementById('q').value||'').toLowerCase().trim();
- let html='';
- if(tab===0){
-   const items=db.materials.filter(m=>!q||(m.name+' '+(m.comp||'')).toLowerCase().includes(q));
-   if(!items.length)html='<div class="empty">Пока пусто. Нажми «+ Добавить»,<br>чтобы занести первый моток 🧶</div>';
-   items.forEach(m=>{
-     const link=m.url?`<a class="cbtn" href="${esc(m.url)}" target="_blank" rel="noopener">🔗 Где покупали</a>`:'';
-     const photo=m.photo?`<img class="ph" src="${m.photo}">`:`<div class="ph">🧶</div>`;
-     html+=`<div class="card">${photo}<div class="cbody">
-       <div class="cname">${esc(m.name)}</div>
-       <div class="cmeta">${esc(m.comp)||''}${m.color?' · '+esc(m.color):''}<br>Вес мотка: ${m.weight||0} г · Мотков: ${m.count||0}${m.price?' · '+money(m.price)+' за моток':''}</div>
-       <div class="cact">
-         <button class="cbtn" onclick="useMat('${m.id}')">− Списать</button>
-         <button class="cbtn" onclick="openForm('${m.id}')">✎ Изменить</button>
-         ${link}
-         <button class="cbtn del" onclick="delMat('${m.id}')">🗑</button>
-       </div></div></div>`;
-   });
- } else if(tab===1){
-   if(!db.products.length)html='<div class="empty">Изделий пока нет.<br>Нажми «+ Добавить», чтобы создать первое 🧶</div>';
-   db.products.forEach(p=>{
-     let det=p.items.map(it=>{const m=db.materials.find(x=>x.id===it.mid);return m?`${esc(m.name)} — ${it.g} г`:'';}).filter(Boolean).join('<br>');
-     html+=`<div class="card"><div class="ph">🧣</div><div class="cbody">
-       <div class="cname">${esc(p.name)}</div>
-       <div class="cmeta">${det||'материалы не указаны'}<br><b>Себестоимость: ${money(p.cost||0)}</b>${p.price?' · цена продажи: '+money(p.price):''}</div>
-       <div class="cact">
-         <button class="cbtn" onclick="openProd('${p.id}')">✎ Изменить</button>
-         <button class="cbtn del" onclick="delProd('${p.id}')">🗑</button>
-       </div></div></div>`;
-   });
- } else {
-   if(!db.history.length)html='<div class="empty">История пока пуста</div>';
-   db.history.forEach(h=>{
-     const d=new Date(h.ts);
-     html+=`<div class="hist"><div class="d">${d.toLocaleDateString('ru-RU')} ${d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}</div>${esc(h.text)}</div>`;
-   });
- }
- document.getElementById('content').innerHTML=html;
+/* --- изделия --- */
+function renderProds(){
+  const el=document.getElementById('prodlist');
+  if(!DB.products.length){el.innerHTML='<div class="empty">Здесь будут изделия:<br>списываешь материалы — видишь себестоимость 🧶</div>';return;}
+  el.innerHTML=DB.products.map(p=>{
+    const lines=(p.lines||[]).map(l=>'<div class="pline">'+esc(l.name)+' — '+l.qty+' '+esc(l.unit)+' · '+Math.round(l.cost)+' ₽</div>').join('');
+    return '<div class="pcard"><div class="pname">'+esc(p.name)+'</div>'+
+    '<div style="margin-top:4px">Себестоимость материалов: <span class="pcost">'+Math.round(p.cost).toLocaleString('ru-RU')+' ₽</span></div>'+lines+
+    '<div class="pline" style="margin-top:5px">'+fmtDate(p.t)+'</div>'+
+    '<div class="cbtns"><button class="cbtn del" onclick="delProd('+p.id+')">🗑</button></div></div>';
+  }).join('');
 }
-
-function closeOvl(){document.getElementById('ovl').classList.remove('show');}
-document.getElementById('ovl').addEventListener('click',e=>{if(e.target.id==='ovl')closeOvl();});
-
-let pendingPhoto=null;
-function openForm(id){
- editId=id||null; pendingPhoto=null;
- const m=id?db.materials.find(x=>x.id===id):{name:'',comp:'',color:'',weight:'',count:1,price:'',url:'',photo:null};
- document.getElementById('sheet').innerHTML=`
-  <h2>${id?'Изменить моток':'Новый моток'}</h2>
-  <div class="field photopick">
-    <div id="phprev">${m.photo?`<img src="${m.photo}">`:`<div class="ph">🧶</div>`}</div>
-    <div><input type="file" id="phfile" accept="image/*" style="display:none" onchange="pickPhoto(this)">
-    <button class="cbtn" onclick="document.getElementById('phfile').click()">📷 Прикрепить фото</button>
-    <div class="small">сжимается автоматически</div></div>
-  </div>
-  <div class="field"><label>Название</label><input id="f_name" value="${esc(m.name)}" placeholder="Например: Пехорка Ажурная"></div>
-  <div class="field"><label>Состав</label><input id="f_comp" value="${esc(m.comp)}" placeholder="Хлопок 100%"></div>
-  <div class="field"><label>Цвет</label><input id="f_color" value="${esc(m.color)}"></div>
-  <div class="row2">
-    <div class="field"><label>Вес мотка, г</label><input id="f_weight" type="number" min="0" step="1" value="${m.weight||''}"></div>
-    <div class="field"><label>Мотков</label><input id="f_count" type="number" min="0" step="1" value="${m.count!=null?m.count:''}"></div>
-  </div>
-  <div class="field"><label>Цена за моток, ₽</label><input id="f_price" type="number" min="0" step="0.01" value="${m.price||''}"></div>
-  <div class="field"><label>Ссылка, откуда покупали</label><input id="f_url" value="${esc(m.url)}" placeholder="https://…"></div>
-  <button class="save" onclick="saveMat()">Сохранить</button>`;
- document.getElementById('ovl').classList.add('show');
+function openProdForm(){
+  if(!DB.items.length){toast('Сначала занеси материалы на склад');return;}
+  document.getElementById('modal').innerHTML='<h2>Новое изделие</h2>'+
+  '<div class="fld"><label>Название изделия</label><input id="p-name" placeholder="Шарф для Карины"></div>'+
+  '<div id="prows"></div>'+
+  '<button class="cbtn" style="margin-top:6px" onclick="addProw()">+ Добавить материал</button>'+
+  '<button class="savebtn" onclick="saveProd()">Списать и сохранить</button>';
+  addProw();
+  document.getElementById('mask').classList.remove('hidden');
 }
-
-function pickPhoto(inp){
- const f=inp.files[0]; if(!f)return;
- const r=new FileReader();
- r.onload=e=>{const img=new Image();img.onload=()=>{
-   const c=document.createElement('canvas');const k=Math.min(1,420/Math.max(img.width,img.height));
-   c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
-   c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-   pendingPhoto=c.toDataURL('image/jpeg',0.72);
-   document.getElementById('phprev').innerHTML=`<img src="${pendingPhoto}">`;
- };img.src=e.target.result;};
- r.readAsDataURL(f);
-}
-
-function saveMat(){
- const name=document.getElementById('f_name').value.trim();
- if(!name){alert('Введите название');return;}
- const val={
-  name, comp:document.getElementById('f_comp').value.trim(),
-  color:document.getElementById('f_color').value.trim(),
-  weight:parseFloat(document.getElementById('f_weight').value)||0,
-  count:parseFloat(document.getElementById('f_count').value)||0,
-  price:parseFloat(document.getElementById('f_price').value)||0,
-  url:document.getElementById('f_url').value.trim()
- };
- if(pendingPhoto)val.photo=pendingPhoto;
- if(editId){const m=db.materials.find(x=>x.id===editId);Object.assign(m,val);log('Изменён моток: '+name);}
- else{val.id=uid();db.materials.unshift(val);log('Добавлен моток: '+name);}
- save();closeOvl();setTab(0);
-}
-
-function delMat(id){
- const m=db.materials.find(x=>x.id===id);
- if(!confirm('Удалить «'+m.name+'»?'))return;
- db.materials=db.materials.filter(x=>x.id!==id);
- log('Удалён моток: '+m.name);save();render();
-}
-
-function useMat(id){
- const m=db.materials.find(x=>x.id===id);
- const n=prompt('Сколько списать мотков из «'+m.name+'»?','1');
- if(n===null)return;
- const k=parseFloat(n)||0;
- if(k<=0)return;
- m.count=Math.max(0,(m.count||0)-k);
- log('Списано: '+m.name+' — '+k+' мотк.');save();render();
-}
-
-function prodCost(items){
- let c=0;
- items.forEach(it=>{const m=db.materials.find(x=>x.id===it.mid);if(m&&m.weight>0)c+=it.g/m.weight*(m.price||0);});
- return c;
-}
-
-function openProd(id){
- editId=id||null;
- const p=id?db.products.find(x=>x.id===id):{name:'',items:[],price:''};
- prodRows=p.items.map(it=>({mid:it.mid,g:it.g}));
- if(!prodRows.length)prodRows.push({mid:'',g:''});
- document.getElementById('sheet').innerHTML=`
-  <h2>${id?'Изменить изделие':'Новое изделие'}</h2>
-  <div class="field"><label>Название изделия</label><input id="p_name" value="${esc(p.name)}" placeholder="Например: Шарф розовый"></div>
-  <div class="field"><label>Материалы</label><div id="prows"></div>
-    <button class="cbtn" onclick="addRow()" type="button">+ Добавить материал</button></div>
-  <div class="field"><label>Цена продажи, ₽ (необязательно)</label><input id="p_price" type="number" min="0" step="0.01" value="${p.price||''}"></div>
-  <div class="total" id="ptotal"></div>
-  <button class="save" onclick="saveProd()">Сохранить</button>`;
- drawRows();
- document.getElementById('ovl').classList.add('show');
-}
-function addRow(){prodRows.push({mid:'',g:''});drawRows();}
-function rmRow(i){prodRows.splice(i,1);if(!prodRows.length)prodRows.push({mid:'',g:''});drawRows();}
-function drawRows(){
- let html='';
- prodRows.forEach((r,i)=>{
-  const opts=db.materials.map(m=>`<option value="${m.id}" ${r.mid===m.id?'selected':''}>${esc(m.name)}</option>`).join('');
-  html+=`<div class="prow"><select onchange="prodRows[${i}].mid=this.value">${opts||'<option value="">— нет материалов —</option>'}</select>
-   <input type="number" min="0" step="1" placeholder="г" value="${r.g||''}" oninput="prodRows[${i}].g=parseFloat(this.value)||0">
-   <button type="button" onclick="rmRow(${i})">✕</button></div>`;
- });
- document.getElementById('prows').innerHTML=html;
- updateTotal();
-}
-function updateTotal(){
- const c=prodCost(prodRows.filter(r=>r.mid&&r.g>0));
- const t=document.getElementById('ptotal'); if(t)t.textContent='Себестоимость: '+money(c);
+function addProw(){
+  const d=document.createElement('div');d.className='fld';d.dataset.row='1';
+  const opts=DB.items.map(i=>'<option value="'+i.id+'">'+esc(i.name)+' ('+i.qty+' '+esc(i.unit)+')</option>').join('');
+  d.innerHTML='<select class="p-item">'+opts+'</select><input class="p-qty" type="number" step="any" inputmode="decimal" placeholder="Расход" style="margin-top:6px">';
+  document.getElementById('prows').appendChild(d);
 }
 function saveProd(){
- const name=document.getElementById('p_name').value.trim();
- if(!name){alert('Введите название изделия');return;}
- const items=prodRows.filter(r=>r.mid&&r.g>0).map(r=>({mid:r.mid,g:r.g}));
- const val={name,items,cost:prodCost(items),price:parseFloat(document.getElementById('p_price').value)||0};
- if(editId){const p=db.products.find(x=>x.id===editId);Object.assign(p,val);log('Изменено изделие: '+name);}
- else{val.id=uid();db.products.unshift(val);log('Добавлено изделие: '+name);}
- save();closeOvl();setTab(1);
+  const name=document.getElementById('p-name').value.trim();
+  if(!name){toast('Напиши название изделия');return;}
+  const rows=document.querySelectorAll('#prows [data-row]');let lines=[],cost=0;
+  for(const r of rows){
+    const iid=+r.querySelector('.p-item').value, q=parseFloat(r.querySelector('.p-qty').value);
+    if(!q)continue;
+    const it=DB.items.find(x=>x.id===iid);if(!it)continue;
+    const per=it.qty?it.price/it.qty:0, c=per*q;
+    lines.push({name:it.name,qty:q,unit:it.unit,cost:c});cost+=c;
+    it.qty=Math.max(0,it.qty-q);
+  }
+  DB.products.unshift({id:DB.seq++,name,cost,lines,t:Date.now()});
+  addHist('🧶 Изделие: '+name+' — себестоимость '+Math.round(cost)+' ₽');
+  save();closeModal();render();toast('Изделие записано 🧶');
 }
-function delProd(id){
- const p=db.products.find(x=>x.id===id);
- if(!confirm('Удалить «'+p.name+'»?'))return;
- db.products=db.products.filter(x=>x.id!==id);
- log('Удалено изделие: '+p.name);save();render();
+function delProd(id){DB.products=DB.products.filter(p=>p.id!==id);save();renderProds();}
+
+/* --- история --- */
+function renderHist(){
+  const el=document.getElementById('histlist');
+  if(!DB.hist.length){el.innerHTML='<div class="empty">История пока пуста 📖</div>';return;}
+  el.innerHTML=DB.hist.map(h=>'<div class="hrow">'+esc(h.text)+'<div class="hdate">'+fmtDate(h.t)+'</div></div>').join('');
 }
 
-function doExport(){
- const blob=new Blob([JSON.stringify(db)],{type:'application/json'});
- const a=document.createElement('a');a.href=URL.createObjectURL(blob);
- a.download='polka-lovesheri-копия.json';a.click();
- log('Сделана копия склада');save();
+/* --- копия / восстановление --- */
+function doBackup(){
+  const blob=new Blob([JSON.stringify(DB,null,1)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='polka-lovesheri-'+new Date().toISOString().slice(0,10)+'.json';a.click();
+  toast('Копия сохранена 💾');
 }
-function doImport(inp){
- const f=inp.files[0];if(!f)return;
- const r=new FileReader();
- r.onload=e=>{
-  try{
-   const d=JSON.parse(e.target.result);
-   if(d&&(Array.isArray(d.materials)||Array.isArray(d.products))){
-     db=Object.assign({materials:[],products:[],history:[]},d);
-     log('Восстановлено из копии');save();render();closeOvl();
-     alert('Готово! Склад восстановлен.');
-   } else {alert('Файл не похож на копию Полки.');}
-  }catch(err){alert('Не получилось прочитать файл.');}
-  inp.value='';
- };
- r.readAsText(f);
+function doRestore(inp){
+  const f=inp.files[0];if(!f)return;
+  const rd=new FileReader();
+  rd.onload=e=>{
+    try{
+      const d=JSON.parse(e.target.result);
+      if(!Array.isArray(d.items))throw 0;
+      if(!confirm('Заменить текущий склад на копию?'))return;
+      DB={items:d.items.map(normItem),products:d.products||[],hist:d.hist||[],seq:d.seq||DB.seq};
+      save();render();toast('Склад восстановлен 🧺');
+    }catch(err){toast('Не получилось прочитать копию 😕');}
+  };
+  rd.readAsText(f);inp.value='';
 }
-
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 render();
 </script>
 </body>
