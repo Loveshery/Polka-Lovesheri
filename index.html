@@ -1,337 +1,487 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#F7F0DF">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Полка Lovesheri</title>
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#FAF3E3">
 <style>
 :root{
-  --bg:#F7F0DF; --card:#FFFBF2; --ink:#4A3A32; --soft:#8A7568;
-  --accent:#C96A63; --accent-dark:#A94F48; --line:#E8DCC8;
+  --bg:#FAF3E3; --card:#FFFDF7; --ink:#5B4636; --soft:#8A7360;
+  --accent:#C9716F; --accent-dark:#B05A58; --line:#EBDCC4; --chip:#F6EAD6;
 }
 *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
-body{margin:0; font-family:'Segoe UI',system-ui,sans-serif; background:var(--bg); color:var(--ink)}
-header{background:linear-gradient(180deg,#F3E8D2,#F7F0DF); padding:14px 16px 10px; position:sticky; top:0; z-index:10; box-shadow:0 1px 0 var(--line)}
-.hrow{display:flex; align-items:center; gap:10px}
-.logo{width:42px; height:42px; border-radius:12px; object-fit:cover; box-shadow:0 1px 3px rgba(0,0,0,.12)}
-h1{font-size:22px; margin:0; letter-spacing:.2px}
-.hbtns{display:flex; gap:8px; margin-top:10px}
-.hbtn{flex:1; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:9px 6px; font-size:13.5px; color:var(--ink); text-align:center; cursor:pointer}
-nav{display:flex; background:var(--card); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:9}
-nav button{flex:1; padding:12px 4px; border:none; background:none; font-size:14.5px; color:var(--soft); border-bottom:3px solid transparent; font-weight:600}
-nav button.on{color:var(--accent-dark); border-bottom-color:var(--accent)}
-main{padding:14px 14px 90px; max-width:720px; margin:0 auto}
-.search{width:100%; padding:12px 14px; border-radius:14px; border:1px solid var(--line); background:var(--card); font-size:15px; color:var(--ink); outline:none}
-.fab{position:fixed; right:18px; bottom:22px; background:var(--accent); color:#fff; border:none; border-radius:28px; padding:15px 22px; font-size:16px; font-weight:600; box-shadow:0 4px 14px rgba(169,79,72,.35); cursor:pointer; z-index:20}
-.fab:active{transform:scale(.97)}
-.card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:12px; margin-bottom:12px; display:flex; gap:12px; align-items:flex-start}
-.thumb{width:72px; height:72px; border-radius:12px; object-fit:cover; flex-shrink:0; background:#F9F1E0}
-.thumb.ph{display:flex; align-items:center; justify-content:center}
-.thumb.ph svg{width:100%; height:100%}
-.cbody{flex:1; min-width:0}
-.cname{font-weight:700; font-size:16px}
-.csub{font-size:13px; color:var(--soft); margin-top:2px}
-.cqty{display:inline-block; margin-top:6px; background:#F3E8D2; color:var(--accent-dark); border-radius:10px; padding:3px 9px; font-size:13px; font-weight:600}
-.cacts{display:flex; gap:6px; margin-top:8px; flex-wrap:wrap}
-.cbtn{border:1px solid var(--line); background:#FDF7EA; border-radius:10px; padding:5px 10px; font-size:13px; color:var(--ink); cursor:pointer; text-decoration:none}
-.empty{text-align:center; color:var(--soft); padding:50px 20px; font-size:15px; line-height:1.6}
-.overlay{position:fixed; inset:0; background:rgba(74,58,50,.45); z-index:30; display:none; align-items:flex-end; justify-content:center}
-.overlay.show{display:flex}
-.sheet{background:var(--bg); width:100%; max-width:720px; max-height:92vh; overflow-y:auto; border-radius:22px 22px 0 0; padding:18px 16px 30px}
-.sheet h2{margin:0 0 14px; font-size:19px}
-label{display:block; font-size:13px; color:var(--soft); margin:12px 0 4px; font-weight:600}
-input[type=text],input[type=number],input[type=url],textarea,select{width:100%; padding:11px 12px; border-radius:12px; border:1px solid var(--line); background:var(--card); font-size:15px; color:var(--ink); outline:none; font-family:inherit}
-textarea{min-height:70px; resize:vertical}
-.row2{display:flex; gap:10px}
-.row2>div{flex:1}
-.photoPick{display:flex; align-items:center; gap:12px}
-.photoPrev{width:64px; height:64px; border-radius:12px; object-fit:cover; background:#F9F1E0}
-.photoPh{width:64px; height:64px; border-radius:12px; background:#F9F1E0; display:flex; align-items:center; justify-content:center}
-.pbtn{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 14px; font-size:14px; color:var(--ink); cursor:pointer}
-.primary{width:100%; margin-top:18px; background:var(--accent); color:#fff; border:none; border-radius:14px; padding:14px; font-size:16px; font-weight:600; cursor:pointer}
-.secondary{width:100%; margin-top:10px; background:var(--card); color:var(--accent-dark); border:1px solid var(--line); border-radius:14px; padding:12px; font-size:15px; font-weight:600; cursor:pointer}
-.hrow-item{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:11px 14px; margin-bottom:10px; font-size:14px}
-.hdate{color:var(--soft); font-size:12px; margin-top:3px}
-.sect{font-size:13px; color:var(--soft); font-weight:700; margin:16px 0 6px; text-transform:uppercase; letter-spacing:.5px}
-.total{background:#F3E8D2; border-radius:14px; padding:12px 14px; font-size:15px; display:flex; justify-content:space-between; margin-top:10px}
-.total b{color:var(--accent-dark)}
+body{margin:0; background:var(--bg); color:var(--ink); font-family:'PT Sans',system-ui,sans-serif; padding-bottom:96px}
+header{background:var(--bg); padding:14px 16px 8px; display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+.brand{display:flex; align-items:center; gap:10px; flex:1; min-width:180px}
+.brand img{width:44px; height:44px; border-radius:12px; box-shadow:0 1px 4px rgba(91,70,54,.18)}
+.brand h1{font-size:19px; margin:0; line-height:1.15}
+.subtitle{font-size:11px; color:var(--soft)}
+.top-actions{display:flex; gap:8px}
+.top-actions button{background:var(--card); border:1px solid var(--line); color:var(--ink); border-radius:12px; padding:9px 12px; font-size:13px; font-family:inherit}
+.tabs{position:sticky; top:0; z-index:5; display:flex; background:var(--bg); padding:6px 16px 0; border-bottom:2px solid var(--line)}
+.tab{flex:1; background:none; border:none; font-family:inherit; font-size:15px; color:var(--soft); padding:10px 4px 12px; border-bottom:3px solid transparent; margin-bottom:-2px}
+.tab.active{color:var(--accent-dark); border-color:var(--accent); font-weight:700}
+main{padding:14px 16px}
+#search{width:100%; padding:12px 14px; border:1px solid var(--line); border-radius:14px; background:var(--card); font-size:15px; color:var(--ink); font-family:inherit; margin-bottom:14px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:12px; margin-bottom:12px; display:flex; gap:12px}
+.card .ph{width:84px; height:84px; border-radius:14px; object-fit:cover; flex:none; background:var(--chip)}
+.card .body{flex:1; min-width:0}
+.card h3{margin:0 0 4px; font-size:16px; line-height:1.25}
+.chips{display:flex; flex-wrap:wrap; gap:5px; margin:4px 0 6px}
+.chip{background:var(--chip); color:var(--soft); font-size:11px; padding:3px 8px; border-radius:8px}
+.rest{font-size:15px; font-weight:700; color:var(--accent-dark)}
+.used{font-size:12px; color:var(--soft)}
+.meta{font-size:12px; color:var(--soft); margin-top:3px}
+.card .btns{display:flex; flex-direction:column; gap:6px; justify-content:center}
+.mini{border:1px solid var(--line); background:var(--bg); border-radius:10px; padding:7px 9px; font-size:12px; font-family:inherit; color:var(--ink); white-space:nowrap}
+.mini.warm{background:var(--accent); border-color:var(--accent); color:#fff; font-weight:700}
+.empty{text-align:center; color:var(--soft); padding:40px 20px; font-size:15px; line-height:1.6}
+#fab{position:fixed; right:16px; bottom:calc(16px + env(safe-area-inset-bottom)); background:var(--accent); color:#fff; border:none; border-radius:28px; padding:15px 22px; font-size:16px; font-weight:700; font-family:inherit; box-shadow:0 4px 14px rgba(176,90,88,.4); z-index:10}
+.overlay{position:fixed; inset:0; background:rgba(91,70,54,.45); z-index:20; display:none; align-items:flex-end; justify-content:center}
+.overlay.open{display:flex}
+.sheet{background:var(--bg); width:100%; max-width:520px; max-height:92vh; overflow-y:auto; border-radius:22px 22px 0 0; padding:18px 16px calc(20px + env(safe-area-inset-bottom))}
+.sheet h2{margin:0 0 14px; font-size:18px}
+.field{margin-bottom:10px}
+.field label{display:block; font-size:12px; color:var(--soft); margin-bottom:4px}
+.field input,.field select,.field textarea{width:100%; padding:11px 12px; border:1px solid var(--line); border-radius:12px; background:var(--card); font-size:15px; color:var(--ink); font-family:inherit}
+.field textarea{min-height:64px; resize:vertical}
+.row2{display:flex; gap:8px}
+.row2 .field{flex:1}
+.photo-prev{width:100%; max-height:180px; object-fit:cover; border-radius:14px; border:1px solid var(--line); display:none}
+.save-btn{width:100%; background:var(--accent); border:none; color:#fff; font-size:16px; font-weight:700; font-family:inherit; padding:14px; border-radius:14px; margin-top:6px}
+.ghost-btn{width:100%; background:none; border:none; color:var(--soft); font-size:14px; font-family:inherit; padding:10px; margin-top:2px}
+.linkline{font-size:14px}
+.linkline a{color:var(--accent-dark); font-weight:700; text-decoration:none}
+.pcard{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:14px; margin-bottom:12px}
+.pcard h3{margin:0 0 6px; font-size:16px}
+.pnum{font-size:14px; margin:2px 0}
+.pnum b{color:var(--accent-dark)}
+.mline{font-size:13px; color:var(--soft); padding:5px 0; border-top:1px dashed var(--line)}
+.hitem{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px 14px; margin-bottom:8px}
+.htime{font-size:11px; color:var(--soft)}
+.htext{font-size:14px; margin-top:2px}
+#toast{position:fixed; left:50%; bottom:calc(90px + env(safe-area-inset-bottom)); transform:translateX(-50%); background:var(--ink); color:#fff; padding:10px 18px; border-radius:20px; font-size:14px; opacity:0; transition:opacity .3s; pointer-events:none; z-index:50; max-width:90vw; text-align:center}
+#toast.show{opacity:.95}
 </style>
 </head>
 <body>
 <header>
-  <div class="hrow">
-    <img class="logo" src="icon-192.png" alt="">
-    <h1>Полка Lovesheri</h1>
+  <div class="brand">
+    <img src="icon-192.png" alt="Полка Lovesheri">
+    <div><h1>Полка Lovesheri</h1><div class="subtitle">учёт материалов вязальной мастерской</div></div>
   </div>
-  <div class="hbtns">
-    <button class="hbtn" onclick="backup()">💾 Копия</button>
-    <button class="hbtn" onclick="document.getElementById('restoreFile').click()">📥 Восстановить</button>
-    <input type="file" id="restoreFile" accept=".json" style="display:none" onchange="restore(event)">
+  <div class="top-actions">
+    <button id="btnBackup">💾 Копия</button>
+    <button id="btnRestore">📥 Восстановить</button>
   </div>
 </header>
-<nav>
-  <button class="on" id="tabShelf" onclick="switchTab('shelf')">Склад</button>
-  <button id="tabMakes" onclick="switchTab('makes')">Изделия</button>
-  <button id="tabHist" onclick="switchTab('hist')">История</button>
+<input type="file" id="restoreFile" accept=".json,application/json" hidden>
+<nav class="tabs">
+  <button class="tab active" data-tab="stock">Склад</button>
+  <button class="tab" data-tab="items">Изделия</button>
+  <button class="tab" data-tab="history">История</button>
 </nav>
-<main id="main"></main>
-<button class="fab" onclick="openForm()">+ Положить на полку</button>
+<main>
+  <section id="tab-stock">
+    <input id="search" placeholder="Поиск по названию или материалу…">
+    <div id="stockList"></div>
+  </section>
+  <section id="tab-items" hidden>
+    <button id="btnNewProduct" class="mini warm" style="margin-bottom:12px">+ Новое изделие</button>
+    <div id="productList"></div>
+  </section>
+  <section id="tab-history" hidden><div id="historyList"></div></section>
+</main>
+<button id="fab">+ Положить на полку</button>
+<div id="toast"></div>
 
-<div class="overlay" id="overlay" onclick="if(event.target===this)closeForm()">
-  <div class="sheet" id="sheet"></div>
-</div>
+<!-- Форма материала -->
+<div class="overlay" id="mOverlay"><div class="sheet">
+  <h2 id="mTitle">Что кладём на полку?</h2>
+  <div class="field"><label>Фото (необязательно)</label><img id="mPhotoPrev" class="photo-prev" alt=""><input type="file" id="mPhoto" accept="image/*"></div>
+  <div class="field"><label>Название</label><input id="mName" placeholder="Например: Alize Forever"></div>
+  <div class="field"><label>Материал</label><input id="mMat" placeholder="Например: хлопок 60%"></div>
+  <div class="row2">
+    <div class="field"><label>Цвет</label><input id="mColor"></div>
+    <div class="field"><label>Толщина нити / характеристика</label><input id="mThick" placeholder="Например: 100 г / 300 м"></div>
+  </div>
+  <div class="row2">
+    <div class="field"><label>Количество</label><input id="mQty" type="number" step="any" min="0"></div>
+    <div class="field"><label>Единица</label><select id="mUnit"></select></div>
+  </div>
+  <div class="row2">
+    <div class="field"><label>Метраж, м</label><input id="mLen" type="number" step="any"></div>
+    <div class="field"><label>Вес, г</label><input id="mWt" type="number" step="any"></div>
+  </div>
+  <div class="field"><label>Стоимость, ₽ (за единицу)</label><input id="mPrice" type="number" step="any"></div>
+  <div class="field"><label>Ссылка, откуда покупали</label><input id="mLink" type="url" placeholder="https://…"></div>
+  <div class="field"><label>Заметки</label><textarea id="mNotes" placeholder="Партия, номер dye lot, впечатления…"></textarea></div>
+  <button class="save-btn" id="mSave">Сохранить</button>
+  <button class="ghost-btn" id="mDelete" hidden>Удалить материал</button>
+  <button class="ghost-btn" id="mCancel">Отмена</button>
+</div></div>
+
+<!-- Расход -->
+<div class="overlay" id="uOverlay"><div class="sheet">
+  <h2>Расход</h2>
+  <p id="uInfo" style="font-size:14px; color:var(--soft); margin-top:0"></p>
+  <div class="row2">
+    <div class="field" style="flex:2"><label>Сколько берём</label><input id="uQty" type="number" step="any" min="0"></div>
+    <div class="field"><label>Единица</label><input id="uUnit" disabled></div>
+  </div>
+  <div class="field"><label>Заметка (на что берём)</label><input id="uNote" placeholder="Например: шарф для Карины"></div>
+  <button class="save-btn" id="uSave">Списать с полки</button>
+  <button class="ghost-btn" id="uCancel">Отмена</button>
+</div></div>
+
+<!-- Форма изделия -->
+<div class="overlay" id="pOverlay"><div class="sheet">
+  <h2 id="pTitle">Новое изделие</h2>
+  <div class="field"><label>Название изделия</label><input id="pName" placeholder="Например: шарф в горошек"></div>
+  <div class="field"><label>Стоимость изделия, ₽</label><input id="pPrice" type="number" step="any" placeholder="Сколько планируете продать"></div>
+  <div class="field"><label>Материалы</label><div class="row2">
+    <div style="flex:2"><select id="pMat"></select></div>
+    <div style="flex:1"><input id="pQty" type="number" step="any" min="0" placeholder="Сколько"></div>
+  </div>
+  <button class="mini warm" id="pAddLine" style="width:100%; margin-top:8px; padding:10px">＋ Добавить материал</button></div>
+  <div id="pLines"></div>
+  <div class="pcard" style="margin:10px 0; background:var(--chip); border:none">
+    <div class="pnum">Себестоимость материалов: <b id="pCost">0 ₽</b></div>
+    <div class="pnum">Прибыль: <b id="pProfit">—</b></div>
+  </div>
+  <button class="save-btn" id="pSave">Сохранить изделие</button>
+  <button class="ghost-btn" id="pCancel">Отмена</button>
+</div></div>
 
 <script>
 const UNITS = ['моток','бобина','г','кг','шт','мл','лист','набор'];
-const YARN_SVG = `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="58" fill="#F9F1E0"/><g><circle cx="59" cy="60" r="28" fill="#C96A63"/><path d="M33 52 C42 45 78 44 86 53" stroke="#A94F48" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M31.5 61 C43 53 77 53 87 63" stroke="#A94F48" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M33.5 71 C45 63 75 63 84.5 73" stroke="#A94F48" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M41 81 C50 75 70 75 77 81" stroke="#A94F48" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M86 74 C 97 70 103 82 95 92 C 88 99 78 96 80 89" stroke="#C96A63" stroke-width="4.5" fill="none" stroke-linecap="round"/></g></svg>`;
+const KEY = 'polka_lovesheri';
+const CLUBOK = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22200%22%20height%3D%22160%22%3E%3Crect%20width%3D%22200%22%20height%3D%22160%22%20rx%3D%2218%22%20fill%3D%22%23FBF4E6%22%2F%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%2282%22%20r%3D%2246%22%20fill%3D%22%23C9716F%22%2F%3E%3Cpath%20d%3D%22M56%2080%20Q100%2040%20142%2074%22%20stroke%3D%22%23E8A8A5%22%20stroke-width%3D%227%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M58%2096%20Q100%2060%20140%2092%22%20stroke%3D%22%23E8A8A5%22%20stroke-width%3D%227%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M70%20114%20Q108%2082%20138%20108%22%20stroke%3D%22%23E8A8A5%22%20stroke-width%3D%227%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M142%2094%20Q170%20110%20158%20138%20Q148%20158%20126%20150%22%20stroke%3D%22%23C9716F%22%20stroke-width%3D%226%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2284%22%20cy%3D%2268%22%20r%3D%226%22%20fill%3D%22%23F2C6C4%22%2F%3E%3C%2Fsvg%3E';
+let DB = load();
+let editingId = null, spendingId = null, prodDraft = null;
 
-let items = JSON.parse(localStorage.getItem('polka_items')||'[]');
-let makes = JSON.parse(localStorage.getItem('polka_makes')||'[]');
-let hist  = JSON.parse(localStorage.getItem('polka_hist')||'[]');
-let tab = 'shelf';
-let editId = null;
-
-function save(){ localStorage.setItem('polka_items', JSON.stringify(items));
-  localStorage.setItem('polka_makes', JSON.stringify(makes));
-  localStorage.setItem('polka_hist', JSON.stringify(hist)); }
-function log(text){ hist.unshift({d:new Date().toISOString(), t:text}); hist = hist.slice(0,300); }
-function esc(s){ return (s||'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
-function fmt(n){ if(n===undefined||n===null||n==='') return ''; const v=Number(n); return isNaN(v)? String(n) : (Math.round(v*100)/100).toString().replace('.',','); }
-
-function switchTab(t){ tab=t;
-  document.getElementById('tabShelf').classList.toggle('on', t==='shelf');
-  document.getElementById('tabMakes').classList.toggle('on', t==='makes');
-  document.getElementById('tabHist').classList.toggle('on', t==='hist');
-  render();
+function load(){
+  try{
+    const s = localStorage.getItem(KEY);
+    if(s){
+      const d = JSON.parse(s);
+      d.materials = (d.materials||[]).map(m => Object.assign({usedTotal:0}, m, {material: m.material || m.composition || ''}));
+      d.products = d.products||[]; d.history = d.history||[];
+      return d;
+    }
+  }catch(e){}
+  return {materials:[], products:[], history:[]};
 }
+function save(){ localStorage.setItem(KEY, JSON.stringify(DB)); }
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+function esc(t){ return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function fmtQty(n){ return (Math.round(n*1000)/1000).toString().replace('.',','); }
+function fmtMoney(n){ return (Math.round(n*100)/100).toLocaleString('ru-RU') + ' ₽'; }
+function fmtTime(ts){ const d = new Date(ts); return d.toLocaleDateString('ru-RU') + ' ' + d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}); }
+function logH(type,text){ DB.history.unshift({ts:Date.now(),type:type,text:text}); if(DB.history.length>500)DB.history.length=500; }
+function toast(t){ const el = document.getElementById('toast'); el.textContent = t; el.classList.add('show'); setTimeout(()=>el.classList.remove('show'), 2600); }
+function matById(id){ return DB.materials.find(m => m.id === id); }
+function unitOf(m){ return m.unit || 'шт'; }
 
-function placeholder(){ return '<div class="thumb ph">'+YARN_SVG+'</div>'; }
+/* ---------- вкладки ---------- */
+document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x === b));
+  ['stock','items','history'].forEach(t => document.getElementById('tab-'+t).hidden = (t !== b.dataset.tab));
+}));
 
-function render(){
-  const m = document.getElementById('main');
-  if(tab==='shelf') m.innerHTML = renderShelf();
-  if(tab==='makes') m.innerHTML = renderMakes();
-  if(tab==='hist')  m.innerHTML = renderHist();
-}
-
-function renderShelf(){
-  const q = (document.getElementById('q_'+tab) ? '' : '');
-  let html = '<input class="search" id="searchBox" placeholder="Поиск по названию или материалу…" oninput="renderShelfList()" value="'+esc(window._q||'')+'">';
-  html += '<div id="shelfList">' + shelfList(window._q||'') + '</div>';
-  return html;
-}
-function shelfList(q){
-  const query = (q||'').trim().toLowerCase();
-  const list = items.filter(i=> !query || (i.name+' '+(i.material||'')+' '+(i.color||'')).toLowerCase().includes(query));
-  if(!items.length) return '<div class="empty">Пока пусто.<br>Нажми «+ Положить на полку»,<br>чтобы занести первый моток 🧶</div>';
-  if(!list.length) return '<div class="empty">Ничего не нашлось 🔍</div>';
-  return list.map(i=>{
-    const qty = fmt(i.qty)+' '+(i.unit||'');
-    const sub = [i.material, i.color, i.thickness].filter(Boolean).map(esc).join(' · ');
-    let acts = '';
-    if(i.link) acts += '<a class="cbtn" href="'+esc(i.link)+'" target="_blank" rel="noopener">🔗 Где покупали</a>';
-    acts += '<button class="cbtn" onclick="openForm(\''+i.id+'\')">✎ Изменить</button>';
-    acts += '<button class="cbtn" onclick="delItem(\''+i.id+'\')">✕</button>';
-    return '<div class="card">'+(i.photo? '<img class="thumb" src="'+i.photo+'">' : placeholder())+
-      '<div class="cbody"><div class="cname">'+esc(i.name)+'</div>'+
-      (sub? '<div class="csub">'+sub+'</div>':'')+
-      (i.notes? '<div class="csub">📝 '+esc(i.notes)+'</div>':'')+
-      '<div><span class="cqty">'+esc(qty)+'</span></div>'+
-      '<div class="cacts">'+acts+'</div></div></div>';
+/* ---------- склад ---------- */
+function renderStock(){
+  const q = document.getElementById('search').value.trim().toLowerCase();
+  const list = DB.materials.filter(m => !q || (m.name||'').toLowerCase().includes(q) || (m.material||'').toLowerCase().includes(q));
+  const box = document.getElementById('stockList');
+  if(!list.length){
+    box.innerHTML = '<div class="empty">' + (q ? 'Ничего не нашлось' : 'Пока пусто. Нажмите «＋ Положить на полку», чтобы занести первый моток 🧶') + '</div>';
+    return;
+  }
+  box.innerHTML = list.map(m => {
+    const u = unitOf(m);
+    const used = m.usedTotal || 0;
+    const chips = [
+      m.material ? 'материал: ' + esc(m.material) : '',
+      m.color ? esc(m.color) : '',
+      m.thickness ? esc(m.thickness) : ''
+    ].filter(Boolean).map(c => '<span class="chip">' + c + '</span>').join('');
+    const meta = [
+      m.length ? 'метраж: ' + fmtQty(m.length) + ' м' : '',
+      m.weight ? 'вес: ' + fmtQty(m.weight) + ' г' : '',
+      m.price ? 'цена: ' + fmtMoney(m.price) + '/' + esc(u) : ''
+    ].filter(Boolean).join(' · ');
+    return '<div class="card">' +
+      '<img class="ph" src="' + (m.photo || CLUBOK) + '" alt="">' +
+      '<div class="body"><h3>' + esc(m.name || 'Без названия') + '</h3>' +
+      (chips ? '<div class="chips">' + chips + '</div>' : '') +
+      '<div class="rest">Остаток: ' + fmtQty(m.qty) + ' ' + esc(u) + '</div>' +
+      (used > 0 ? '<div class="used">взято всего: ' + fmtQty(used) + ' ' + esc(u) + '</div>' : '') +
+      (meta ? '<div class="meta">' + meta + '</div>' : '') +
+      (m.notes ? '<div class="meta">' + esc(m.notes) + '</div>' : '') +
+      '</div>' +
+      '<div class="btns">' +
+      (m.link ? '<a class="mini" style="text-align:center" href="' + esc(m.link) + '" target="_blank" rel="noopener">🔗 Где покупали</a>' : '') +
+      '<button class="mini warm" onclick="openSpend(\'' + m.id + '\')">− Расход</button>' +
+      '<button class="mini" onclick="openMatForm(\'' + m.id + '\')">✎ Изменить</button>' +
+      '</div></div>';
   }).join('');
 }
-function renderShelfList(){ window._q = document.getElementById('searchBox').value; document.getElementById('shelfList').innerHTML = shelfList(window._q); }
+document.getElementById('search').addEventListener('input', renderStock);
 
-function renderMakes(){
-  let html = '';
-  if(!makes.length) html += '<div class="empty">Изделий пока нет.<br>Заведи первое — и считай себестоимость 🧶</div>';
-  makes.forEach(p=>{
-    let cost = 0, rows='';
-    (p.uses||[]).forEach(u=>{
-      const it = items.find(x=>x.id===u.itemId);
-      let share = 0;
-      if(it){ const q = Number(it.qty)||0; share = q>0 ? (Number(it.cost)||0) * (Number(u.amount)||0)/q : (Number(u.manual)||0); }
-      cost += share;
-      rows += '<div class="csub">• '+esc(it? it.name : 'материал удалён')+' — '+esc(fmt(u.amount))+' '+(u.unit||'')+' → '+fmt(Math.round(share*100)/100)+' ₽</div>';
-    });
-    const profit = (Number(p.price)||0) - cost;
-    html += '<div class="card"><div class="cbody"><div class="cname">'+esc(p.name)+'</div>'+rows+
-      '<div class="total"><span>Себестоимость</span><b>'+fmt(Math.round(cost*100)/100)+' ₽</b></div>'+
-      (p.price? '<div class="total"><span>Цена продажи '+fmt(p.price)+' ₽</span><b>'+(profit>=0?'+':'')+fmt(Math.round(profit*100)/100)+' ₽</b></div>':'')+
-      '<div class="cacts"><button class="cbtn" onclick="openMake(\''+p.id+'\')">✎ Изменить</button>'+
-      '<button class="cbtn" onclick="delMake(\''+p.id+'\')">✕</button></div></div></div>';
-  });
-  html += '<button class="secondary" onclick="openMake()">+ Новое изделие</button>';
-  return html;
+/* ---------- форма материала ---------- */
+const mOverlay = document.getElementById('mOverlay');
+function fillUnitSelect(){
+  document.getElementById('mUnit').innerHTML = UNITS.map(u => '<option>' + u + '</option>').join('');
 }
+function openMatForm(id){
+  editingId = id || null;
+  const m = id ? matById(id) : {};
+  document.getElementById('mTitle').textContent = id ? 'Изменить материал' : 'Что кладём на полку?';
+  document.getElementById('mName').value = m.name || '';
+  document.getElementById('mMat').value = m.material || '';
+  document.getElementById('mColor').value = m.color || '';
+  document.getElementById('mThick').value = m.thickness || '';
+  document.getElementById('mQty').value = m.qty != null ? m.qty : '';
+  document.getElementById('mUnit').value = UNITS.includes(m.unit) ? m.unit : UNITS[0];
+  document.getElementById('mLen').value = m.length != null ? m.length : '';
+  document.getElementById('mWt').value = m.weight != null ? m.weight : '';
+  document.getElementById('mPrice').value = m.price != null ? m.price : '';
+  document.getElementById('mLink').value = m.link || '';
+  document.getElementById('mNotes').value = m.notes || '';
+  const prev = document.getElementById('mPhotoPrev');
+  if(m.photo){ prev.src = m.photo; prev.style.display = 'block'; } else { prev.style.display = 'none'; prev.removeAttribute('src'); }
+  document.getElementById('mPhoto').value = '';
+  document.getElementById('mDelete').hidden = !id;
+  mOverlay.classList.add('open');
+}
+document.getElementById('fab').onclick = () => openMatForm(null);
+document.getElementById('mCancel').onclick = () => mOverlay.classList.remove('open');
+document.getElementById('mPhoto').addEventListener('change', e => {
+  const f = e.target.files[0]; if(!f) return;
+  const img = new Image();
+  img.onload = () => {
+    const max = 640;
+    let w = img.width, h = img.height;
+    if(Math.max(w,h) > max){ const k = max/Math.max(w,h); w = Math.round(w*k); h = Math.round(h*k); }
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    c.getContext('2d').drawImage(img, 0, 0, w, h);
+    const url = c.toDataURL('image/jpeg', 0.65);
+    const prev = document.getElementById('mPhotoPrev');
+    prev.src = url; prev.style.display = 'block';
+    prev.dataset.url = url;
+  };
+  img.src = URL.createObjectURL(f);
+});
+document.getElementById('mSave').onclick = () => {
+  const prev = document.getElementById('mPhotoPrev');
+  const data = {
+    name: document.getElementById('mName').value.trim(),
+    material: document.getElementById('mMat').value.trim(),
+    color: document.getElementById('mColor').value.trim(),
+    thickness: document.getElementById('mThick').value.trim(),
+    qty: parseFloat(document.getElementById('mQty').value) || 0,
+    unit: document.getElementById('mUnit').value,
+    length: parseFloat(document.getElementById('mLen').value) || null,
+    weight: parseFloat(document.getElementById('mWt').value) || null,
+    price: parseFloat(document.getElementById('mPrice').value) || null,
+    link: document.getElementById('mLink').value.trim(),
+    notes: document.getElementById('mNotes').value.trim(),
+    photo: prev.dataset.url || null
+  };
+  if(editingId){
+    const m = matById(editingId);
+    if(m && m.photo && !data.photo) data.photo = m.photo;
+    Object.assign(m, data);
+    logH('edit', 'Изменено: «' + (data.name || 'материал') + '» — остаток ' + fmtQty(m.qty) + ' ' + unitOf(m));
+    toast('Изменения сохранены');
+  }else{
+    if(!data.name){ toast('Дайте материалу название 🙂'); return; }
+    DB.materials.unshift(Object.assign({id: uid(), usedTotal: 0}, data));
+    logH('add', 'На полку: «' + data.name + '» — ' + fmtQty(data.qty) + ' ' + data.unit);
+    toast('Положили на полку 🧶');
+  }
+  save(); renderAll(); mOverlay.classList.remove('open');
+};
+document.getElementById('mDelete').onclick = () => {
+  const m = matById(editingId); if(!m) return;
+  if(!confirm('Убрать «' + (m.name||'') + '» с полки совсем?')) return;
+  DB.materials = DB.materials.filter(x => x.id !== editingId);
+  logH('del', 'Удалено: «' + (m.name||'') + '»');
+  save(); renderAll(); mOverlay.classList.remove('open'); toast('Убрали с полки');
+};
 
-function renderHist(){
-  if(!hist.length) return '<div class="empty">История пока пуста 📜</div>';
-  return hist.map(h=>{
-    const d = new Date(h.d);
-    const ds = d.toLocaleDateString('ru-RU')+' '+d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
-    return '<div class="hrow-item">'+esc(h.t)+'<div class="hdate">'+ds+'</div></div>';
+/* ---------- расход ---------- */
+const uOverlay = document.getElementById('uOverlay');
+function openSpend(id){
+  spendingId = id;
+  const m = matById(id); if(!m) return;
+  document.getElementById('uInfo').textContent = '«' + (m.name||'') + '» · на полке сейчас: ' + fmtQty(m.qty) + ' ' + unitOf(m);
+  document.getElementById('uQty').value = '';
+  document.getElementById('uUnit').value = unitOf(m);
+  document.getElementById('uNote').value = '';
+  uOverlay.classList.add('open');
+}
+document.getElementById('uCancel').onclick = () => uOverlay.classList.remove('open');
+document.getElementById('uSave').onclick = () => {
+  const m = matById(spendingId); if(!m) return;
+  const amt = parseFloat(document.getElementById('uQty').value);
+  if(!amt || amt <= 0){ toast('Укажите, сколько берём'); return; }
+  const before = m.qty;
+  m.qty = Math.max(0, +(m.qty - amt).toFixed(3));
+  m.usedTotal = (m.usedTotal || 0) + amt;
+  const note = document.getElementById('uNote').value.trim();
+  let text = 'Расход: «' + (m.name||'') + '» −' + fmtQty(amt) + ' ' + unitOf(m) + ' · было ' + fmtQty(before) + ', осталось ' + fmtQty(m.qty);
+  if(amt > before) text += ' (взяли больше, чем было)';
+  if(note) text += ' · ' + note;
+  logH('use', text);
+  save(); renderAll(); uOverlay.classList.remove('open');
+  toast('Списали: −' + fmtQty(amt) + ' ' + unitOf(m) + ' 🧶');
+};
+
+/* ---------- изделия ---------- */
+const pOverlay = document.getElementById('pOverlay');
+function renderProducts(){
+  const box = document.getElementById('productList');
+  if(!DB.products.length){ box.innerHTML = '<div class="empty">Изделий пока нет. Нажмите «＋ Новое изделие» 🪡</div>'; return; }
+  box.innerHTML = DB.products.map(p => {
+    const cost = costOf(p);
+    const profit = p.price != null && p.price !== '' ? p.price - cost : null;
+    const lines = (p.lines||[]).map(l => {
+      const m = matById(l.matId);
+      const price = m && m.price ? m.price : 0;
+      return '<div class="mline">' + esc(m ? m.name : 'материал удалён') + ' — ' + fmtQty(l.qty) + ' ' + (m ? esc(unitOf(m)) : '') + ' = ' + fmtMoney(l.qty * price) + '</div>';
+    }).join('');
+    return '<div class="pcard"><h3>' + esc(p.name) + '</h3>' +
+      '<div class="pnum">Стоимость изделия: <b>' + (p.price != null && p.price !== '' ? fmtMoney(p.price) : 'не задана') + '</b></div>' +
+      '<div class="pnum">Себестоимость: <b>' + fmtMoney(cost) + '</b></div>' +
+      (profit != null ? '<div class="pnum">Прибыль: <b>' + fmtMoney(profit) + '</b></div>' : '') +
+      (lines ? '<div style="margin-top:8px">' + lines + '</div>' : '') +
+      '<div style="display:flex; gap:8px; margin-top:10px">' +
+      '<button class="mini" onclick="openProductForm(\'' + p.id + '\')">✎ Изменить</button>' +
+      '<button class="mini" onclick="delProduct(\'' + p.id + '\')">🗑 Удалить</button></div></div>';
   }).join('');
 }
-
-function openForm(id){
-  editId = id||null;
-  const it = id? items.find(x=>x.id===id) : {};
-  const unitOpts = UNITS.map(u=>'<option'+(it.unit===u?' selected':'')+'>'+u+'</option>').join('');
-  document.getElementById('sheet').innerHTML =
-    '<h2>'+(id? 'Изменить материал' : 'Что кладём на полку?')+'</h2>'+
-    '<div class="photoPick"><div id="photoBox">'+(it.photo? '<img class="photoPrev" id="photoPrev" src="'+it.photo+'">' : '<div class="photoPh" id="photoPrev">'+YARN_SVG+'</div>')+'</div>'+
-    '<button class="pbtn" onclick="document.getElementById(\'photoInp\').click()">📷 Прикрепить фото</button>'+
-    '<button class="pbtn" id="photoDel" onclick="clearPhoto()" style="display:'+(it.photo?'inline-block':'none')+'">Убрать</button>'+
-    '<input type="file" id="photoInp" accept="image/*" style="display:none" onchange="pickPhoto(event)"></div>'+
-    '<label>Название</label><input type="text" id="f_name" value="'+esc(it.name||'')+'" placeholder="Например: Пряжа Альпака, розовая">'+
-    '<label>Материал</label><input type="text" id="f_material" value="'+esc(it.material||'')+'" placeholder="Хлопок 60%, акрил, дерево…">'+
-    '<div class="row2"><div><label>Цвет</label><input type="text" id="f_color" value="'+esc(it.color||'')+'"></div>'+
-    '<div><label>Толщина нити / характеристика</label><input type="text" id="f_thick" value="'+esc(it.thickness||'')+'" placeholder="250 м/100 г, №4…"></div></div>'+
-    '<div class="row2"><div><label>Количество</label><input type="number" id="f_qty" step="any" inputmode="decimal" value="'+esc(it.qty!==undefined?it.qty:'')+'"></div>'+
-    '<div><label>Единица</label><select id="f_unit">'+unitOpts+'</select></div></div>'+
-    '<div class="row2"><div><label>Метраж, м</label><input type="number" id="f_meters" step="any" inputmode="decimal" value="'+esc(it.meters!==undefined?it.meters:'')+'"></div>'+
-    '<div><label>Вес, г</label><input type="number" id="f_grams" step="any" inputmode="decimal" value="'+esc(it.grams!==undefined?it.grams:'')+'"></div></div>'+
-    '<label>Стоимость, ₽</label><input type="number" id="f_cost" step="any" inputmode="decimal" value="'+esc(it.cost!==undefined?it.cost:'')+'">'+
-    '<label>Ссылка, откуда покупали</label><input type="url" id="f_link" inputmode="url" value="'+esc(it.link||'')+'" placeholder="https://…">'+
-    '<label>Заметки</label><textarea id="f_notes" placeholder="Партия, продавец, что понравилось…">'+esc(it.notes||'')+'</textarea>'+
-    '<button class="primary" onclick="saveForm()">'+(id? 'Сохранить' : 'Положить на полку')+'</button>'+
-    (id? '<button class="secondary" onclick="closeForm()">Отмена</button>':'');
-  document.getElementById('overlay').classList.add('show');
-  window._photo = it.photo||null;
+function costOf(p){ return (p.lines||[]).reduce((s,l) => { const m = matById(l.matId); return s + (m && m.price ? l.qty * m.price : 0); }, 0); }
+function openProductForm(id){
+  const p = id ? DB.products.find(x => x.id === id) : null;
+  prodDraft = p ? JSON.parse(JSON.stringify(p)) : {id: null, name: '', price: '', lines: []};
+  document.getElementById('pTitle').textContent = p ? 'Изменить изделие' : 'Новое изделие';
+  document.getElementById('pName').value = prodDraft.name || '';
+  document.getElementById('pPrice').value = prodDraft.price != null && prodDraft.price !== '' ? prodDraft.price : '';
+  fillPMatSelect('');
+  renderProdLines();
+  pOverlay.classList.add('open');
 }
-function closeForm(){ document.getElementById('overlay').classList.remove('show'); editId=null; window._photo=null; }
-
-function pickPhoto(ev){
-  const f = ev.target.files[0]; if(!f) return;
-  const r = new FileReader();
-  r.onload = e=>{
-    const im = new Image();
-    im.onload = ()=>{
-      const max = 800, k = Math.min(1, max/Math.max(im.width, im.height));
-      const c = document.createElement('canvas');
-      c.width = Math.round(im.width*k); c.height = Math.round(im.height*k);
-      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
-      window._photo = c.toDataURL('image/jpeg', 0.72);
-      document.getElementById('photoBox').innerHTML = '<img class="photoPrev" id="photoPrev" src="'+window._photo+'">';
-      const d = document.getElementById('photoDel'); if(d) d.style.display='inline-block';
-    };
-    im.src = e.target.result;
-  };
-  r.readAsDataURL(f);
+document.getElementById('btnNewProduct').onclick = () => openProductForm(null);
+document.getElementById('pCancel').onclick = () => pOverlay.classList.remove('open');
+document.getElementById('pName').addEventListener('input', e => { prodDraft.name = e.target.value; });
+document.getElementById('pPrice').addEventListener('input', e => { prodDraft.price = parseFloat(e.target.value); updateProdSummary(); });
+function fillPMatSelect(selected){
+  const sel = document.getElementById('pMat');
+  sel.innerHTML = '<option value="">— выберите материал —</option>' + DB.materials.map(m => '<option value="' + m.id + '"' + (selected === m.id ? ' selected' : '') + '>' + esc(m.name||'') + (m.qty != null ? ' (на полке: ' + fmtQty(m.qty) + ' ' + esc(unitOf(m)) + ')' : '') + '</option>').join('');
 }
-function clearPhoto(){ window._photo = null;
-  document.getElementById('photoBox').innerHTML = '<div class="photoPh" id="photoPrev">'+YARN_SVG+'</div>';
-  document.getElementById('photoDel').style.display='none';
-  document.getElementById('photoInp').value='';
+document.getElementById('pAddLine').onclick = () => {
+  const mid = document.getElementById('pMat').value;
+  const qty = parseFloat(document.getElementById('pQty').value);
+  if(!mid){ toast('Выберите материал'); return; }
+  if(!qty || qty <= 0){ toast('Укажите количество'); return; }
+  prodDraft.lines.push({matId: mid, qty: qty});
+  renderProdLines();
+  document.getElementById('pMat').value = '';
+  document.getElementById('pQty').value = '';
+};
+function renderProdLines(){
+  const box = document.getElementById('pLines');
+  box.innerHTML = prodDraft.lines.map((l, i) => {
+    const m = matById(l.matId);
+    const price = m && m.price ? m.price : 0;
+    return '<div class="mline" style="display:flex; justify-content:space-between; align-items:center">' +
+      '<span>' + esc(m ? m.name : 'материал удалён') + ' · ' + fmtQty(l.qty) + ' ' + (m ? esc(unitOf(m)) : '') + ' = ' + fmtMoney(l.qty * price) + '</span>' +
+      '<button class="mini" onclick="delLine(' + i + ')">✕</button></div>';
+  }).join('');
+  updateProdSummary();
 }
-
-function saveForm(){
-  const name = document.getElementById('f_name').value.trim();
-  if(!name){ alert('Напишите название — хотя бы «Моток без имени» 🧶'); return; }
-  const rec = {
-    id: editId || ('i'+Date.now()),
-    name,
-    material: document.getElementById('f_material').value.trim(),
-    color: document.getElementById('f_color').value.trim(),
-    thickness: document.getElementById('f_thick').value.trim(),
-    qty: parseFloat(document.getElementById('f_qty').value) || '',
-    unit: document.getElementById('f_unit').value,
-    meters: parseFloat(document.getElementById('f_meters').value) || '',
-    grams: parseFloat(document.getElementById('f_grams').value) || '',
-    cost: parseFloat(document.getElementById('f_cost').value) || '',
-    link: document.getElementById('f_link').value.trim(),
-    notes: document.getElementById('f_notes').value.trim(),
-    photo: window._photo || null
-  };
-  if(editId){
-    const i = items.findIndex(x=>x.id===editId);
-    items[i] = rec; log('Изменено: '+name);
-  } else { items.unshift(rec); log('На полку положено: '+name); }
-  save(); closeForm(); render();
+function delLine(i){ prodDraft.lines.splice(i, 1); renderProdLines(); }
+function updateProdSummary(){
+  const cost = costOf(prodDraft);
+  document.getElementById('pCost').textContent = fmtMoney(cost);
+  const pr = document.getElementById('pProfit');
+  pr.textContent = (prodDraft.price != null && prodDraft.price !== '' && !isNaN(prodDraft.price)) ? fmtMoney(prodDraft.price - cost) : '—';
 }
-function delItem(id){
-  const it = items.find(x=>x.id===id);
-  if(!confirm('Убрать «'+(it?it.name:'')+'» с полки?')) return;
-  items = items.filter(x=>x.id!==id); log('Убрано с полки: '+(it?it.name:''));
-  save(); render();
+document.getElementById('pSave').onclick = () => {
+  const name = document.getElementById('pName').value.trim();
+  if(!name){ toast('Дайте изделию название'); return; }
+  prodDraft.name = name;
+  if(prodDraft.id){
+    const i = DB.products.findIndex(x => x.id === prodDraft.id);
+    if(i > -1) DB.products[i] = prodDraft;
+    logH('edit', 'Изменено изделие: «' + name + '» · себестоимость ' + fmtMoney(costOf(prodDraft)));
+    toast('Изделие обновлено');
+  }else{
+    prodDraft.id = uid();
+    DB.products.unshift(prodDraft);
+    logH('product', 'Новое изделие: «' + name + '» · себестоимость ' + fmtMoney(costOf(prodDraft)));
+    toast('Изделие записано 🪡');
+  }
+  save(); renderAll(); pOverlay.classList.remove('open');
+};
+function delProduct(id){
+  const p = DB.products.find(x => x.id === id); if(!p) return;
+  if(!confirm('Удалить изделие «' + p.name + '»?')) return;
+  DB.products = DB.products.filter(x => x.id !== id);
+  logH('del', 'Удалено изделие: «' + p.name + '»');
+  save(); renderAll(); toast('Удалили');
 }
 
-function openMake(id){
-  const p = id? makes.find(x=>x.id===id) : {uses:[]};
-  let usesHtml = '';
-  (p.uses||[]).forEach((u,idx)=>{
-    usesHtml += '<div class="row2" style="margin-top:8px; align-items:end">'+
-      '<div style="flex:2"><label>Материал</label><select onchange="setUse('+idx+',\'itemId\',this.value)">'+
-      items.map(i=>'<option value="'+i.id+'"'+(u.itemId===i.id?' selected':'')+'>'+esc(i.name)+'</option>').join('')+
-      '</select></div>'+
-      '<div><label>Израсходовано</label><input type="number" step="any" inputmode="decimal" value="'+esc(u.amount!==undefined?u.amount:'')+'" onchange="setUse('+idx+',\'amount\',this.value)"></div>'+
-      '<div style="flex:0 0 auto"><button class="pbtn" onclick="delUse('+idx+')">✕</button></div></div>';
-  });
-  document.getElementById('sheet').innerHTML =
-    '<h2>'+(id? 'Изделие' : 'Новое изделие')+'</h2>'+
-    '<label>Название изделия</label><input type="text" id="m_name" value="'+esc(p.name||'')+'" placeholder="Например: Шарф для Карины">'+
-    '<label>Цена продажи, ₽ (необязательно)</label><input type="number" id="m_price" step="any" inputmode="decimal" value="'+esc(p.price!==undefined?p.price:'')+'">'+
-    '<div class="sect">Материалы</div>'+ usesHtml +
-    '<button class="pbtn" style="margin-top:10px" onclick="addUse()">+ Добавить материал</button>'+
-    '<button class="primary" onclick="saveMake(\''+(id||'')+'\')">Сохранить изделие</button>'+
-    '<button class="secondary" onclick="closeForm()">Отмена</button>';
-  window._make = JSON.parse(JSON.stringify(p));
-  if(!window._make.uses) window._make.uses = [];
-  document.getElementById('overlay').classList.add('show');
-}
-function setUse(idx, field, val){ window._make.uses[idx][field] = val; if(field==='itemId'){ const it=items.find(x=>x.id===val); if(it) window._make.uses[idx].unit = it.unit; } }
-function addUse(){ window._make.uses.push({itemId: items.length? items[0].id : '', amount:'', unit: items.length? items[0].unit : ''}); openMake(window._make.id); }
-function delUse(idx){ window._make.uses.splice(idx,1); openMake(window._make.id); }
-function saveMake(id){
-  const name = document.getElementById('m_name').value.trim();
-  if(!name){ alert('Дайте изделию название 🙂'); return; }
-  window._make.name = name;
-  window._make.price = parseFloat(document.getElementById('m_price').value) || '';
-  if(id){ const i = makes.findIndex(x=>x.id===id); makes[i] = window._make; log('Изменено изделие: '+name); }
-  else { window._make.id = 'p'+Date.now(); makes.unshift(window._make); log('Создано изделие: '+name); }
-  save(); closeForm(); render();
-}
-function delMake(id){
-  const p = makes.find(x=>x.id===id);
-  if(!confirm('Удалить изделие «'+(p?p.name:'')+'»?')) return;
-  makes = makes.filter(x=>x.id!==id); log('Удалено изделие: '+(p?p.name:''));
-  save(); render();
+/* ---------- история ---------- */
+function renderHistory(){
+  const box = document.getElementById('historyList');
+  if(!DB.history.length){ box.innerHTML = '<div class="empty">История пока пуста 🙂</div>'; return; }
+  box.innerHTML = DB.history.map(h => '<div class="hitem"><div class="htime">' + fmtTime(h.ts) + '</div><div class="htext">' + esc(h.text) + '</div></div>').join('');
 }
 
-function backup(){
-  const data = JSON.stringify({items, makes, hist, v:3}, null, 1);
+/* ---------- копия / восстановление ---------- */
+document.getElementById('btnBackup').onclick = () => {
+  const blob = new Blob([JSON.stringify(DB, null, 2)], {type: 'application/json'});
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([data], {type:'application/json'}));
-  a.download = 'polka-lovesheri-' + new Date().toISOString().slice(0,10) + '.json';
-  a.click();
-  log('Сделана копия склада'); save();
-}
-function restore(ev){
-  const f = ev.target.files[0]; if(!f) return;
+  a.href = URL.createObjectURL(blob);
+  const d = new Date();
+  a.download = 'polka-copy-' + d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0') + '.json';
+  a.click(); URL.revokeObjectURL(a.href);
+  toast('Копия сохранена в «Загрузки» 💾');
+};
+document.getElementById('btnRestore').onclick = () => document.getElementById('restoreFile').click();
+document.getElementById('restoreFile').addEventListener('change', e => {
+  const f = e.target.files[0]; if(!f) return;
   const r = new FileReader();
-  r.onload = e=>{
+  r.onload = () => {
     try{
-      const d = JSON.parse(e.target.result);
-      if(d.items) items = d.items;
-      if(d.makes) makes = d.makes;
-      if(d.hist) hist = d.hist;
-      // старые копии: поле "состав" -> "материал"
-      items.forEach(i=>{ if(i.sostav && !i.material) i.material = i.sostav; });
-      save(); log('Склад восстановлен из копии'); save(); render();
-      alert('Склад восстановлен 🧶');
-    }catch(err){ alert('Не получилось прочитать копию — проверьте, что это файл из «💾 Копия»'); }
+      const d = JSON.parse(r.result);
+      if(!Array.isArray(d.materials)) throw 0;
+      DB = {
+        materials: d.materials.map(m => Object.assign({usedTotal: 0}, m, {material: m.material || m.composition || ''})),
+        products: d.products || [],
+        history: d.history || []
+      };
+      logH('restore', 'Восстановление из копии: ' + DB.materials.length + ' материалов, ' + DB.products.length + ' изделий');
+      save(); renderAll(); toast('Восстановили: ' + DB.materials.length + ' материалов 🧶');
+    }catch(err){ toast('Не получилось прочитать копию 😔'); }
   };
   r.readAsText(f);
-  ev.target.value='';
-}
+  e.target.value = '';
+});
 
-if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js'); }
-render();
+function renderAll(){ renderStock(); renderProducts(); renderHistory(); }
+fillUnitSelect(); renderAll();
+
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
 </script>
 </body>
 </html>
