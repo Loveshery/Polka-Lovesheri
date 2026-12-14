@@ -1,583 +1,664 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Полка Lovesheri</title>
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
-<meta name="theme-color" content="#C96F4A">
+<meta name="theme-color" content="#f6efe2">
 <style>
-:root{--bg:#FBF3E4;--card:#FFFDF7;--acc:#C96F4A;--accd:#A9542F;--ink:#5B4636;--soft:#E8D9C3;--muted:#A08B72;--tile:#F8E8D8}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font-family:-apple-system,'Segoe UI',Roboto,sans-serif;padding-bottom:90px}
-header{padding:14px 16px 0}
-.hrow{display:flex;align-items:center;gap:10px}
-.logo{width:38px;height:38px;border-radius:12px;background:var(--tile);display:flex;align-items:center;justify-content:center;font-size:22px}
-h1{font-size:26px;color:#4A3728}
-.btnrow{display:flex;gap:10px;margin-top:12px}
-.chip{flex:1;max-width:220px;border:2px solid var(--acc);border-radius:999px;background:transparent;color:var(--accd);font-weight:700;font-size:15px;padding:10px 14px;cursor:pointer}
-.tabs{display:flex;background:#F3E7D3;border-radius:14px;margin-top:14px;overflow:hidden}
-.tab{flex:1;padding:12px 4px;text-align:center;font-weight:700;font-size:16px;color:#8A7460;border-bottom:3px solid transparent;cursor:pointer;background:none}
-.tab.active{background:#FFF6E9;color:var(--accd);border-bottom:3px solid var(--acc)}
-main{padding:14px 16px}
-#search{width:100%;padding:13px 16px;border:1.5px solid var(--soft);border-radius:14px;font-size:16px;background:var(--card);color:var(--ink)}
-.card{background:var(--card);border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 2px 10px rgba(91,70,54,.07)}
-.top{display:flex;gap:12px;align-items:flex-start}
-.thumb{width:72px;height:72px;border-radius:14px;object-fit:cover;background:var(--tile);flex-shrink:0}
-.ball{width:72px;height:72px;border-radius:14px;background:var(--tile);flex-shrink:0}
-.top .info{flex:1;min-width:0}
-.tname{font-size:20px;font-weight:800;color:#4A3728}
-.sub{color:var(--muted);font-size:14px;margin-top:2px}
-.spend{border:none;background:var(--acc);color:#fff;font-weight:800;font-size:15px;border-radius:999px;padding:10px 16px;cursor:pointer;flex-shrink:0}
-.rest{font-size:18px;margin-top:10px}
-.rest b{color:var(--accd)}
-.meta{margin-top:6px;font-size:15px;line-height:1.55}
-.meta .lab{color:var(--muted)}
-.taken{margin-top:4px;color:var(--muted);font-size:13.5px}
-.linkbtn{display:inline-block;margin-top:8px;color:var(--accd);font-weight:700;text-decoration:none;font-size:15px}
-.cbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.cbtn{border:1.5px solid var(--soft);border-radius:999px;padding:11px;font-weight:700;font-size:15px;color:var(--ink);background:#FFF9EE;cursor:pointer}
-.fab{position:fixed;right:16px;bottom:24px;background:var(--acc);color:#fff;border:none;border-radius:999px;padding:16px 24px;font-size:17px;font-weight:800;box-shadow:0 6px 18px rgba(201,111,74,.45);cursor:pointer;z-index:10}
-.modal{position:fixed;inset:0;background:rgba(60,40,25,.45);display:none;z-index:50}
-.modal.open{display:block}
-.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--bg);border-radius:22px 22px 0 0;padding:18px 18px 24px;max-height:94vh;overflow-y:auto}
-.sheet h2{font-size:22px;margin-bottom:14px;color:#4A3728}
-.field{margin-top:12px}
-.field label{display:block;font-size:15px;color:#7A6450;font-weight:600;margin-bottom:6px}
-input,select,textarea{width:100%;padding:12px 14px;border:1.5px solid var(--soft);border-radius:12px;font-size:16px;background:#FFFDF9;color:var(--ink);font-family:inherit}
-textarea{resize:vertical;min-height:64px}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.hint{color:var(--accd);font-size:14px;margin-top:6px;font-weight:600;min-height:18px}
-.phprev{width:96px;height:96px;border-radius:16px;background:var(--tile);object-fit:cover;display:block}
-.phbtn{margin-top:10px;border:1.5px solid var(--soft);background:#FFF9EE;color:var(--ink);border-radius:999px;padding:10px 16px;font-weight:700;font-size:15px;cursor:pointer}
-.mbtns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
-.btnp{border:none;border-radius:999px;padding:14px;font-size:16px;font-weight:800;color:#fff;background:var(--acc);cursor:pointer}
-.btng{border:none;border-radius:999px;padding:14px;font-size:16px;font-weight:800;color:var(--ink);background:#F0DFC8;cursor:pointer}
-.spendinfo{background:#FBEEDC;border-radius:14px;padding:12px 14px;font-size:15px;margin-bottom:6px}
-.spendinfo b{color:var(--accd)}
-.calc{color:var(--accd);font-weight:700;font-size:15px;margin-top:8px;min-height:20px}
-.prow{display:flex;align-items:center;gap:8px;background:#FFF9EE;border:1.5px solid var(--soft);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:14.5px}
-.prow .rn{flex:1;min-width:0}
-.prow .rc{color:var(--muted);font-size:13px}
-.del{border:none;background:none;color:var(--acc);font-size:20px;font-weight:800;cursor:pointer;padding:2px 6px}
-.sumline{margin-top:12px;font-size:16px}
-.sumline b{color:var(--accd)}
-.empty{color:var(--muted);text-align:center;padding:40px 20px;font-size:16px}
-.hist{border-left:3px solid var(--soft);margin:14px 0 14px 8px;padding-left:14px}
-.hist .ht{font-size:13px;color:var(--muted)}
-.hist .hb{font-size:15px;margin-top:2px}
-.pickline{display:grid;grid-template-columns:1fr 80px;gap:10px;margin-top:8px}
+  * { box-sizing: border-box; }
+  body { margin:0; background:#f6efe2; color:#4a3527; font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; padding-bottom:110px; }
+  header { display:flex; align-items:center; gap:10px; padding:16px 18px 8px; }
+  header .logo { width:42px; height:42px; }
+  header h1 { margin:0; font-size:26px; color:#5a4030; font-weight:700; letter-spacing:.2px; }
+  .top-actions { display:flex; gap:10px; padding:6px 18px 2px; }
+  .top-actions .btn { flex:1; justify-content:center; }
+  .btn { display:inline-flex; align-items:center; gap:7px; border:1.5px solid #ddab93; background:#fffdf6;
+         color:#8a4b32; border-radius:999px; padding:9px 16px; font-size:15px; font-weight:600; cursor:pointer;
+         transition:background .15s; }
+  .btn:active { background:#fbeadb; }
+  .btn.primary { background:#c96f4a; border-color:#c96f4a; color:#fff; }
+  .btn.primary:active { background:#b45c39; }
+  .btn.ghost { border-color:#e6d5c2; color:#8a7a68; }
+  .tabs { display:flex; margin:10px 18px 0; border-bottom:2px solid #e9dcc9; }
+  .tab { flex:1; text-align:center; padding:11px 4px; font-size:16px; font-weight:600; color:#9a8874; cursor:pointer;
+         border-radius:12px 12px 0 0; }
+  .tab.active { color:#b45c39; background:#fdf6ea; box-shadow:inset 0 -3px 0 #b45c39; }
+  main { padding:0 0 20px; }
+  .search-wrap { padding:12px 18px 0; }
+  input.search { width:100%; border:1.5px solid #e8d9c8; border-radius:16px; padding:13px 16px; font-size:16px; background:#fffdf6; color:#4a3527; }
+  .card { background:#fffdf6; border-radius:20px; padding:14px 14px 12px; margin:12px 18px;
+          box-shadow:0 2px 12px rgba(120,80,50,.08); }
+  .card-head { display:flex; align-items:flex-start; gap:12px; }
+  .thumb { width:74px; height:74px; border-radius:16px; overflow:hidden; flex-shrink:0; background:#f6e7d7; }
+  .thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+  .thumb svg { width:100%; height:100%; display:block; }
+  .card-title { flex:1; min-width:0; }
+  .card-title .name { font-size:19px; font-weight:700; color:#4a3527; }
+  .card-title .was { color:#9a8874; font-size:14px; margin-top:2px; }
+  .spend-btn { flex-shrink:0; }
+  .remain { margin:10px 0 2px; font-size:16px; }
+  .remain b { font-size:18px; color:#b45c39; }
+  .taken { color:#9a8874; font-size:14px; margin-bottom:6px; }
+  .row { font-size:15.5px; margin-top:3px; }
+  .linkline { margin-top:8px; }
+  .linkline a { color:#b45c39; font-weight:600; text-decoration:none; font-size:15.5px; }
+  .card-actions { display:flex; gap:10px; margin-top:12px; }
+  .card-actions .btn { flex:1; justify-content:center; font-size:14.5px; padding:9px 10px; }
+  .empty { text-align:center; color:#9a8874; padding:40px 24px; font-size:16px; line-height:1.5; }
+  .hint { color:#b45c39; font-size:14.5px; margin-top:6px; min-height:20px; }
+  .fab { position:fixed; right:18px; bottom:22px; background:#c96f4a; color:#fff; border:none; border-radius:999px;
+         padding:16px 26px; font-size:17px; font-weight:700; box-shadow:0 6px 18px rgba(180,92,57,.35); cursor:pointer; z-index:20; }
+  .overlay { position:fixed; inset:0; background:rgba(60,40,25,.35); z-index:40; }
+  .sheet { position:fixed; left:0; right:0; bottom:0; background:#fffdf6; border-radius:26px 26px 0 0;
+           padding:20px 20px calc(20px + env(safe-area-inset-bottom)); max-height:90vh; overflow-y:auto; z-index:50;
+           box-shadow:0 -10px 40px rgba(60,40,25,.25); }
+  .sheet h2 { margin:0 0 14px; font-size:23px; color:#4a3527; }
+  .field { margin-bottom:13px; }
+  .field label { display:block; font-size:15px; color:#7a6a58; margin-bottom:5px; font-weight:600; }
+  .field input, .field select, .field textarea { width:100%; border:1.5px solid #e8d9c8; border-radius:14px;
+           padding:12px 14px; font-size:16px; background:#fff; color:#4a3527; }
+  .field textarea { resize:vertical; min-height:64px; }
+  .two { display:flex; gap:12px; }
+  .two .field { flex:1; }
+  .note { background:#fdf3e4; border-radius:14px; padding:10px 14px; font-size:15px; color:#7a6a58; margin-bottom:13px; }
+  .note b { color:#b45c39; }
+  .warn { color:#b0452e; }
+  .photo-prev { width:96px; height:96px; border-radius:18px; overflow:hidden; background:#f6e7d7; margin-bottom:10px; }
+  .photo-prev img, .photo-prev svg { width:100%; height:100%; object-fit:cover; display:block; }
+  .sheet-actions { display:flex; gap:12px; margin-top:16px; }
+  .sheet-actions .btn { flex:1; justify-content:center; padding:13px 10px; font-size:16px; }
+  .matlist { margin:6px 0 10px; }
+  .matrow { display:flex; align-items:center; gap:8px; background:#fdf3e4; border-radius:12px; padding:9px 12px; margin-bottom:7px; font-size:15px; }
+  .matrow .mtext { flex:1; min-width:0; }
+  .matrow .del { border:none; background:none; color:#b0452e; font-size:19px; cursor:pointer; padding:2px 6px; }
+  .sumline { font-size:15.5px; margin-top:4px; }
+  .sumline b { color:#b45c39; }
+  .hist-card { background:#fffdf6; border-radius:18px; padding:12px 14px; margin:10px 18px; box-shadow:0 2px 10px rgba(120,80,50,.07); }
+  .hist-card .t { font-size:13px; color:#9a8874; margin-bottom:4px; }
+  .hist-card .x { font-size:15.5px; line-height:1.45; }
+  .hidden { display:none !important; }
 </style>
 </head>
 <body>
 <header>
-  <div class="hrow"><span class="logo">🧶</span><h1>Полка Lovesheri</h1></div>
-  <div class="btnrow">
-    <button class="chip" id="bBackup">💾 Копия</button>
-    <button class="chip" id="bRestore">📥 Восстановить</button>
-  </div>
-  <nav class="tabs">
-    <button class="tab active" data-t="stock">Склад</button>
-    <button class="tab" data-t="products">Изделия</button>
-    <button class="tab" data-t="history">История</button>
-  </nav>
+  <img class="logo" src="icon-192.png" alt="">
+  <h1>Полка Lovesheri</h1>
 </header>
+
+<div class="top-actions">
+  <button class="btn" id="btnBackup">💾 Копия</button>
+  <button class="btn" id="btnRestore">📥 Восстановить</button>
+  <input type="file" id="fileRestore" accept=".json,application/json" hidden>
+</div>
+
+<nav class="tabs">
+  <div class="tab active" data-tab="stock">Склад</div>
+  <div class="tab" data-tab="items">Изделия</div>
+  <div class="tab" data-tab="history">История</div>
+</nav>
+
 <main>
   <section id="tab-stock">
-    <input id="search" placeholder="Поиск по названию или материалу…">
+    <div class="search-wrap"><input class="search" id="search" placeholder="Поиск по названию или материалу…"></div>
     <div id="stockList"></div>
-    <button class="fab" id="bAdd">+ Положить на полку</button>
   </section>
-  <section id="tab-products" hidden>
-    <div id="prodList"></div>
-    <button class="fab" id="bAddProd">+ Новое изделие</button>
-  </section>
-  <section id="tab-history" hidden><div id="histList"></div></section>
+  <section id="tab-items" class="hidden"><div id="itemsList"></div></section>
+  <section id="tab-history" class="hidden"><div id="historyList"></div></section>
 </main>
 
-<div class="modal" id="mItem"><div class="sheet">
-  <h2 id="mItemTitle">Что кладём на полку?</h2>
-  <img id="f_prev" class="phprev" alt="">
-  <button class="phbtn" id="f_pick">📷 Прикрепить фото</button>
-  <input type="file" id="f_photo" accept="image/*" hidden>
-  <div class="field"><label>Название</label><input id="f_name" placeholder="Например, Alize Cotton Gold"></div>
-  <div class="row2">
-    <div class="field"><label>Материал</label><input id="f_material" placeholder="хлопок, акрил, дерево…"></div>
-    <div class="field"><label>Цвет</label><input id="f_color" placeholder="молочный"></div>
-  </div>
-  <div class="field"><label>Толщина нити / характеристика</label><input id="f_thick" placeholder="3,5 мм / спицы №4"></div>
-  <div class="row2">
-    <div class="field"><label>Количество</label><input id="f_qty" type="number" inputmode="decimal" placeholder="5"></div>
-    <div class="field"><label>Единица</label><select id="f_unit"></select></div>
-  </div>
-  <div class="row2">
-    <div class="field"><label>Метраж, м (за 1 единицу)</label><input id="f_meters" type="number" inputmode="decimal" placeholder="330"></div>
-    <div class="field"><label>Вес, г (за 1 единицу)</label><input id="f_weight" type="number" inputmode="decimal" placeholder="50"></div>
-  </div>
-  <div class="field"><label>Стоимость, ₽ (за всё)</label><input id="f_price" type="number" inputmode="decimal" placeholder="1004"><div class="hint" id="f_hint"></div></div>
-  <div class="field"><label>Ссылка, откуда покупали</label><input id="f_link" type="url" placeholder="https://…"></div>
-  <div class="field"><label>Заметки</label><textarea id="f_notes" placeholder="партия, магазин, что понравилось…"></textarea></div>
-  <div class="mbtns">
-    <button class="btng" id="f_cancel">Отмена</button>
-    <button class="btnp" id="f_save">На полку</button>
-  </div>
-</div></div>
+<button class="fab" id="fab">＋ Положить на полку</button>
+<datalist id="itemNames"></datalist>
+<div id="overlay"></div>
+<div id="sheetHost"></div>
 
-<div class="modal" id="mSpend"><div class="sheet">
-  <h2>− Расход</h2>
-  <div class="spendinfo" id="s_info"></div>
-  <div class="row2">
-    <div class="field"><label>Сколько берём</label><input id="s_qty" type="number" inputmode="decimal" placeholder="80"></div>
-    <div class="field"><label>В чём меряем</label><select id="s_unit"></select></div>
-  </div>
-  <div class="calc" id="s_calc"></div>
-  <div class="field"><label>На что берём (название изделия)</label><input id="s_prod" list="prodNames" placeholder="шарф для Карины"><datalist id="prodNames"></datalist></div>
-  <div class="field"><label>Заметка</label><input id="s_note" placeholder="необязательно"></div>
-  <div class="mbtns">
-    <button class="btng" id="s_cancel">Отмена</button>
-    <button class="btnp" id="s_save">Списать с полки</button>
-  </div>
-</div></div>
-
-<div class="modal" id="mProd"><div class="sheet">
-  <h2 id="mProdTitle">Новое изделие</h2>
-  <div class="field"><label>Название изделия</label><input id="p_name" placeholder="Шарф для Карины"></div>
-  <div class="row2">
-    <div class="field"><label>Сколько планируем сделать, шт</label><input id="p_plan" type="number" inputmode="decimal" placeholder="7"></div>
-    <div class="field"><label>Цена, ₽ (за всё)</label><input id="p_price" type="number" inputmode="decimal" placeholder="1000"></div>
-  </div>
-  <div class="hint" id="p_hint"></div>
-  <div class="field"><label>Добавить материал с полки</label><select id="p_pick"></select></div>
-  <div class="pickline">
-    <input id="p_qty" type="number" inputmode="decimal" placeholder="Сколько берём">
-    <select id="p_unit"></select>
-  </div>
-  <button class="phbtn" id="p_add">＋ Добавить материал</button>
-  <div id="p_rows"></div>
-  <div class="sumline" id="p_cost"></div>
-  <div class="mbtns">
-    <button class="btng" id="p_cancel">Отмена</button>
-    <button class="btnp" id="p_save">Сохранить изделие</button>
-  </div>
-</div></div>
-
-<input type="file" id="restoreFile" accept=".json" hidden>
 <script>
+'use strict';
 
-"use strict";
-var UNITS = ['моток','бобина','шт','набор','лист','г','кг','мл','м'];
-var WORDS = {
- 'моток':['моток','мотка','мотков'],
- 'бобина':['бобина','бобины','бобин'],
- 'шт':['шт','шт','шт'],
- 'набор':['набор','набора','наборов'],
- 'лист':['лист','листа','листов'],
- 'г':['г','г','г'],'кг':['кг','кг','кг'],'мл':['мл','мл','мл'],'м':['м','м','м']
-};
-var COUNT = ['моток','бобина','шт','набор','лист'];
-var store = {items:[],products:[],history:[]};
-function save(){localStorage.setItem('polka',JSON.stringify(store));}
+/* ---------- данные ---------- */
+let S = { materials: [], items: [], history: [] };
+const LS = 'polka-lovesheri-v2';
+const UNITS = ['моток','бобина','г','кг','шт','мл','лист','набор','м'];
+
+function save(){ localStorage.setItem(LS, JSON.stringify(S)); }
 function load(){
-  try{
-    var raw = localStorage.getItem('polka');
-    if(raw){store = JSON.parse(raw);
-      store.items.forEach(function(it){ if(it.perUnit===undefined) it.perUnit=false; });
-    }
-  }catch(e){}
+  try {
+    const raw = localStorage.getItem(LS);
+    if (raw) S = JSON.parse(raw);
+  } catch(e) {}
+  S.materials = S.materials || []; S.items = S.items || []; S.history = S.history || [];
+  migrate();
 }
-function esc(s){s=(s===undefined||s===null)?'':String(s);return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-function num(n){ if(n===undefined||n===null||isNaN(n))return '0';
-  return Number(n).toLocaleString('ru-RU',{maximumFractionDigits:2});}
-function word(u,n){
-  var w = WORDS[u]||[u,u,u];
-  if(!isFinite(n)) return w[2];
-  if(!Number.isInteger(Number(n))) return w[1];
-  var a=Math.abs(n)%100, b=a%10;
-  if(a>10&&a<20) return w[2];
-  if(b>1&&b<5) return w[1];
-  if(b===1) return w[0];
-  return w[2];
-}
-function wN(u,n){return num(n)+' '+word(u,n);}
-function mPerUnit(it){ if(!it.meters || !(Number(it.meters)>0)) return 0; return it.perUnit? Number(it.meters) : Number(it.meters)/(Number(it.qty)||1); }
-function gPerUnit(it){ if(!it.weight||!(it.weight>0)) return 0; return it.perUnit? Number(it.weight) : Number(it.weight)/(Number(it.qty)||1); }
-function pricePerUnit(it){ return (Number(it.price)||0)/((Number(it.qty)||1)||1); }
-function remain(it){ return Math.max(0,(Number(it.qty)||0)-(Number(it.taken)||0)); }
-function decompose(it,count){
-  var u=it.unit, mp=mPerUnit(it);
-  if(COUNT.indexOf(u)>=0 && mp>0){
-    var whole=Math.floor(count+1e-9), frac=count-whole;
-    if(frac>0.005){
-      var mm=frac*mp;
-      var s = whole>0 ? wN(u,whole)+' + ' : '';
-      return s+num(mm)+' м';
+function migrate(){
+  S.materials.forEach(m => {
+    if (!m.v2) {
+      const base = (m.initial !== undefined && m.initial > 1) ? m.initial : m.qty;
+      if (m.metersPerUnit > 0 && base > 1) m.metersPerUnit = m.metersPerUnit / base;
+      if (m.gramsPerUnit > 0 && base > 1) m.gramsPerUnit = m.gramsPerUnit / base;
+      m.v2 = true;
     }
+    if (m.unitPrice === undefined) m.unitPrice = m.qty > 0 ? (m.costTotal || 0) / m.qty : 0;
+    if (m.consumed === undefined) m.consumed = 0;
+    if (m.initial === undefined) m.initial = m.qty;
+  });
+}
+
+/* ---------- утилиты ---------- */
+const PLUR = {
+  'моток':['моток','мотка','мотков'], 'бобина':['бобина','бобины','бобин'],
+  'лист':['лист','листа','листов'], 'набор':['набор','набора','наборов'],
+  'шт':['шт','шт','шт'], 'г':['г','г','г'], 'кг':['кг','кг','кг'],
+  'мл':['мл','мл','мл'], 'м':['м','м','м']
+};
+function plu(unit, n){
+  const f = PLUR[unit] || [unit, unit, unit];
+  const a = Math.abs(Number(n) || 0);
+  if (a % 1 > 1e-9) return f[1];
+  const i = Math.floor(a + 1e-9);
+  const m10 = i % 10, m100 = i % 100;
+  if (m10 === 1 && m100 !== 11) return f[0];
+  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return f[1];
+  return f[2];
+}
+function fmt(n){
+  if (!isFinite(n)) return '0';
+  const r = Math.round(n * 100) / 100;
+  let s = r.toFixed(2).replace(/\.?0+$/, '').replace('.', ',');
+  return s === '-0' ? '0' : s;
+}
+function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function uid(){ return 'id' + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+function nowStr(){
+  const d = new Date();
+  const p = x => String(x).padStart(2,'0');
+  return p(d.getDate()) + '.' + p(d.getMonth()+1) + '.' + d.getFullYear() + ', ' + p(d.getHours()) + ':' + p(d.getMinutes());
+}
+function hist(icon, text){ S.history.unshift({ ts: Date.now(), when: nowStr(), icon, text }); if (S.history.length > 400) S.history.length = 400; }
+
+/* пересчёт: количество в единицах материала */
+function conv(m, amount, unit){
+  if (unit === m.unit) return amount;
+  if (m.unit !== 'м' && unit === 'м' && m.metersPerUnit > 0) return amount / m.metersPerUnit;
+  if (unit === 'г' && m.gramsPerUnit > 0) return amount / m.gramsPerUnit;
+  if (unit === 'кг' && m.gramsPerUnit > 0) return amount * 1000 / m.gramsPerUnit;
+  if (m.unit === 'г' && unit === 'кг') return amount / 1000;
+  return null;
+}
+
+/* остаток красивой строкой */
+function remainingText(m){
+  if (m.unit !== 'м' && m.metersPerUnit > 0) {
+    const rem = m.qty, w = Math.floor(rem + 1e-9), f = rem - w;
+    const parts = [];
+    if (w > 0 || f <= 1e-9) parts.push(fmt(w) + ' ' + plu(m.unit, w));
+    if (f > 1e-9) parts.push(fmt(f * m.metersPerUnit) + ' м');
+    return parts.join(' + ') || '0';
   }
-  return wN(u,count);
+  return fmt(m.qty) + ' ' + plu(m.unit, m.qty);
 }
-var CLUB = '<svg viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg"><rect width="72" height="72" rx="16" fill="#F8E8D8"/><circle cx="34" cy="33" r="20" fill="#C96F4A"/><path d="M18 26 q16 -10 30 2 M16 35 q18 -8 32 4 M20 44 q14 -6 26 4" stroke="#E09674" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M52 47 q8 7 5 16" stroke="#C96F4A" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="14" y="60" width="44" height="5" rx="2.5" fill="#5B4636"/></svg>';
+function remainingShort(m){ return remainingText(m); }
+function wasText(m){ return fmt(m.initial) + ' ' + plu(m.unit, m.initial); }
+function takenText(m){ return fmt(m.consumed) + ' ' + plu(m.unit, m.consumed); }
+function perUnitWord(m){ return m.unit === 'м' ? 'м' : plu(m.unit, 1); }
 
-function ballSVG(it){ return '<div class="ball">'+CLUB+'</div>'; }
+/* ---------- клубочек ---------- */
+function ballSVG(){
+  return '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">' +
+    '<rect width="64" height="64" rx="14" fill="#f6e7d7"/>' +
+    '<circle cx="29" cy="31" r="15.5" fill="#c65a45"/>' +
+    '<path d="M14.5 26 Q29 19 43.5 27.5" stroke="#a8432f" stroke-width="2.6" fill="none" stroke-linecap="round"/>' +
+    '<path d="M14 33 Q30 26 44.5 34" stroke="#a8432f" stroke-width="2.6" fill="none" stroke-linecap="round"/>' +
+    '<path d="M16 40 Q30 34 43 40.5" stroke="#a8432f" stroke-width="2.6" fill="none" stroke-linecap="round"/>' +
+    '<path d="M42 43 q9 3.5 7.5 12" stroke="#c65a45" stroke-width="3.4" fill="none" stroke-linecap="round"/>' +
+    '</svg>';
+}
 
-// ---------- tabs ----------
-var tabs=document.querySelectorAll('.tab');
-tabs.forEach(function(t){t.addEventListener('click',function(){
-  tabs.forEach(function(x){x.classList.remove('active');});
+/* ---------- вкладки ---------- */
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+  document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
   t.classList.add('active');
-  ['stock','products','history'].forEach(function(id){
-    document.getElementById('tab-'+id).hidden = (id!==t.dataset.t);
-  });
-});});
+  ['stock','items','history'].forEach(k => document.getElementById('tab-' + k).classList.toggle('hidden', k !== t.dataset.tab));
+  render();
+}));
 
-// ---------- stock render ----------
+/* ---------- склад ---------- */
+function filteredMats(){
+  const q = (document.getElementById('search').value || '').trim().toLowerCase();
+  if (!q) return S.materials;
+  return S.materials.filter(m =>
+    ((m.name || '') + ' ' + (m.material || '')).toLowerCase().includes(q));
+}
+
 function renderStock(){
-  var q=(document.getElementById('search').value||'').toLowerCase().trim();
-  var list=document.getElementById('stockList'); list.innerHTML='';
-  var arr=store.items.filter(function(it){
-    if(!q) return true;
-    return ((it.name||'')+' '+(it.material||'')).toLowerCase().indexOf(q)>=0;
-  });
-  if(!arr.length){
-    list.innerHTML='<div class="empty">Пока пусто. Нажми «+ Положить на полку»,<br>чтобы занести первый моток 🧶</div>'; return;
+  const list = filteredMats();
+  const el = document.getElementById('stockList');
+  if (!list.length) {
+    el.innerHTML = '<div class="empty">Пока пусто. Нажми «＋ Положить на полку»,<br>чтобы занести первый моток 🧶</div>';
+    return;
   }
-  arr.forEach(function(it){
-    var c=document.createElement('div'); c.className='card';
-    var r=remain(it), tk=Number(it.taken)||0;
-    var meta='';
-    if(it.material) meta+='<div><span class="lab">Материал:</span> '+esc(it.material)+'</div>';
-    if(it.color) meta+='<div><span class="lab">Цвет:</span> '+esc(it.color)+'</div>';
-    if(it.thickness) meta+='<div><span class="lab">Характеристика:</span> '+esc(it.thickness)+'</div>';
-    var mp=mPerUnit(it), gp=gPerUnit(it);
-    if(mp>0) meta+='<div><span class="lab">Метраж:</span> '+num(mp)+' м за 1 '+word(it.unit,1)+'</div>';
-    if(gp>0) meta+='<div><span class="lab">Вес:</span> '+num(gp)+' г за 1 '+word(it.unit,1)+'</div>';
-    if(it.price) meta+='<div><span class="lab">Стоимость:</span> '+num(it.price)+' ₽'+(Number(it.qty)>0?' (≈ '+num(pricePerUnit(it))+' ₽ за 1 '+word(it.unit,1)+')':'')+'</div>';
-    if(it.notes) meta+='<div><span class="lab">Заметки:</span> '+esc(it.notes)+'</div>';
-    var photo = it.photo ? '<img class="thumb" src="'+it.photo+'" alt="">' : ballSVG(it);
-    c.innerHTML =
-      '<div class="top">'+photo+
-      '<div class="info"><div class="tname">'+esc(it.name||'Без названия')+'</div>'+
-      '<div class="sub">было: '+wN(it.unit,Number(it.qty)||0)+'</div></div>'+
-      '<button class="spend" data-sp="'+it.id+'">− Расход</button></div>'+
-      '<div class="rest">Осталось: <b>'+ (r>0? decompose(it,r):'0')+'</b></div>'+
-      (tk>0?'<div class="taken">взято всего: '+wN(it.unit,tk)+'</div>':'')+
-      '<div class="meta">'+meta+'</div>'+
-      (it.link?'<a class="linkbtn" href="'+esc(it.link)+'" target="_blank" rel="noopener">🔗 Где покупали</a>':'')+
-      '<div class="cbtns"><button class="cbtn" data-ed="'+it.id+'">✎ Изменить</button>'+
-      '<button class="cbtn" data-del="'+it.id+'">🗑 Удалить</button></div>';
-    list.appendChild(c);
-  });
-  list.querySelectorAll('[data-sp]').forEach(function(b){b.addEventListener('click',function(){openSpend(b.dataset.sp);});});
-  list.querySelectorAll('[data-ed]').forEach(function(b){b.addEventListener('click',function(){openItem(b.dataset.ed);});});
-  list.querySelectorAll('[data-del]').forEach(function(b){b.addEventListener('click',function(){delItem(b.dataset.del);});});
+  el.innerHTML = list.map(m => {
+    const priceRow = 'Стоимость: ' + fmt(m.costTotal || 0) + ' ₽' +
+      (m.unitPrice ? ' (≈ ' + fmt(m.unitPrice) + ' ₽ за 1 ' + perUnitWord(m) + ')' : '');
+    return '<div class="card">' +
+      '<div class="card-head">' +
+        '<div class="thumb">' + (m.photo ? '<img src="' + m.photo + '" alt="">' : ballSVG()) + '</div>' +
+        '<div class="card-title"><div class="name">' + esc(m.name) + '</div>' +
+          '<div class="was">было: ' + esc(wasText(m)) + '</div></div>' +
+        '<button class="btn primary spend-btn" onclick="openSpend(\'' + m.id + '\')">− Расход</button>' +
+      '</div>' +
+      '<div class="remain">Осталось: <b>' + esc(remainingText(m)) + '</b></div>' +
+      (m.consumed > 1e-9 ? '<div class="taken">взято всего: ' + esc(takenText(m)) + '</div>' : '') +
+      (m.material ? '<div class="row">Материал: ' + esc(m.material) + '</div>' : '') +
+      (m.color ? '<div class="row">Цвет: ' + esc(m.color) + '</div>' : '') +
+      (m.thickness ? '<div class="row">Толщина нити: ' + esc(m.thickness) + '</div>' : '') +
+      (m.metersPerUnit > 0 && m.unit !== 'м' ? '<div class="row">Метраж: ' + fmt(m.metersPerUnit) + ' м за 1 ' + perUnitWord(m) + '</div>' : '') +
+      (m.gramsPerUnit > 0 && m.unit !== 'г' && m.unit !== 'кг' ? '<div class="row">Вес: ' + fmt(m.gramsPerUnit) + ' г за 1 ' + perUnitWord(m) + '</div>' : '') +
+      '<div class="row">' + priceRow + '</div>' +
+      (m.link ? '<div class="linkline"><a href="' + esc(m.link) + '" target="_blank" rel="noopener">🔗 Где покупали</a></div>' : '') +
+      (m.notes ? '<div class="row">Заметки: ' + esc(m.notes) + '</div>' : '') +
+      '<div class="card-actions">' +
+        '<button class="btn" onclick="openMatForm(\'' + m.id + '\')">✎ Изменить</button>' +
+        '<button class="btn ghost" onclick="delMat(\'' + m.id + '\')">🗑 Удалить</button>' +
+      '</div>' +
+    '</div>';
+  }).join('');
 }
-document.getElementById('search').addEventListener('input',renderStock);
 
-// ---------- item form ----------
-var curItem=null, curPhoto='';
-function fillUnits(sel, sel2, all){
-  sel.innerHTML = UNITS.map(function(u){return '<option value="'+u+'">'+u+'</option>';}).join('');
-  if(sel2) sel2.innerHTML = sel.innerHTML;
+function delMat(id){
+  const m = S.materials.find(x => x.id === id);
+  if (!m) return;
+  if (!confirm('Убрать «' + m.name + '» с полки совсем?')) return;
+  S.materials = S.materials.filter(x => x.id !== id);
+  hist('🗑', 'Убрано с полки: «' + m.name + '»');
+  save(); render();
 }
-fillUnits(document.getElementById('f_unit'));
-fillUnits(document.getElementById('p_unit'));
 
-function openItem(id){
-  curItem = id? store.items.find(function(x){return x.id===id;}) : null;
-  document.getElementById('mItemTitle').textContent = curItem? 'Изменить материал' : 'Что кладём на полку?';
-  document.getElementById('f_save').textContent = curItem? 'Сохранить' : 'На полку';
-  var it=curItem||{};
-  curPhoto=it.photo||'';
-  setPrev(curPhoto);
-  document.getElementById('f_name').value=it.name||'';
-  document.getElementById('f_material').value=it.material||'';
-  document.getElementById('f_color').value=it.color||'';
-  document.getElementById('f_thick').value=it.thickness||'';
-  document.getElementById('f_qty').value=it.qty||'';
-  document.getElementById('f_unit').value=it.unit||'моток';
-  // в форме всегда показываем за 1 единицу (для старых записей пересчитываем)
-  document.getElementById('f_meters').value = it.meters? num(it.perUnit? it.meters : (Number(it.meters)/(Number(it.qty)||1))) : '';
-  document.getElementById('f_weight').value = it.weight? num(it.perUnit? it.weight : (Number(it.weight)/(Number(it.qty)||1))) : '';
-  document.getElementById('f_price').value=it.price||'';
-  document.getElementById('f_link').value=it.link||'';
-  document.getElementById('f_notes').value=it.notes||'';
-  updateHint();
-  document.getElementById('mItem').classList.add('open');
+/* ---------- форма мотка ---------- */
+let draftPhoto = null, editMatId = null;
+
+function openMatForm(id){
+  editMatId = id || null;
+  draftPhoto = null;
+  const m = id ? S.materials.find(x => x.id === id) : null;
+  openSheet(
+    '<h2>' + (m ? 'Изменить запись' : 'Что кладём на полку?') + '</h2>' +
+    '<div class="photo-prev" id="photoPrev">' + ballSVG() + '</div>' +
+    '<button class="btn" id="btnPhoto">📷 Прикрепить фото</button>' +
+    '<input type="file" id="filePhoto" accept="image/*" hidden>' +
+    '<div class="field" style="margin-top:12px"><label>Название</label>' +
+      '<input id="f-name" placeholder="Например, Alize Cotton Gold" value="' + esc(m && m.name) + '"></div>' +
+    '<div class="two">' +
+      '<div class="field"><label>Материал</label><input id="f-material" placeholder="хлопок, акрил, дерево…" value="' + esc(m && m.material) + '"></div>' +
+      '<div class="field"><label>Цвет</label><input id="f-color" placeholder="молочный" value="' + esc(m && m.color) + '"></div>' +
+    '</div>' +
+    '<div class="field"><label>Толщина нити / характеристика</label>' +
+      '<input id="f-thickness" placeholder="3,5 мм / спицы №4" value="' + esc(m && m.thickness) + '"></div>' +
+    '<div class="two">' +
+      '<div class="field"><label>Количество</label><input id="f-qty" type="number" step="any" inputmode="decimal" value="' + (m ? m.qty : '') + '"></div>' +
+      '<div class="field"><label>Единица</label><select id="f-unit">' +
+        UNITS.map(u => '<option' + (m && m.unit === u ? ' selected' : '') + '>' + u + '</option>').join('') +
+      '</select></div>' +
+    '</div>' +
+    '<div class="two">' +
+      '<div class="field"><label>Метраж, м (за 1 единицу)</label><input id="f-mpu" type="number" step="any" inputmode="decimal" value="' + (m && m.metersPerUnit ? m.metersPerUnit : '') + '"></div>' +
+      '<div class="field"><label>Вес, г (за 1 единицу)</label><input id="f-gpu" type="number" step="any" inputmode="decimal" value="' + (m && m.gramsPerUnit ? m.gramsPerUnit : '') + '"></div>' +
+    '</div>' +
+    '<div class="field"><label>Стоимость, ₽ (за всё)</label><input id="f-cost" type="number" step="any" inputmode="decimal" value="' + (m && m.costTotal ? m.costTotal : '') + '">' +
+      '<div class="hint" id="priceHint"></div></div>' +
+    '<div class="field"><label>Ссылка, откуда покупали</label><input id="f-link" placeholder="https://…" value="' + esc(m && m.link) + '"></div>' +
+    '<div class="field"><label>Заметки</label><textarea id="f-notes" placeholder="партия, магазин, что понравилось…">' + esc(m && m.notes) + '</textarea></div>' +
+    '<div class="sheet-actions">' +
+      '<button class="btn ghost" onclick="closeSheet()">Отмена</button>' +
+      '<button class="btn primary" onclick="saveMat()">На полку</button>' +
+    '</div>'
+  );
+  document.getElementById('btnPhoto').onclick = () => document.getElementById('filePhoto').click();
+  document.getElementById('filePhoto').onchange = e => {
+    const f = e.target.files[0];
+    if (!f) return;
+    fileToDataURL(f, url => {
+      draftPhoto = url;
+      document.getElementById('photoPrev').innerHTML = '<img src="' + url + '" alt="">';
+    });
+  };
+  ['f-qty','f-cost'].forEach(id => document.getElementById(id).addEventListener('input', updatePriceHint));
+  updatePriceHint();
 }
-function setPrev(src){
-  var p=document.getElementById('f_prev');
-  if(src){p.src=src;p.style.display='block';}
-  else {p.removeAttribute('src');p.style.display='none';}
+
+function updatePriceHint(){
+  const qty = parseFloat(document.getElementById('f-qty').value);
+  const cost = parseFloat(document.getElementById('f-cost').value);
+  const unit = document.getElementById('f-unit').value;
+  const el = document.getElementById('priceHint');
+  if (qty > 0 && cost > 0) el.textContent = '≈ ' + fmt(cost / qty) + ' ₽ за 1 ' + perUnitWord({unit});
+  else el.textContent = '';
 }
-document.getElementById('f_pick').addEventListener('click',function(){document.getElementById('f_photo').click();});
-document.getElementById('f_photo').addEventListener('change',function(e){
-  var f=e.target.files[0]; if(!f)return;
-  var rd=new FileReader();
-  rd.onload=function(ev){
-    var img=new Image();
-    img.onload=function(){
-      var max=900, k=Math.min(1,max/Math.max(img.width,img.height));
-      var cv=document.createElement('canvas'); cv.width=Math.round(img.width*k); cv.height=Math.round(img.height*k);
-      cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
-      curPhoto=cv.toDataURL('image/jpeg',0.72); setPrev(curPhoto);
+
+function saveMat(){
+  const name = document.getElementById('f-name').value.trim();
+  const qty = parseFloat(document.getElementById('f-qty').value);
+  if (!name) { alert('Напишите название'); return; }
+  if (!(qty > 0)) { alert('Укажите количество'); return; }
+  const unit = document.getElementById('f-unit').value;
+  const mpu = parseFloat(document.getElementById('f-mpu').value) || 0;
+  const gpu = parseFloat(document.getElementById('f-gpu').value) || 0;
+  const cost = parseFloat(document.getElementById('f-cost').value) || 0;
+  const data = {
+    name, material: document.getElementById('f-material').value.trim(),
+    color: document.getElementById('f-color').value.trim(),
+    thickness: document.getElementById('f-thickness').value.trim(),
+    qty, unit, metersPerUnit: mpu, gramsPerUnit: gpu, costTotal: cost,
+    link: document.getElementById('f-link').value.trim(),
+    notes: document.getElementById('f-notes').value.trim(),
+    photo: draftPhoto
+  };
+  if (editMatId) {
+    const m = S.materials.find(x => x.id === editMatId);
+    const oldQty = m.qty, oldCost = m.costTotal, oldPhoto = m.photo;
+    Object.assign(m, data);
+    if (!data.photo && oldPhoto) m.photo = oldPhoto;
+    if (cost !== oldCost || qty > oldQty) {
+      if (Math.abs(cost - oldCost) < 1e-9 && qty > oldQty) {
+        m.initial = m.initial + (qty - oldQty);
+      } else if (oldQty > 0) {
+        m.unitPrice = cost / qty; m.initial = qty;
+      }
+    } else if (qty < oldQty) {
+      m.consumed += (oldQty - qty);
+    }
+    hist('✎', 'Изменено на полке: «' + name + '» — ' + fmt(m.qty) + ' ' + plu(m.unit, m.qty));
+  } else {
+    const m = Object.assign({ id: uid(), photo: draftPhoto, unitPrice: cost / qty, initial: qty, consumed: 0, v2: true }, data);
+    S.materials.unshift(m);
+    hist('🧶', 'На полку: «' + name + '» — ' + fmt(qty) + ' ' + plu(unit, qty) + (cost ? ', за ' + fmt(cost) + ' ₽' : ''));
+  }
+  save(); closeSheet(); render();
+}
+
+function fileToDataURL(file, cb){
+  const r = new FileReader();
+  r.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const max = 900;
+      let w = img.width, h = img.height;
+      if (w > max || h > max) { const k = max / Math.max(w, h); w = Math.round(w * k); h = Math.round(h * k); }
+      const c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h);
+      cb(c.toDataURL('image/jpeg', 0.72));
     };
-    img.src=ev.target.result;
+    img.src = r.result;
   };
-  rd.readAsDataURL(f);
-});
-function updateHint(){
-  var q=parseFloat(document.getElementById('f_qty').value)||0;
-  var p=parseFloat(document.getElementById('f_price').value)||0;
-  var u=document.getElementById('f_unit').value;
-  document.getElementById('f_hint').textContent = (q>0&&p>0)? '≈ '+num(p/q)+' ₽ за 1 '+word(u,1) : '';
-}
-['f_qty','f_price','f_unit'].forEach(function(id){
-  document.getElementById(id).addEventListener('input',updateHint);
-  document.getElementById(id).addEventListener('change',updateHint);
-});
-document.getElementById('f_cancel').addEventListener('click',function(){document.getElementById('mItem').classList.remove('open');});
-document.getElementById('f_save').addEventListener('click',function(){
-  var qty=parseFloat(document.getElementById('f_qty').value)||0;
-  var name=document.getElementById('f_name').value.trim();
-  if(!name){alert('Напиши название — как найдём моток на полке? 🙂');return;}
-  if(qty<=0){alert('Укажи количество больше нуля');return;}
-  var meters=parseFloat(document.getElementById('f_meters').value)||0;
-  var weight=parseFloat(document.getElementById('f_weight').value)||0;
-  var obj=curItem||{id:'i'+Date.now(),taken:0,expenses:[]};
-  obj.name=name;
-  obj.material=document.getElementById('f_material').value.trim();
-  obj.color=document.getElementById('f_color').value.trim();
-  obj.thickness=document.getElementById('f_thick').value.trim();
-  obj.qty=qty; obj.unit=document.getElementById('f_unit').value;
-  obj.meters=meters; obj.weight=weight; obj.perUnit=true;
-  obj.price=parseFloat(document.getElementById('f_price').value)||0;
-  obj.link=document.getElementById('f_link').value.trim();
-  obj.notes=document.getElementById('f_notes').value.trim();
-  if(curPhoto) obj.photo=curPhoto;
-  obj.taken=Math.min(obj.taken||0,qty);
-  if(!curItem){
-    store.items.unshift(obj);
-    store.history.unshift({d:Date.now(),t:'add',txt:'Положили на полку: «'+name+'», '+wN(obj.unit,qty)+(obj.price?' за '+num(obj.price)+' ₽':'')});
-  }
-  save(); document.getElementById('mItem').classList.remove('open'); renderStock(); renderHistory();
-});
-function delItem(id){
-  var it=store.items.find(function(x){return x.id===id;});
-  if(!it)return;
-  if(!confirm('Убрать «'+it.name+'» с полки совсем?'))return;
-  store.items=store.items.filter(function(x){return x.id!==id;});
-  store.history.unshift({d:Date.now(),t:'del',txt:'Убрали с полки: «'+it.name+'»'});
-  save(); renderStock(); renderHistory();
+  r.readAsDataURL(file);
 }
 
-// ---------- spend ----------
-var curSpend=null;
-document.getElementById('s_cancel').addEventListener('click',function(){document.getElementById('mSpend').classList.remove('open');});
+/* ---------- расход ---------- */
+let spendMatId = null;
+
 function openSpend(id){
-  curSpend=store.items.find(function(x){return x.id===id;});
-  if(!curSpend)return;
-  var it=curSpend, r=remain(it);
-  document.getElementById('s_info').innerHTML='На полке: <b>'+(r>0?decompose(it,r):'0')+'</b> (всего было '+wN(it.unit,Number(it.qty)||0)+')';
-  var set={}; set[it.unit]=1;
-  if(COUNT.indexOf(it.unit)<0) COUNT.forEach(function(u){set[u]=1;});
-  if(mPerUnit(it)>0) set['м']=1;
-  if(gPerUnit(it)>0){set['г']=1;set['кг']=1;}
-  document.getElementById('s_unit').innerHTML=Object.keys(set).map(function(u){return '<option value="'+u+'">'+u+'</option>';}).join('');
-  document.getElementById('s_qty').value='';
-  document.getElementById('s_prod').value='';
-  document.getElementById('s_note').value='';
-  document.getElementById('s_calc').textContent='';
-  document.getElementById('mSpend').classList.add('open');
-}
-function spendCount(){
-  var it=curSpend; if(!it)return null;
-  var a=parseFloat(document.getElementById('s_qty').value);
-  var u=document.getElementById('s_unit').value;
-  if(!(a>0)) return null;
-  if(u===it.unit||COUNT.indexOf(u)>=0) return a;
-  if(u==='м'){var mp=mPerUnit(it); if(!(mp>0)) return NaN; return a/mp;}
-  if(u==='г'){var gp=gPerUnit(it); if(!(gp>0)) return NaN; return a/gp;}
-  if(u==='кг'){var gp2=gPerUnit(it); if(!(gp2>0)) return NaN; return a*1000/gp2;}
-  if(u==='мл'){ if(it.unit==='мл') return a; return NaN;}
-  return NaN;
-}
-function updateSpendCalc(){
-  var c=spendCount();
-  var el=document.getElementById('s_calc');
-  if(c===null){el.textContent='';return;}
-  if(isNaN(c)){el.textContent='Не получится перевести: заполни метраж или вес у этого материала';return;}
-  el.textContent='С полки спишется ≈ '+decompose(curSpend,c);
-}
-['s_qty','s_unit'].forEach(function(id){
-  document.getElementById(id).addEventListener('input',updateSpendCalc);
-  document.getElementById(id).addEventListener('change',updateSpendCalc);
-});
-document.getElementById('s_save').addEventListener('click',function(){
-  var it=curSpend; if(!it)return;
-  var c=spendCount();
-  if(c===null){alert('Напиши, сколько берём');return;}
-  if(isNaN(c)){alert('Не получается перевести в '+it.unit+': заполни метраж или вес у этого материала');return;}
-  var was=remain(it);
-  it.taken=(Number(it.taken)||0)+c;
-  var rem=remain(it);
-  var pname=document.getElementById('s_prod').value.trim();
-  var note=document.getElementById('s_note').value.trim();
-  var a=parseFloat(document.getElementById('s_qty').value), u=document.getElementById('s_unit').value;
-  var txt='Расход: «'+it.name+'», −'+wN(u,a)+' (≈ '+decompose(it,c)+')'+(pname?' на «'+pname+'»':'')+'. Было '+wN(it.unit,Number(it.qty)||0)+', осталось '+(rem>0?decompose(it,rem):'0')+(note?', заметка: '+note:'');
-  if(pname){
-    var pr=store.products.find(function(p){return p.name.toLowerCase()===pname.toLowerCase();});
-    if(!pr){pr={id:'p'+Date.now(),name:pname,planQty:'',price:'',rows:[]};store.products.unshift(pr);}
-    pr.rows.push({itemId:it.id,matName:it.name,qty:a,unit:u,cost:c*pricePerUnit(it)});
-  }
-  store.history.unshift({d:Date.now(),t:'spend',txt:txt});
-  save(); document.getElementById('mSpend').classList.remove('open');
-  renderStock(); renderProducts(); renderHistory(); fillProdNames();
-});
-
-// ---------- products ----------
-var draft=null;
-function fillProdNames(){
-  document.getElementById('prodNames').innerHTML = store.products.map(function(p){return '<option value="'+esc(p.name)+'">';}).join('');
-}
-function fillPick(){
-  var sel=document.getElementById('p_pick');
-  sel.innerHTML=store.items.map(function(it){return '<option value="'+it.id+'">'+esc(it.name)+' — на полке '+decompose(it,remain(it))+'</option>';}).join('');
-}
-document.getElementById('bAddProd').addEventListener('click',function(){
-  draft={id:'p'+Date.now(),name:'',planQty:'',price:'',rows:[]};
-  document.getElementById('mProdTitle').textContent='Новое изделие';
-  document.getElementById('p_name').value='';document.getElementById('p_plan').value='';document.getElementById('p_price').value='';
-  fillPick(); renderRows(); updateProdHint(); document.getElementById('mProd').classList.add('open');
-});
-function updateProdHint(){
-  var n=parseFloat(document.getElementById('p_plan').value)||0;
-  var p=parseFloat(document.getElementById('p_price').value)||0;
-  document.getElementById('p_hint').textContent=(n>0&&p>0)?'1 шт ≈ '+num(p/n)+' ₽':'';
-}
-['p_plan','p_price'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){updateProdHint();if(draft)renderRows();});});
-function renderRows(){
-  var box=document.getElementById('p_rows'); box.innerHTML='';
-  draft.rows.forEach(function(r,i){
-    var d=document.createElement('div'); d.className='prow';
-    d.innerHTML='<div class="rn"><b>'+esc(r.matName)+'</b><div class="rc">'+wN(r.unit,r.qty)+(r.cost?' · '+num(r.cost)+' ₽':'')+'</div></div>'+
-      '<button class="del" data-i="'+i+'">✕</button>';
-    box.appendChild(d);
-  });
-  box.querySelectorAll('.del').forEach(function(b){b.addEventListener('click',function(){draft.rows.splice(Number(b.dataset.i),1);renderRows();});});
-  var sum=0; draft.rows.forEach(function(r){sum+=Number(r.cost)||0;});
-  document.getElementById('p_cost').innerHTML=(draft.rows.length?'Себестоимость материалов: <b>'+num(sum)+' ₽</b>':'')+
-    ((draft.rows.length&&Number(draft.price)>0)?'<br>Прибыль: <b>'+num(Number(draft.price)-sum)+' ₽</b>':'');
-}
-document.getElementById('p_add').addEventListener('click',function(){
-  var id=document.getElementById('p_pick').value;
-  var it=store.items.find(function(x){return x.id===id;});
-  if(!it)return;
-  var q=parseFloat(document.getElementById('p_qty').value);
-  var u=document.getElementById('p_unit').value;
-  if(!(q>0)){alert('Напиши, сколько берём');return;}
-  var c=0;
-  if(u===it.unit||COUNT.indexOf(u)>=0) c=q*pricePerUnit(it);
-  else if(u==='м'){var mp=mPerUnit(it); if(!(mp>0)){alert('У этого материала не заполнен метраж — посчитать не выйдет');return;} c=(q/mp)*pricePerUnit(it);}
-  else if(u==='г'||u==='кг'){var gp=gPerUnit(it); if(!(gp>0)){alert('У этого материала не заполнен вес — посчитать не выйдет');return;} var grams=u==='кг'?q*1000:q; c=(grams/gp)*pricePerUnit(it);}
-  else if(u==='мл'){ if(it.unit!=='мл'){alert('Перевести в мл не получится');return;} c=q*pricePerUnit(it);}
-  draft.rows.push({itemId:it.id,matName:it.name,qty:q,unit:u,cost:c});
-  document.getElementById('p_qty').value='';
-  renderRows();
-});
-document.getElementById('p_cancel').addEventListener('click',function(){draft=null;document.getElementById('mProd').classList.remove('open');});
-document.getElementById('p_save').addEventListener('click',function(){
-  var name=document.getElementById('p_name').value.trim();
-  if(!name){alert('Дай изделию название 🙂');return;}
-  draft.name=name;
-  draft.planQty=parseFloat(document.getElementById('p_plan').value)||'';
-  draft.price=parseFloat(document.getElementById('p_price').value)||'';
-  var ex=store.products.findIndex(function(p){return p.id===draft.id;});
-  if(ex>=0) store.products[ex]=draft; else store.products.unshift(draft);
-  store.history.unshift({d:Date.now(),t:'prod',txt:'Изделие «'+name+'»: материалов на '+num(draft.rows.reduce(function(s,r){return s+(Number(r.cost)||0);},0))+' ₽'+(draft.price?', цена '+num(draft.price)+' ₽':'')});
-  draft=null; save();
-  document.getElementById('mProd').classList.remove('open');
-  renderProducts(); renderHistory(); fillProdNames();
-});
-function renderProducts(){
-  var list=document.getElementById('prodList'); list.innerHTML='';
-  if(!store.products.length){list.innerHTML='<div class="empty">Изделий пока нет. Нажми «+ Новое изделие» ✨</div>';return;}
-  store.products.forEach(function(p){
-    var c=document.createElement('div'); c.className='card';
-    var sum=0; p.rows.forEach(function(r){sum+=Number(r.cost)||0;});
-    var rows=p.rows.map(function(r){return '<div>• '+esc(r.matName)+' — '+wN(r.unit,r.qty)+(r.cost?' · '+num(r.cost)+' ₽':'')+'</div>';}).join('');
-    var plan=(Number(p.planQty)>0&&Number(p.price)>0)?'<div class="meta">Планируем: '+wN('шт',p.planQty)+' × '+num(p.price)+' ₽ → 1 шт ≈ <b>'+num(Number(p.price)/Number(p.planQty))+' ₽</b></div>':'';
-    c.innerHTML='<div class="tname">'+esc(p.name)+'</div>'+plan+
-      '<div class="meta">'+rows+'</div>'+
-      '<div class="sumline">Себестоимость: <b>'+num(sum)+' ₽</b>'+(Number(p.price)>0?'<br>Прибыль: <b>'+num(Number(p.price)-sum)+' ₽</b>':'')+'</div>'+
-      '<div class="cbtns"><button class="cbtn" data-pe="'+p.id+'">✎ Изменить</button><button class="cbtn" data-pd="'+p.id+'">🗑 Удалить</button></div>';
-    list.appendChild(c);
-  });
-  list.querySelectorAll('[data-pe]').forEach(function(b){b.addEventListener('click',function(){openProd(b.dataset.pe);});});
-  list.querySelectorAll('[data-pd]').forEach(function(b){b.addEventListener('click',function(){
-    if(!confirm('Удалить изделие?'))return;
-    store.products=store.products.filter(function(p){return p.id!==b.dataset.pd;});
-    save();renderProducts();fillProdNames();
-  });});
-}
-function openProd(id){
-  var p=store.products.find(function(x){return x.id===id;});
-  if(!p)return;
-  draft=JSON.parse(JSON.stringify(p));
-  document.getElementById('mProdTitle').textContent='Изменить изделие';
-  document.getElementById('p_name').value=p.name||'';
-  document.getElementById('p_plan').value=p.planQty||'';
-  document.getElementById('p_price').value=p.price||'';
-  fillPick(); renderRows(); updateProdHint();
-  document.getElementById('mProd').classList.add('open');
-}
-
-// ---------- history ----------
-function fmtDate(d){
-  return new Date(d).toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
-}
-function renderHistory(){
-  var list=document.getElementById('histList'); list.innerHTML='';
-  if(!store.history.length){list.innerHTML='<div class="empty">История пока пуста 📜</div>';return;}
-  store.history.forEach(function(h){
-    var d=document.createElement('div'); d.className='hist';
-    d.innerHTML='<div class="ht">'+fmtDate(h.d)+'</div><div class="hb">'+esc(h.txt)+'</div>';
-    list.appendChild(d);
-  });
-}
-
-// ---------- backup / restore ----------
-document.getElementById('bBackup').addEventListener('click',function(){
-  var blob=new Blob([JSON.stringify(store)],{type:'application/json'});
-  var a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);
-  a.download='polka-backup-'+new Date().toISOString().slice(0,10)+'.json';
-  a.click(); URL.revokeObjectURL(a.href);
-});
-document.getElementById('bRestore').addEventListener('click',function(){document.getElementById('restoreFile').click();});
-document.getElementById('restoreFile').addEventListener('change',function(e){
-  var f=e.target.files[0]; if(!f)return;
-  var rd=new FileReader();
-  rd.onload=function(ev){
-    try{
-      var data=JSON.parse(ev.target.result);
-      if(!data||!Array.isArray(data.items)) throw 0;
-      data.items.forEach(function(it){if(it.perUnit===undefined)it.perUnit=false;});
-      store=data; store.products=store.products||[]; store.history=store.history||[];
-      save(); renderStock(); renderProducts(); renderHistory(); fillProdNames();
-      alert('Склад восстановлен: '+store.items.length+' материалов ✅');
-    }catch(err){alert('Не получилось прочитать копию 🙈')}
+  const m = S.materials.find(x => x.id === id);
+  if (!m) return;
+  spendMatId = id;
+  openSheet(
+    '<h2>− Расход</h2>' +
+    '<div class="note">На полке: <b>' + esc(remainingText(m)) + '</b> (всего было ' + esc(wasText(m)) + ')</div>' +
+    '<div class="two">' +
+      '<div class="field"><label>Сколько берём</label><input id="s-qty" type="number" step="any" inputmode="decimal"></div>' +
+      '<div class="field"><label>В чём меряем</label><select id="s-unit">' +
+        UNITS.map(u => '<option>' + u + '</option>').join('') +
+      '</select></div>' +
+    '</div>' +
+    '<div class="hint" id="spendHint"></div>' +
+    '<div class="field"><label>На что берём (название изделия)</label>' +
+      '<input id="s-who" list="itemNames" placeholder="шарф для Карины"></div>' +
+    '<div class="field"><label>Заметка</label><input id="s-note" placeholder="необязательно"></div>' +
+    '<div class="sheet-actions">' +
+      '<button class="btn ghost" onclick="closeSheet()">Отмена</button>' +
+      '<button class="btn primary" onclick="doSpend()">Списать с полки</button>' +
+    '</div>'
+  );
+  const upd = () => {
+    const amt = parseFloat(document.getElementById('s-qty').value);
+    const unit = document.getElementById('s-unit').value;
+    const el = document.getElementById('spendHint');
+    if (!(amt > 0)) { el.textContent = ''; return; }
+    const u = conv(m, amt, unit);
+    if (u === null) el.innerHTML = '<span class="warn">Не получается перевести в ' + esc(plu(m.unit, 1)) + ' — проверьте единицы и метраж/вес мотка</span>';
+    else el.textContent = 'С полки спишется ≈ ' + fmt(u) + ' ' + plu(m.unit, u);
   };
-  rd.readAsText(f); e.target.value='';
-});
+  document.getElementById('s-qty').addEventListener('input', upd);
+  document.getElementById('s-unit').addEventListener('change', upd);
+}
 
-// ---------- add buttons ----------
-document.getElementById('bAdd').addEventListener('click',function(){openItem(null);});
+function doSpend(){
+  const m = S.materials.find(x => x.id === spendMatId);
+  if (!m) return;
+  const amt = parseFloat(document.getElementById('s-qty').value);
+  const unit = document.getElementById('s-unit').value;
+  const who = document.getElementById('s-who').value.trim();
+  const note = document.getElementById('s-note').value.trim();
+  if (!(amt > 0)) { alert('Укажите, сколько берём'); return; }
+  const want = conv(m, amt, unit);
+  if (want === null) { alert('Не получается перевести «' + unit + '» в «' + m.unit + '». Проверьте единицы или укажите метраж/вес за 1 единицу в карточке мотка.'); return; }
+  const taken = Math.min(want, Math.max(m.qty, 0));
+  const overflow = want - taken;
+  const cost = taken * (m.unitPrice || 0);
+  m.qty = Math.max(0, m.qty - taken);
+  m.consumed = (m.consumed || 0) + taken;
+  let extra = who ? ' → в изделие «' + who + '»' : '';
+  hist('✂️', '«' + m.name + '»: взяли ' + fmt(amt) + ' ' + plu(unit, amt) +
+    ' → списано ' + fmt(taken) + ' ' + plu(m.unit, taken) + '; осталось: ' + remainingText(m) +
+    (overflow > 1e-9 ? ' (взяли больше, чем было!)' : '') + extra + (note ? ' · ' + note : ''));
+  if (who) {
+    let item = S.items.find(i => (i.name || '').trim().toLowerCase() === who.toLowerCase());
+    if (!item) {
+      item = { id: uid(), name: who, plan: '', planUnit: 'шт', price: '', materials: [], createdAt: Date.now() };
+      S.items.unshift(item);
+      hist('📦', 'Создано изделие «' + who + '» (из расхода)');
+    }
+    item.materials.push({ matId: m.id, name: m.name, qty: amt, unit, cost });
+  }
+  save(); closeSheet(); render();
+}
 
-// ---------- init ----------
-load(); renderStock(); renderProducts(); renderHistory(); fillProdNames();
+/* ---------- изделия ---------- */
+let draft = null;
 
+function openItemForm(id){
+  const it = id ? S.items.find(x => x.id === id) : null;
+  draft = it ? { editId: it.id, name: it.name, plan: it.plan, planUnit: it.planUnit || 'шт', price: it.price, materials: JSON.parse(JSON.stringify(it.materials || [])) }
+             : { editId: null, name: '', plan: '', planUnit: 'шт', price: '', materials: [] };
+  const opts = S.materials.map(m => '<option value="' + m.id + '">' + esc(m.name) + ' — на полке: ' + esc(remainingShort(m)) + '</option>').join('');
+  openSheet(
+    '<h2>' + (it ? 'Изменить изделие' : 'Новое изделие') + '</h2>' +
+    '<div class="field"><label>Название</label><input id="i-name" placeholder="шарф для Карины" value="' + esc(draft.name) + '"></div>' +
+    '<div class="two">' +
+      '<div class="field"><label>Сколько делаем</label><input id="i-plan" type="number" step="any" inputmode="decimal" value="' + esc(draft.plan) + '"></div>' +
+      '<div class="field"><label>Единица</label><select id="i-planunit">' +
+        ['шт','набор'].map(u => '<option' + (draft.planUnit === u ? ' selected' : '') + '>' + u + '</option>').join('') +
+      '</select></div>' +
+    '</div>' +
+    '<div class="field"><label>Цена, ₽ (за всё)</label><input id="i-price" type="number" step="any" inputmode="decimal" value="' + esc(draft.price) + '">' +
+      '<div class="hint" id="i-per"></div></div>' +
+    '<div class="field"><label>Материалы с полки</label>' +
+      (S.materials.length
+        ? '<div class="two" style="margin-bottom:8px"><select id="i-mat" style="flex:2">' + opts + '</select>' +
+          '<input id="i-qty" type="number" step="any" inputmode="decimal" placeholder="кол-во" style="flex:1"></div>' +
+          '<div class="two"><select id="i-unit">' + UNITS.map(u => '<option>' + u + '</option>').join('') + '</select>' +
+          '<button class="btn primary" style="justify-content:center" onclick="addItemMat()">＋ Добавить</button></div>'
+        : '<div class="note">Полка пуста — сначала положите материалы на полку</div>') +
+    '</div>' +
+    '<div class="matlist" id="i-list"></div>' +
+    '<div class="sumline" id="i-sum"></div>' +
+    '<div class="sheet-actions">' +
+      '<button class="btn ghost" onclick="closeSheet()">Отмена</button>' +
+      '<button class="btn primary" onclick="saveItem()">Сохранить изделие</button>' +
+    '</div>'
+  );
+  ['i-plan','i-price','i-planunit'].forEach(x => document.getElementById(x).addEventListener('input', updateItemCalc));
+  document.getElementById('i-planunit').addEventListener('change', updateItemCalc);
+  updateItemCalc();
+}
+
+function addItemMat(){
+  const sel = document.getElementById('i-mat');
+  if (!sel) return;
+  const m = S.materials.find(x => x.id === sel.value);
+  const qty = parseFloat(document.getElementById('i-qty').value);
+  const unit = document.getElementById('i-unit').value;
+  if (!m) { alert('Выберите материал'); return; }
+  if (!(qty > 0)) { alert('Укажите количество'); return; }
+  const u = conv(m, qty, unit);
+  if (u === null) { alert('Не получается перевести «' + unit + '» в «' + m.unit + '» для «' + m.name + '». Выберите другую единицу.'); return; }
+  draft.materials.push({ matId: m.id, name: m.name, qty, unit, cost: u * (m.unitPrice || 0) });
+  document.getElementById('i-qty').value = '';
+  renderDraftList();
+}
+
+function removeItemMat(i){ draft.materials.splice(i, 1); renderDraftList(); }
+
+function renderDraftList(){
+  const el = document.getElementById('i-list');
+  el.innerHTML = draft.materials.map((r, i) =>
+    '<div class="matrow"><div class="mtext">' + esc(r.name) + ' · ' + fmt(r.qty) + ' ' + plu(r.unit, r.qty) +
+    (r.cost ? ' · ' + fmt(r.cost) + ' ₽' : '') + '</div>' +
+    '<button class="del" title="Убрать материал" onclick="removeItemMat(' + i + ')">✕</button></div>').join('');
+  updateItemCalc();
+}
+
+function updateItemCalc(){
+  if (!draft) return;
+  draft.plan = document.getElementById('i-plan') ? document.getElementById('i-plan').value : draft.plan;
+  draft.price = document.getElementById('i-price') ? document.getElementById('i-price').value : draft.price;
+  draft.planUnit = document.getElementById('i-planunit') ? document.getElementById('i-planunit').value : draft.planUnit;
+  const per = document.getElementById('i-per');
+  const plan = parseFloat(draft.plan), price = parseFloat(draft.price);
+  if (plan > 0 && price > 0) per.textContent = '1 ' + plu(draft.planUnit, 1) + ' ≈ ' + fmt(price / plan) + ' ₽';
+  else per.textContent = '';
+  const cost = draft.materials.reduce((s, r) => s + (r.cost || 0), 0);
+  const sum = document.getElementById('i-sum');
+  let t = 'Себестоимость материалов: <b>' + fmt(cost) + ' ₽</b>';
+  if (plan > 0 && cost > 0) t += ' · на 1 ' + plu(draft.planUnit, 1) + ': <b>' + fmt(cost / plan) + ' ₽</b>';
+  if (price > 0) t += '<br>Прибыль: <b>' + fmt(price - cost) + ' ₽</b>';
+  sum.innerHTML = t;
+}
+
+function saveItem(){
+  draft.name = document.getElementById('i-name').value.trim();
+  if (!draft.name) { alert('Напишите название изделия'); return; }
+  const cost = draft.materials.reduce((s, r) => s + (r.cost || 0), 0);
+  if (draft.editId) {
+    const it = S.items.find(x => x.id === draft.editId);
+    Object.assign(it, draft, { materials: draft.materials });
+    hist('✎', 'Изменено изделие «' + draft.name + '»: материалов — ' + draft.materials.length + ', себестоимость ' + fmt(cost) + ' ₽');
+  } else {
+    S.items.unshift({ id: uid(), name: draft.name, plan: draft.plan, planUnit: draft.planUnit, price: draft.price, materials: draft.materials, createdAt: Date.now() });
+    hist('📦', 'Создано изделие «' + draft.name + '»' + (draft.plan ? ': план ' + fmt(draft.plan) + ' ' + plu(draft.planUnit, draft.plan) : '') +
+      (draft.price ? ', цена ' + fmt(draft.price) + ' ₽' : '') + ', себестоимость ' + fmt(cost) + ' ₽');
+  }
+  save(); closeSheet(); render();
+}
+
+function delItem(id){
+  const it = S.items.find(x => x.id === id);
+  if (!it) return;
+  if (!confirm('Удалить изделие «' + it.name + '»?')) return;
+  S.items = S.items.filter(x => x.id !== id);
+  hist('🗑', 'Удалено изделие «' + it.name + '»');
+  save(); render();
+}
+
+function renderItems(){
+  const el = document.getElementById('itemsList');
+  document.getElementById('itemNames').innerHTML = S.items.map(i => '<option value="' + esc(i.name) + '">').join('');
+  if (!S.items.length) {
+    el.innerHTML = '<div class="empty">Изделий пока нет.<br>Создайте через «＋ Положить на полку» → вкладка появится сама,<br>или через «− Расход» с указанием «на что берём» 📦</div>';
+    return;
+  }
+  el.innerHTML = S.items.map(it => {
+    const plan = parseFloat(it.plan), price = parseFloat(it.price);
+    const cost = (it.materials || []).reduce((s, r) => s + (r.cost || 0), 0);
+    let rows = (it.materials || []).map(r =>
+      '<div class="row">• ' + esc(r.name) + ' — ' + fmt(r.qty) + ' ' + plu(r.unit, r.qty) +
+      (r.cost ? ' · ' + fmt(r.cost) + ' ₽' : '') + '</div>').join('');
+    if (!rows) rows = '<div class="row" style="color:#9a8874">Материалы пока не добавлены</div>';
+    return '<div class="card">' +
+      '<div class="card-title"><div class="name">' + esc(it.name) + '</div>' +
+        (plan > 0 ? '<div class="was">план: ' + fmt(plan) + ' ' + plu(it.planUnit || 'шт', plan) + '</div>' : '') + '</div>' +
+      rows +
+      (price > 0 ? '<div class="row">Цена: ' + fmt(price) + ' ₽' + (plan > 0 ? ' (1 ' + plu(it.planUnit || 'шт', 1) + ' ≈ ' + fmt(price / plan) + ' ₽)' : '') + '</div>' : '') +
+      '<div class="row">Себестоимость материалов: <b>' + fmt(cost) + ' ₽</b>' +
+        (plan > 0 && cost > 0 ? ' · на 1 ' + plu(it.planUnit || 'шт', 1) + ': ' + fmt(cost / plan) + ' ₽' : '') + '</div>' +
+      (price > 0 ? '<div class="row">Прибыль: <b>' + fmt(price - cost) + ' ₽</b></div>' : '') +
+      '<div class="card-actions">' +
+        '<button class="btn" onclick="openItemForm(\'' + it.id + '\')">✎ Изменить</button>' +
+        '<button class="btn ghost" onclick="delItem(\'' + it.id + '\')">🗑 Удалить</button>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+}
+
+/* ---------- история ---------- */
+function renderHistory(){
+  const el = document.getElementById('historyList');
+  if (!S.history.length) {
+    el.innerHTML = '<div class="empty">История пока пуста 🕰</div>';
+    return;
+  }
+  el.innerHTML = S.history.map(h =>
+    '<div class="hist-card"><div class="t">' + h.icon + ' ' + esc(h.when) + '</div><div class="x">' + esc(h.text) + '</div></div>').join('');
+}
+
+/* ---------- копия и восстановление ---------- */
+document.getElementById('btnBackup').onclick = () => {
+  const blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'polka-lovesheri-' + new Date().toISOString().slice(0, 10) + '.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+};
+document.getElementById('btnRestore').onclick = () => document.getElementById('fileRestore').click();
+document.getElementById('fileRestore').onchange = e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const d = JSON.parse(r.result);
+      if (!d || !Array.isArray(d.materials)) throw 0;
+      d.items = d.items || []; d.history = d.history || [];
+      S = d; migrate(); save(); render();
+      alert('Склад восстановлен: материалов — ' + S.materials.length + ', изделий — ' + S.items.length);
+    } catch (err) { alert('Не получилось прочитать копию. Проверьте, что это json-файл из кнопки «Копия».'); }
+  };
+  r.readAsText(f);
+};
+
+/* ---------- лист, шторка, рендер ---------- */
+function openSheet(inner){
+  document.getElementById('sheetHost').innerHTML =
+    '<div class="overlay" onclick="closeSheet()"></div><div class="sheet">' + inner + '</div>';
+  const sh = document.querySelector('.sheet');
+  if (sh) sh.scrollTop = 0;
+}
+function closeSheet(){
+  document.getElementById('sheetHost').innerHTML = '';
+  draft = null; editMatId = null; spendMatId = null;
+}
+document.getElementById('fab').onclick = () => openMatForm(null);
+document.getElementById('search').addEventListener('input', renderStock);
+
+function render(){
+  renderStock(); renderItems(); renderHistory();
+}
+
+load();
+render();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 </script>
-<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");</script>
 </body>
 </html>
