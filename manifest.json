@@ -1,10 +1,10 @@
 {
   "name": "Полка Lovesheri",
   "short_name": "Полка",
-  "start_url": "./",
+  "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#f5ead8",
-  "theme_color": "#f7ecd9",
+  "background_color": "#faf3e7",
+  "theme_color": "#b85c33",
   "icons": [
     {
       "src": "icons/icon-192.png",
