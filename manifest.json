@@ -1,12 +1,20 @@
 {
-  "name": "Полка Lovesheri",
-  "short_name": "Полка",
+  "name": "Polka Lovesheri",
+  "short_name": "Polka",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#F5EDE0",
-  "theme_color": "#B85C38",
+  "background_color": "#f6efe3",
+  "theme_color": "#b0563c",
   "icons": [
-    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"}
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
   ]
 }
