@@ -1,767 +1,712 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#b3613f">
 <title>Полка Lovesheri</title>
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="theme-color" content="#B85C38">
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0}
-body{font-family:'PT Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#f5eee1;color:#4a3226;min-height:100vh}
-header{background:#b3613f;padding:10px 14px 12px}
-.brand{display:flex;align-items:center;gap:10px}
-.brand .logo{width:40px;height:40px;border-radius:12px;background:#f2ddc4;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none}
-.brand .logo img{width:100%;height:100%;object-fit:cover}
-.brand h1{margin:0;font-size:24px;color:#fdf3e3;font-weight:700;letter-spacing:.2px}
-.topbtns{display:flex;gap:10px;margin-top:10px}
-.topbtns button{flex:1;padding:10px 6px;border-radius:999px;border:2px solid #f2ddc4;background:transparent;color:#fdf3e3;font-size:16px;font-weight:600;font-family:inherit}
-.topbtns button:active{background:rgba(255,255,255,.15)}
-.toptabs{display:flex;background:#efe4d0}
-.toptabs .ttab{flex:1;padding:12px 4px;border:0;background:transparent;font-size:17px;font-weight:700;color:#8a6d54;border-bottom:4px solid transparent;font-family:inherit}
-.toptabs .ttab.active{color:#c1543c;background:#f7efe0;border-bottom-color:#c1543c}
-main{padding:12px 52px 110px 12px}
-.searchwrap{margin:2px 0 12px}
-#search{width:100%;padding:12px 14px;border-radius:999px;border:2px solid #e2cdb0;background:#fdf8ef;font-size:16px;color:#4a3226;outline:none;font-family:inherit}
-.card{background:#fdf8ef;border:1.5px solid #ead9c2;border-radius:20px;padding:14px;margin-bottom:12px;box-shadow:0 2px 6px rgba(120,80,40,.06)}
-.chead{display:flex;align-items:flex-start;gap:10px}
-.cphoto{width:64px;height:64px;border-radius:14px;overflow:hidden;background:#f2ddc4;flex:none;display:flex;align-items:center;justify-content:center}
-.cphoto img{width:100%;height:100%;object-fit:cover}
-.ctitle{flex:1;min-width:0}
-.ctitle b{font-size:19px}
-.muted{color:#8a6d54;font-size:14px}
-.btn-spend{flex:none;background:#c1543c;color:#fff;border:0;border-radius:999px;padding:10px 14px;font-size:15px;font-weight:700;font-family:inherit}
-.cbig{margin-top:8px;font-size:16px}
-.cbig b{font-size:19px}
-.line{margin-top:3px}
-.linkbtn{display:inline-block;margin-top:8px;color:#c1543c;font-weight:700;text-decoration:none}
-.tabmark{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:13px;font-weight:700;color:#4a3226;background:#f3e2ce;border-radius:999px;padding:3px 10px}
-.tabmark i{width:10px;height:10px;border-radius:50%;display:inline-block}
-.cbtns{display:flex;gap:10px;margin-top:12px}
-.cbtns button{flex:1;padding:10px;border-radius:999px;border:2px solid #e2cdb0;background:transparent;color:#4a3226;font-size:15px;font-weight:600;font-family:inherit}
-.empty{text-align:center;color:#8a6d54;padding:40px 10px;font-size:17px}
-#fab{position:fixed;right:76px;bottom:20px;background:#c1543c;color:#fff;border:0;border-radius:999px;padding:16px 22px;font-size:18px;font-weight:700;box-shadow:0 6px 16px rgba(150,70,40,.35);z-index:30;font-family:inherit}
-#cardfile{position:fixed;right:0;top:178px;bottom:100px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;z-index:25}
-.spine{width:30px;min-height:72px;border:0;border-radius:12px 0 0 12px;color:#fff;font-size:13px;font-weight:700;padding:8px 0;writing-mode:vertical-rl;transform:rotate(180deg);opacity:.85;font-family:inherit;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.spine.active{width:38px;opacity:1;box-shadow:-3px 0 8px rgba(120,60,30,.25)}
-.cfbtn{width:30px;height:30px;border-radius:50%;border:2px solid #a3714f;background:#fdf8ef;color:#a3714f;font-size:15px;font-weight:700;padding:0;font-family:inherit;flex:none}
-#overlay{position:fixed;inset:0;background:rgba(70,45,25,.45);z-index:40}
-.panel{position:fixed;left:0;right:0;top:62px;bottom:0;background:#fdf8ef;border-radius:26px 26px 0 0;padding:18px 18px 34px;overflow:auto}
-.panel h2{margin:2px 0 12px;font-size:22px}
-label{display:block;margin:12px 0 5px;font-weight:700;color:#6f4f37;font-size:15px}
-input,select,textarea{width:100%;padding:12px;border-radius:14px;border:2px solid #e2cdb0;background:#fffdf7;font-size:16px;color:#4a3226;font-family:inherit;outline:none}
-textarea{min-height:64px;resize:vertical}
-.row2{display:flex;gap:10px}.row2>div{flex:1}
-.row3{display:flex;gap:8px;align-items:center}
-.row3 select,.row3 input{padding:9px}
-.row3 #pItem{flex:2}.row3 #pQty{flex:1;min-width:56px}.row3 #pUnit{flex:1}
-.hint{margin-top:6px;color:#8a6d54;font-size:15px;min-height:20px}
-.hint.terra{color:#c1543c;font-weight:700}
-.infobox{background:#fdf3df;border-radius:14px;padding:12px;font-size:15px;margin-top:4px}
-.infobox b{color:#c1543c}
-.chip{background:#f3e2ce;border:2px solid #e2cdb0;border-radius:12px;font-size:17px;font-weight:700;padding:8px 14px;color:#6f4f37;font-family:inherit}
-.pnbtns{display:flex;gap:10px;margin-top:18px}
-.pnbtns button{flex:1;padding:13px;border-radius:999px;font-size:17px;font-weight:700;border:0;font-family:inherit}
-.pnbtns .soft{background:#f3e2ce;color:#6f4f37}
-.pnbtns .primary{background:#c1543c;color:#fff}
-.prow{display:flex;align-items:center;gap:8px;background:#f7efe0;border-radius:12px;padding:8px 10px;margin-top:8px}
-.prow .txt{flex:1;font-size:14px}
-.prow .del{border:0;background:transparent;color:#c1543c;font-size:16px;font-weight:700;padding:4px 8px;font-family:inherit}
-.swatches{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
-.sw{width:34px;height:34px;border-radius:50%;border:3px solid transparent;padding:0}
-.sw.sel{border-color:#4a3226}
-.trow{display:flex;gap:8px;align-items:center;margin-top:10px}
-.trow input{flex:1;padding:9px}
-.trow .del{border:0;background:transparent;color:#c1543c;font-size:16px;font-weight:700;padding:4px}
-.hist{background:#fdf8ef;border:1.5px solid #ead9c2;border-radius:16px;padding:12px;margin-bottom:10px;font-size:15px}
-.hist .t{color:#8a6d54;font-size:13px;margin-bottom:4px}
-.mini{font-size:13px;color:#a3714f;margin-top:2px}
+:root{--bg:#F5EDE0;--card:#FFF9EF;--line:#E8D9C4;--tx:#4A3A2E;--mut:#9A8773;--acc:#C4633F;--acc2:#B85C38;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'Segoe UI',system-ui,-apple-system,sans-serif;padding-bottom:130px;}
+header{background:var(--acc2);color:#FFF6E8;padding:14px 16px 14px;}
+.brand{display:flex;align-items:center;gap:10px;}
+.brand h1{font-size:24px;margin:0;font-weight:700;letter-spacing:.2px;}
+.logo{width:44px;height:44px;flex:none;}
+.topbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;}
+.topbtns button{border:2px solid rgba(255,246,232,.65);background:rgba(255,246,232,.12);color:#FFF6E8;border-radius:28px;padding:12px 8px;font-size:16px;font-weight:600;}
+nav.tabs{display:flex;background:#EFE3CF;position:sticky;top:0;z-index:5;}
+nav.tabs button{flex:1;padding:14px 4px;border:none;background:none;font-size:17px;font-weight:700;color:var(--mut);border-bottom:4px solid transparent;border-radius:0;}
+nav.tabs button.on{color:var(--acc);border-bottom-color:var(--acc);background:#F9F1E2;}
+main{padding:14px 72px 14px 14px;}
+.search{width:100%;padding:14px;border-radius:20px;border:2px solid var(--line);background:var(--card);font-size:16px;color:var(--tx);outline:none;}
+.card{background:var(--card);border-radius:22px;padding:14px;margin-top:14px;box-shadow:0 2px 8px rgba(74,58,46,.07);position:relative;}
+.row{display:flex;gap:12px;align-items:flex-start;}
+.thumb{width:64px;height:64px;border-radius:14px;object-fit:cover;background:#F2E4D0;flex:none;}
+.thumbClub{display:flex;align-items:center;justify-content:center;}
+.nm{font-size:19px;font-weight:700;margin:0 0 2px;}
+.sub{color:var(--mut);font-size:14px;margin:1px 0;}
+.big{font-size:18px;font-weight:700;}
+.line{margin:5px 0;font-size:15.5px;}
+.note{color:#8A6248;font-size:14px;margin:4px 0;}
+.badge{display:inline-flex;align-items:center;gap:6px;background:#F2E4D0;border-radius:14px;padding:4px 10px;font-size:13px;margin-top:8px;font-weight:600;}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none;}
+.link{color:var(--acc);font-weight:600;text-decoration:none;display:inline-block;margin-top:8px;font-size:15px;}
+.cardbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;}
+.usebtn{position:absolute;top:12px;right:12px;border:none;background:var(--acc);color:#FFF6E8;font-weight:700;font-size:15px;padding:10px 14px;border-radius:22px;box-shadow:0 2px 6px rgba(196,99,63,.4);}
+.btn{border-radius:24px;padding:11px 16px;font-size:15px;font-weight:600;border:2px solid var(--line);background:#FFF9EF;color:var(--tx);}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:#FFF6E8;}
+.btn.small{padding:7px 12px;font-size:14px;}
+.empty{text-align:center;color:var(--mut);padding:40px 20px;font-size:16px;}
+.empty svg{width:90px;height:90px;opacity:.6;}
+.kartoteka{position:fixed;right:0;top:168px;bottom:140px;width:62px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;z-index:6;padding:2px 4px;overflow-y:auto;overflow-x:hidden;}
+.ktab{writing-mode:vertical-rl;transform:rotate(180deg);border:none;color:#FFF6E8;font-weight:700;font-size:13px;padding:12px 8px;border-radius:12px 0 0 12px;min-height:64px;max-height:150px;overflow:hidden;text-overflow:ellipsis;box-shadow:0 2px 5px rgba(74,58,46,.25);}
+.ktab.on{outline:3px solid #FFF9EF;outline-offset:-3px;padding-right:12px;}
+.kbtns{display:flex;flex-direction:column;gap:8px;margin-top:2px;align-items:center;width:100%;}
+.kcir{width:40px;height:40px;border-radius:50%;border:2px solid var(--acc);background:var(--card);color:var(--acc);font-size:19px;font-weight:700;}
+.fab{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--acc);color:#FFF6E8;border:none;font-size:19px;font-weight:700;padding:16px 34px;border-radius:32px;box-shadow:0 4px 14px rgba(196,99,63,.5);z-index:7;white-space:nowrap;}
+.backdrop{position:fixed;inset:0;background:rgba(74,58,46,.45);z-index:19;display:none;}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-height:86vh;overflow-y:auto;background:var(--card);border-radius:26px 26px 0 0;padding:18px 16px 24px;z-index:20;display:none;box-shadow:0 -6px 24px rgba(74,58,46,.3);}
+.sheet.show{display:block;}
+.backdrop.show{display:block;}
+.shT{font-size:21px;font-weight:700;margin:0 0 12px;}
+.shBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;}
+label{display:block;font-size:14px;font-weight:600;color:var(--mut);margin-top:12px;}
+label input,label select{display:block;width:100%;margin-top:5px;padding:12px;border-radius:16px;border:2px solid var(--line);background:#FFF9EF;font-size:16px;color:var(--tx);outline:none;}
+.hint{font-size:14px;color:#8A6248;margin-top:8px;font-weight:600;}
+.hint.strong{color:var(--acc);}
+.phRow{display:flex;gap:10px;align-items:center;margin-top:4px;flex-wrap:wrap;}
+.phPrevBox{width:64px;height:64px;border-radius:14px;background:#F2E4D0;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none;}
+.phPrevBox img{width:64px;height:64px;object-fit:cover;}
+.file{position:relative;overflow:hidden;display:inline-block;}
+.pal{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;}
+.pdot{width:34px;height:34px;border-radius:50%;border:3px solid transparent;}
+.pdot.on{border-color:#4A3A2E;}
+.tRow{background:#F5EDE0;border-radius:14px;padding:10px;margin-top:10px;}
+.tRow input{width:100%;margin-top:6px;padding:10px;border-radius:12px;border:2px solid var(--line);background:#FFF9EF;font-size:15px;}
+.tHead{display:flex;gap:8px;align-items:center;justify-content:space-between;}
+.matRow{background:#F5EDE0;border-radius:14px;padding:10px;margin-top:10px;}
+.mLine{display:flex;gap:6px;align-items:center;margin-top:6px;flex-wrap:wrap;}
+.mLine select,.mLine input{padding:9px;border-radius:12px;border:2px solid var(--line);background:#FFF9EF;font-size:15px;}
+.mLine .qty{width:90px;}
+.xbtn{border:none;background:none;color:var(--acc);font-size:18px;font-weight:700;padding:6px 8px;}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+#toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#4A3A2E;color:#FFF6E8;padding:12px 20px;border-radius:20px;font-size:15px;z-index:30;display:none;max-width:86vw;text-align:center;}
+.histcard{background:var(--card);border-radius:18px;padding:12px 14px;margin-top:10px;font-size:15px;box-shadow:0 2px 6px rgba(74,58,46,.06);}
+.histcard .tm{color:var(--mut);font-size:13px;margin-bottom:3px;}
+.prodMats{font-size:14.5px;color:#6B5B4E;margin:6px 0;}
 </style>
 </head>
 <body>
 <header>
-  <div class="brand"><span class="logo"><img src="icons/icon-192.png" alt=""></span><h1>Полка Lovesheri</h1></div>
+  <div class="brand"><span class="logo" id="logoBox"></span><h1>Полка Lovesheri</h1></div>
   <div class="topbtns">
-    <button id="btnBackup" type="button">💾 Копия</button>
-    <button id="btnRestore" type="button">📥 Восстановить</button>
-    <input type="file" id="restoreFile" accept=".json,application/json" hidden>
+    <button onclick="doBackup()">💾 Копия</button>
+    <button onclick="pickRestore()">📥 Восстановить</button>
   </div>
 </header>
-<nav class="toptabs">
-  <button data-top="shelf" class="ttab active" type="button">Полка</button>
-  <button data-top="items" class="ttab" type="button">Изделия</button>
-  <button data-top="history" class="ttab" type="button">История</button>
+<nav class="tabs">
+  <button id="tab__polka" onclick="setView('__polka')">Полка</button>
+  <button id="tab__items" onclick="setView('__items')">Изделия</button>
+  <button id="tab__hist" onclick="setView('__hist')">История</button>
 </nav>
-<main>
-  <section id="secShelf">
-    <div class="searchwrap"><input id="search" placeholder="Поиск по названию или материалу…" autocomplete="off"></div>
-    <div id="cards"></div>
-  </section>
-  <section id="secItems" hidden><div id="products"></div></section>
-  <section id="secHistory" hidden><div id="histList"></div></section>
-</main>
-<div id="cardfile">
-  <div id="spines"></div>
-  <button id="tabAdd" class="cfbtn" type="button" title="Новая вкладка">＋</button>
-  <button id="tabEdit" class="cfbtn" type="button" title="Вкладки">✎</button>
-</div>
-<button id="fab" type="button">＋ Положить на полку</button>
+<main id="main"></main>
+<div class="kartoteka" id="kartoteka"></div>
+<button class="fab" id="fab" onclick="fabClick()">＋ Положить на полку</button>
+<input type="file" id="fileRestore" accept=".json,application/json" hidden>
 
-<div id="overlay" hidden>
+<div class="backdrop" id="bk" onclick="closeAll()"></div>
 
-  <div class="panel" id="pnMaterial" hidden>
-    <h2 id="mTitle">Что кладём на полку?</h2>
-    <div style="display:flex;align-items:flex-end;gap:12px">
-      <div id="mPhotoBox" style="width:110px;height:110px;border-radius:18px;overflow:hidden;background:#f2ddc4;flex:none"></div>
-      <button id="mPhotoBtn" class="chip" type="button">📷 Прикрепить фото</button>
-      <input type="file" id="mPhotoFile" accept="image/*" hidden>
-    </div>
-    <label>Название</label><input id="mName" placeholder="Например, Alize Cotton Gold">
-    <div class="row2">
-      <div><label>Материал</label><input id="mMaterial" placeholder="хлопок, акрил, дерево…"></div>
-      <div><label>Цвет</label><input id="mColor" placeholder="молочный"></div>
-    </div>
-    <label>Толщина нити / характеристика</label><input id="mSpec" placeholder="3,5 мм / спицы №4">
-    <div class="row2">
-      <div><label>Количество</label><input id="mQty" type="number" inputmode="decimal" step="any" min="0"></div>
-      <div><label>Единица</label><select id="mUnit"></select></div>
-    </div>
-    <div class="row2">
-      <div><label>Метраж, м (за 1 единицу)</label><input id="mLen" type="number" inputmode="decimal" step="any" min="0"></div>
-      <div><label>Вес, г (за 1 единицу)</label><input id="mWeight" type="number" inputmode="decimal" step="any" min="0"></div>
-    </div>
-    <label>Стоимость, ₽ (за всё)</label><input id="mCost" type="number" inputmode="decimal" step="any" min="0">
-    <div id="mUnitPrice" class="hint"></div>
-    <label>Ссылка, откуда покупали</label><input id="mLink" placeholder="https://…">
-    <label>Заметки</label><textarea id="mNotes" placeholder="партия, магазин, что понравилось…"></textarea>
-    <label>Вкладка</label><select id="mTab"></select>
-    <div class="pnbtns"><button id="mCancel" class="soft" type="button">Отмена</button><button id="mSave" class="primary" type="button">На полку</button></div>
+<div class="sheet" id="mItem"><div class="sh">
+  <div class="shT" id="mItemT">Положить на полку</div>
+  <div class="phRow">
+    <div class="phPrevBox" id="phPrev"></div>
+    <label class="btn file">📷 Фото<input type="file" accept="image/*" hidden onchange="pickPhoto(event)"></label>
+    <button class="btn small" id="phClear" style="display:none" onclick="clearPhoto()">Убрать фото</button>
   </div>
+  <label>Название<input id="fName"></label>
+  <label>Вкладка<select id="fTab" onchange="tabFromSelect(this.value)"></select></label>
+  <label>Единицы измерения<select id="fUnit" onchange="unitChanged()">
+    <option value="sht">штуки</option><option value="motok">мотки</option>
+    <option value="m">метры</option><option value="g">граммы</option><option value="kat">катушки</option>
+  </select></label>
+  <div id="wrapM" style="display:none">
+    <label>Метров в 1 единице<input id="fM" type="number" inputmode="decimal"></label>
+    <label>Граммов в 1 единице<input id="fG" type="number" inputmode="decimal"></label>
+  </div>
+  <label>Количество<input id="fQty" type="number" inputmode="decimal" oninput="avgLive()"></label>
+  <label>Стоимость всего, ₽<input id="fCost" type="number" inputmode="decimal" oninput="avgLive()"></label>
+  <div class="hint" id="fAvg"></div>
+  <label>Материал<input id="fMat" placeholder="шерсть, хлопок, дерево…"></label>
+  <label>Заметка<input id="fNote"></label>
+  <label>Где покупали<input id="fLink" type="url" placeholder="ссылка на магазин"></label>
+  <div class="shBtns"><button class="btn" onclick="closeAll()">Отмена</button><button class="btn acc" id="fSave" onclick="saveItem()">На полку</button></div>
+</div></div>
 
-  <div class="panel" id="pnSpend" hidden>
-    <h2>− Расход</h2>
-    <div id="spInfo" class="infobox"></div>
-    <div class="row2">
-      <div><label>Сколько берём</label><input id="spQty" type="number" inputmode="decimal" step="any" min="0"></div>
-      <div><label>В чём меряем</label><select id="spUnit"></select></div>
+<div class="sheet" id="mUse"><div class="sh">
+  <div class="shT">− Расход</div>
+  <div class="hint" id="uInfo"></div>
+  <label>Сколько берём<input id="uAmt" type="number" inputmode="decimal" oninput="usePrev()"></label>
+  <label>В чём измеряем<select id="uUnit" onchange="usePrev()"></select></label>
+  <div class="hint" id="uPrev"></div>
+  <label>На что берём<input id="uFor" list="prodNames"></label>
+  <datalist id="prodNames"></datalist>
+  <div class="shBtns"><button class="btn" onclick="closeAll()">Отмена</button><button class="btn acc" onclick="saveUse()">Списать</button></div>
+</div></div>
+
+<div class="sheet" id="mProd"><div class="sh">
+  <div class="shT" id="mProdT">Новое изделие</div>
+  <label>Название изделия<input id="pName"></label>
+  <div id="pRows"></div>
+  <div class="matRow">
+    <div class="mLine">
+      <select id="pPick" style="flex:1" onchange="updPU()"></select>
     </div>
-    <div id="spCalc" class="hint terra"></div>
-    <label>На что берём (название изделия)</label>
-    <input id="spFor" list="prodNames" placeholder="шарф для Карины">
-    <datalist id="prodNames"></datalist>
-    <label>Заметка</label><input id="spNote" placeholder="необязательно">
-    <div class="pnbtns"><button id="spCancel" class="soft" type="button">Отмена</button><button id="spSave" class="primary" type="button">Списать с полки</button></div>
-  </div>
-
-  <div class="panel" id="pnTab" hidden>
-    <h2 id="tabTitle">Новая вкладка</h2>
-    <label>Название</label><input id="tabName" placeholder="Например, Пряжа">
-    <label>Цвет</label><div id="tabSwatches" class="swatches"></div>
-    <div class="pnbtns"><button id="tabCancel" class="soft" type="button">Отмена</button><button id="tabSave" class="primary" type="button">Создать</button></div>
-  </div>
-
-  <div class="panel" id="pnTabs" hidden>
-    <h2>Вкладки</h2>
-    <div id="tabsRows"></div>
-    <button id="tabNewRow" class="chip" type="button" style="margin-top:14px">＋ Новая вкладка</button>
-    <div class="pnbtns"><button id="tabsDone" class="primary" type="button">Готово</button></div>
-  </div>
-
-  <div class="panel" id="pnProduct" hidden>
-    <h2 id="pTitle">Новое изделие</h2>
-    <label>Название изделия</label><input id="pName" placeholder="Например, Шапка с помпоном">
-    <div class="row2">
-      <div><label>Сколько делаем</label><input id="pPlan" type="number" inputmode="decimal" step="any" min="0"></div>
-      <div><label>Единица</label><select id="pPlanUnit"><option value="шт">шт</option><option value="набор">набор</option></select></div>
-    </div>
-    <label>Цена продажи, ₽ (за всё)</label><input id="pPrice" type="number" inputmode="decimal" step="any" min="0">
-    <div id="pPerPiece" class="hint"></div>
-    <label>Материалы с полки</label>
-    <div class="row3">
-      <select id="pItem"></select>
-      <input id="pQty" type="number" inputmode="decimal" step="any" min="0" placeholder="кол-во">
+    <div class="mLine">
+      <input id="pQty" class="qty" type="number" inputmode="decimal" placeholder="кол-во">
       <select id="pUnit"></select>
-      <button id="pAdd" class="chip" type="button">＋</button>
+      <button class="btn small acc" onclick="addMatRowSel()">＋ Добавить</button>
     </div>
-    <div id="pRows"></div>
-    <div id="pSummary" class="hint"></div>
-    <div class="pnbtns"><button id="pCancel" class="soft" type="button">Отмена</button><button id="pSave" class="primary" type="button">Сохранить изделие</button></div>
   </div>
+  <div class="hint" id="pMats"></div>
+  <div class="two">
+    <label>План, кол-во<input id="pPlan" type="number" inputmode="decimal"></label>
+    <label>В чём<select id="pPlanU"><option value="sht">штук</option><option value="komp">наборов</option></select></label>
+  </div>
+  <label>Цена за всё, ₽<input id="pPrice" type="number" inputmode="decimal" oninput="pPrev()"></label>
+  <div class="hint strong" id="pPrevLine"></div>
+  <div class="shBtns"><button class="btn" onclick="closeAll()">Отмена</button><button class="btn acc" onclick="saveProd()">Сохранить изделие</button></div>
+</div></div>
 
-</div>
+<div class="sheet" id="mTabNew"><div class="sh">
+  <div class="shT">Новая вкладка</div>
+  <label>Название вкладки<input id="tName" placeholder="Пряжа, Фурнитура…"></label>
+  <label>Цвет<div class="pal" id="tPal"></div></label>
+  <div class="shBtns"><button class="btn" onclick="closeAll()">Отмена</button><button class="btn acc" onclick="saveTabNew()">Создать</button></div>
+</div></div>
+
+<div class="sheet" id="mTabEdit"><div class="sh">
+  <div class="shT">Мои вкладки</div>
+  <div id="tEditRows"></div>
+  <div class="shBtns"><button class="btn" onclick="closeAll()">Готово</button></div>
+</div></div>
+
+<div id="toast"></div>
 <script>
 'use strict';
-var STORE='pl_state_v3';
-var LEGACY=['pl_shelf_v3','pl_shelf_v2','pl_state_v2','pl_state','polka_state','polka_state_v1','polka_shelf','polka_shelf_v2','shelf_state','pl_items','polka_items','lovesheri_state','polka_lovesheri'];
-var UNITS=['моток','бобина','г','кг','шт','мл','лист','набор','м'];
-var UNIT_PL={'моток':['моток','мотка','мотков'],'бобина':['бобина','бобины','бобин'],'г':['г','г','г'],'кг':['кг','кг','кг'],'шт':['шт','шт','шт'],'мл':['мл','мл','мл'],'лист':['лист','листа','листов'],'набор':['набор','набора','наборов'],'м':['м','м','м']};
-var PALETTE=['#c1543c','#7a9a5f','#6f8fb5','#d9a441','#9a7ab5','#d977a2','#a3714f','#5fa5a0'];
-var S={items:[],products:[],history:[],tabs:[],activeTab:null,activeTop:'shelf'};
-var mEditId=null, mPhotoData=null;
-var spItemId=null;
-var pDraft=null, pEditId=null;
-var tabFromMaterial=false;
+var LSKEY='pl_data_v2';
+var LEGACY=['pl_data_v1','polka_data','polkaLovesheri','polka_app','polka','pl_data'];
+var COLORS=['#C4633F','#D9A441','#7C8C4F','#8A6248','#C98B8B','#7E9AA8','#9B8BB4','#6B5B4E'];
+var PL={sht:['штука','штуки','штук'],motok:['моток','мотка','мотков'],m:['м','м','м'],g:['г','г','г'],kat:['катушка','катушки','катушек'],komp:['набор','набора','наборов']};
+var S={items:[],products:[],tabs:[],hist:[],view:'__polka',curTab:null,editItem:null,editProd:null,useId:null,tabSelCtx:false,color:'#C4633F',draft:null};
+var T={photo:null,matRows:[]};
+
+var CLUB='<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M30 12 L24 4 L34 8 Z" fill="#A34E30"/><path d="M40 12 L46 4 L36 8 Z" fill="#A34E30"/><circle cx="33" cy="36" r="19" fill="#C4633F"/><path d="M16 30 Q33 22 50 30" stroke="#F2E4D0" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M15 38 Q33 31 51 38" stroke="#F2E4D0" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M18 46 Q33 40 48 46" stroke="#F2E4D0" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M40 50 Q50 56 58 60" stroke="#C4633F" stroke-width="3" fill="none" stroke-linecap="round"/></svg>';
 
 function $(id){return document.getElementById(id);}
-function esc(s){return String(s==null?'':s).split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;').split('"').join('&quot;');}
-function num(v){if(typeof v==='number')return v;if(v==null)return NaN;return parseFloat(String(v).trim().split(',').join('.'));}
-function fmtQty(n){if(!isFinite(n))return '0';var r=Math.round(n*100)/100;return r.toLocaleString('ru-RU',{maximumFractionDigits:2});}
-function fmtMoney(n){if(!isFinite(n))return '0 ₽';return Math.round(n).toLocaleString('ru-RU')+' ₽';}
-function plIdx(n){n=Math.abs(n);if(!Number.isInteger(n))return 1;var a=n%100,b=n%10;if(a>10&&a<20)return 2;if(b===1)return 0;if(b>=2&&b<=4)return 1;return 2;}
-function unitPl(n,u){var f=UNIT_PL[u]||[u,u,u];return f[plIdx(n)];}
-function qtyStr(n,u){return fmtQty(n)+' '+unitPl(n,u);}
-function uid(){return 'i'+Date.now().toString(36)+Math.floor(Math.random()*1e5).toString(36);}
-function clubok(sz){return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="'+sz+'" height="'+sz+'"><rect width="120" height="120" rx="26" fill="#f2ddc4"/><circle cx="54" cy="54" r="30" fill="#c1543c"/><path d="M27 47c15-9 39-9 54 0" stroke="#8f3d2a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M27 61c15-9 39-9 54 0" stroke="#8f3d2a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M82 70c14 2 18 12 11 21" stroke="#c1543c" stroke-width="7" fill="none" stroke-linecap="round"/></svg>';}
+function esc(s){var t=String(s==null?'':s);return t.split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;').split('"').join('&quot;');}
+function pl3(n,f){var n100=Math.abs(Math.round(n))%100;var n1=n100%10;if(n100>10&&n100<20)return f[2];if(n1>1&&n1<5)return f[1];if(n1===1)return f[0];return f[2];}
+function unitName(u,n){var a=PL[u]||['','',''];return (u==='m'||u==='g')?a[0]:pl3(n,a);}
+function fmtN(v){if(!isFinite(v))v=0;var neg=v<0;v=Math.abs(v);var r=Math.round(v*1000);var i=Math.floor(r/1000);var f=r%1000;var fs=String(f);while(fs.length<3)fs='0'+fs;while(fs.length>0&&fs.charAt(fs.length-1)==='0')fs=fs.slice(0,-1);var is=String(i);return (neg?'-':'')+(fs?is+','+fs:is);}
+function fmtM(v){return fmtN(Math.round(v*100)/100)+' ₽';}
+function uid(p){return p+Date.now().toString(36)+Math.floor(Math.random()*1000).toString(36);}
+function num(el){var v=parseFloat(el.value);return isFinite(v)?v:0;}
 
-function pricePerUnit(it){var q0=(it.qty0!=null&&it.qty0>0)?it.qty0:it.qty;return (q0>0&&it.cost>0)?it.cost/q0:0;}
-
-function toUnits(qty,unit,it){
-  var u=it.unit;
-  if(unit===u)return qty;
-  if(unit==='м'){if(it.perLen)return qty/it.perLen;return null;}
-  if(unit==='г'){if(it.perWeight)return qty/it.perWeight;return null;}
-  if(unit==='кг'){if(it.perWeight)return qty*1000/it.perWeight;return null;}
-  if(u==='м'){if(it.perLen)return qty*it.perLen;return null;}
-  if(u==='г'){if(unit==='кг')return qty*1000;if(it.perWeight)return qty*it.perWeight;return null;}
-  if(u==='кг'){if(unit==='г')return qty/1000;if(it.perWeight)return qty*it.perWeight/1000;return null;}
-  if(u==='мл'){if(unit==='г')return qty;return null;}
-  return null;
+function toPrimary(it,amt,unit){
+  if(unit===it.unit)return amt;
+  if(it.unit==='motok'){ if(unit==='m'&&it.mPer)return amt/it.mPer; if(unit==='g'&&it.gPer)return amt/it.gPer; }
+  if(it.unit==='m'&&unit==='motok'&&it.mPer)return amt*it.mPer;
+  if(it.unit==='g'&&unit==='motok'&&it.gPer)return amt*it.gPer;
+  return amt;
 }
-
-function remStr(it){
-  var q=it.qty||0;
-  if(q<=0.00001)return 'пусто';
-  var whole=Math.floor(q+1e-9);
-  var frac=q-whole;
-  if(frac>0.0001){
-    if(it.perLen){var m=Math.round(frac*it.perLen);if(m>=1)return qtyStr(whole,it.unit)+' + '+m+' м';}
-    return qtyStr(q,it.unit);
-  }
-  return qtyStr(whole,it.unit);
-}
-function wasStr(it){return qtyStr(it.qty0!=null?it.qty0:it.qty,it.unit);}
-
-function save(){try{localStorage.setItem(STORE,JSON.stringify(S));}catch(e){}}
-function load(){
-  var raw=null;
-  try{raw=localStorage.getItem(STORE);}catch(e){}
-  if(!raw){
-    for(var i=0;i<LEGACY.length;i++){
-      try{raw=localStorage.getItem(LEGACY[i]);}catch(e){}
-      if(raw)break;
+function deduct(it,amt,unit){
+  var over=0;
+  if(unit==='m'&&it.unit==='motok'&&it.mPer){
+    var m=amt;
+    if((it.openM||0)>1e-9){var t=Math.min(it.openM,m);it.openM-=t;m-=t;if(it.openM<1e-9)it.openM=0;}
+    if(m>1e-9){
+      var whole=Math.floor(m/it.mPer+1e-9);var rem=m-whole*it.mPer;
+      it.qty-=whole;
+      if(rem>1e-9){ if(it.qty>=1){it.qty-=1;it.openM=it.mPer-rem;} else {over+=rem;} }
     }
-  }
-  if(raw){
-    try{
-      var d=JSON.parse(raw);
-      if(Array.isArray(d))d={items:d};
-      S.items=d.items||S.items;
-      S.products=d.products||S.products;
-      S.history=d.history||S.history;
-      S.tabs=d.tabs||S.tabs;
-    }catch(e){}
-  }
-  for(var j=0;j<S.items.length;j++)migrateItem(S.items[j]);
-}
-function migrateItem(it){
-  if(it.len!=null&&it.perLen==null){var q=(it.qty||1);it.perLen=(q>0)?it.len/q:null;delete it.len;}
-  if(it.weight!=null&&it.perWeight==null){var q2=(it.qty||1);it.perWeight=(q2>0)?it.weight/q2:null;delete it.weight;}
-  if(it.qty0==null)it.qty0=it.qty;
-  if(it.takenUnits==null)it.takenUnits=0;
-}
-
-function when(ts){var d=new Date(ts);return d.toLocaleDateString('ru-RU',{day:'2-digit',month:'2-digit'})+', '+d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});}
-function addHist(text){S.history.unshift({t:Date.now(),text:text});}
-
-function tabOf(it){if(!it.tabId)return null;for(var i=0;i<S.tabs.length;i++)if(S.tabs[i].id===it.tabId)return S.tabs[i];return null;}
-function tabName(id){for(var i=0;i<S.tabs.length;i++)if(S.tabs[i].id===id)return S.tabs[i].name;return '';}
-
-function renderSpines(){
-  var el=$('spines'),h='';
-  h+='<button class="spine'+(S.activeTab==null?' active':'')+'" data-tab="" style="background:#8a6d54" type="button">Полка</button>';
-  for(var i=0;i<S.tabs.length;i++){
-    var t=S.tabs[i];
-    h+='<button class="spine'+(S.activeTab===t.id?' active':'')+'" data-tab="'+t.id+'" style="background:'+t.color+'" type="button">'+esc(t.name)+'</button>';
-  }
-  el.innerHTML=h;
-  var bs=el.querySelectorAll('.spine');
-  for(var k=0;k<bs.length;k++)bs[k].addEventListener('click',function(){S.activeTab=this.getAttribute('data-tab')||null;save();renderAll();});
-}
-
-function renderCards(){
-  var box=$('cards'),q=$('search').value.trim().toLowerCase(),h='';
-  var list=[];
-  for(var i=0;i<S.items.length;i++){
-    var it=S.items[i];
-    if(S.activeTop==='shelf'){
-      if(S.activeTab&&it.tabId!==S.activeTab)continue;
-    }else if(S.activeTab){continue;}
-    if(q){
-      var s=((it.name||'')+' '+(it.material||'')).toLowerCase();
-      if(s.indexOf(q)<0)continue;
+  } else if(unit==='g'&&it.unit==='motok'&&it.gPer){
+    var g=amt;
+    if((it.openG||0)>1e-9){var t2=Math.min(it.openG,g);it.openG-=t2;g-=t2;if(it.openG<1e-9)it.openG=0;}
+    if(g>1e-9){
+      var whole2=Math.floor(g/it.gPer+1e-9);var rem2=g-whole2*it.gPer;
+      it.qty-=whole2;
+      if(rem2>1e-9){ if(it.qty>=1){it.qty-=1;it.openG=it.gPer-rem2;} else {over+=rem2;} }
     }
-    list.push(it);
+  } else {
+    it.qty-=toPrimary(it,amt,unit);
   }
-  list.sort(function(a,b){return String(a.name||'').localeCompare(String(b.name||''),'ru');});
-  if(!list.length){box.innerHTML='<div class="empty">Пока пусто… Положите что-нибудь на полку 🙂</div>';return;}
-  for(var j=0;j<list.length;j++){
-    var m=list[j],t=tabOf(m);
-    var photo=m.photo?'<img src="'+m.photo+'" alt="">':clubok(64);
-    var lines='';
-    if(m.material)lines+='<div class="line">Материал: '+esc(m.material)+'</div>';
-    if(m.color)lines+='<div class="line">Цвет: '+esc(m.color)+'</div>';
-    if(m.perLen)lines+='<div class="line">Метраж: '+fmtQty(m.perLen)+' м за 1 '+unitPl(1,m.unit)+'</div>';
-    if(m.perWeight)lines+='<div class="line">Вес: '+fmtQty(m.perWeight)+' г за 1 '+unitPl(1,m.unit)+'</div>';
-    if(m.cost>0){lines+='<div class="line">Стоимость: '+fmtMoney(m.cost)+(pricePerUnit(m)>0?' (≈ '+fmtMoney(pricePerUnit(m))+' за 1 '+unitPl(1,m.unit)+')':'')+'</div>';}
-    if(m.notes)lines+='<div class="line mini">'+esc(m.notes)+'</div>';
-    h+='<div class="card" data-id="'+m.id+'">'
-      +'<div class="chead"><div class="cphoto">'+photo+'</div>'
-      +'<div class="ctitle"><b>'+esc(m.name)+'</b><div class="muted">было: '+esc(wasStr(m))+'</div></div>'
-      +'<button class="btn-spend" data-act="spend" type="button">− Расход</button></div>'
-      +'<div class="cbig">Осталось: <b>'+esc(remStr(m))+'</b></div>'
-      +'<div class="muted">взято всего: '+esc(qtyStr(m.takenUnits||0,m.unit))+'</div>'
-      +lines
-      +(m.link?'<a class="linkbtn" href="'+esc(m.link)+'" target="_blank" rel="noopener">🔗 Где покупали</a>':'')
-      +(t?'<div class="tabmark"><i style="background:'+t.color+'"></i>'+esc(t.name)+'</div>':'')
-      +'<div class="cbtns"><button data-act="edit" type="button">✎ Изменить</button><button data-act="del" type="button">🗑 Удалить</button></div>'
-      +'</div>';
+  if(it.qty<-1e-9){over+= -it.qty;it.qty=0;it.openM=0;it.openG=0;}
+  it.qty=Math.max(it.qty,0);
+  return over;
+}
+function remainStr(o){
+  var q=Math.max(o.qty,0);
+  if(o.unit==='motok'){
+    var s=[];
+    if(q>0)s.push(fmtN(q)+' '+pl3(q,PL.motok));
+    if((o.openM||0)>0.001)s.push(fmtN(o.openM)+' м');
+    if((o.openG||0)>0.001&&!(o.openM>0.001))s.push(fmtN(o.openG)+' г');
+    return s.length?s.join(' + '):'0';
   }
-  box.innerHTML=h;
-  var bs=box.querySelectorAll('button[data-act],a');
-  for(var k=0;k<bs.length;k++){
-    (function(b){
-      var act=b.getAttribute('data-act');
-      var id=b.closest('.card').getAttribute('data-id');
-      if(act==='spend')b.addEventListener('click',function(){openSpend(id);});
-      if(act==='edit')b.addEventListener('click',function(){openMaterial(id);});
-      if(act==='del')b.addEventListener('click',function(){
-        var it=findItem(id);if(!it)return;
-        if(!confirm('Удалить «'+it.name+'» с полки?'))return;
-        S.items=S.items.filter(function(x){return x.id!==id;});
-        addHist('Убрали с полки: '+it.name);save();renderAll();
-      });
-    })(bs[k]);
-  }
+  return fmtN(q)+' '+unitName(o.unit,q);
 }
 
 function findItem(id){for(var i=0;i<S.items.length;i++)if(S.items[i].id===id)return S.items[i];return null;}
+function findProd(id){for(var i=0;i<S.products.length;i++)if(S.products[i].id===id)return S.products[i];return null;}
+function findProdByName(nm){var low=nm.toLowerCase();for(var i=0;i<S.products.length;i++)if(S.products[i].name.toLowerCase()===low)return S.products[i];return null;}
+function tabById(id){for(var i=0;i<S.tabs.length;i++)if(S.tabs[i].id===id)return S.tabs[i];return null;}
 
-function renderProducts(){
-  var box=$('products'),h='';
-  if(!S.products.length){box.innerHTML='<div class="empty">Изделий пока нет… Сплетите что-нибудь ☺</div>';return;}
-  for(var i=0;i<S.products.length;i++){
-    var p=S.products[i];
-    var rows='';
-    var cost=0;
-    for(var j=0;j<p.materials.length;j++){
-      var mt=p.materials[j];cost+=mt.cost||0;
-      rows+='<div class="line">'+esc(mt.name)+' — '+esc(qtyStr(mt.qty,mt.unit))+' — '+fmtMoney(mt.cost)+'</div>';
+function save(){try{localStorage.setItem(LSKEY,JSON.stringify({items:S.items,products:S.products,tabs:S.tabs,hist:S.hist}));}catch(e){}}
+function tryLoad(d){if(d&&Array.isArray(d.items)){S.items=d.items;S.products=d.products||[];S.tabs=d.tabs||[];S.hist=d.hist||[];norm();return true;}return false;}
+function norm(){
+  S.items.forEach(function(x){
+    x.qty=Number(x.qty)||0;x.cost=Number(x.cost)||0;
+    if(x.price1==null||!(x.price1>0))x.price1=x.qty>0?x.cost/x.qty:0;
+    if(x.openM==null)x.openM=0;if(x.openG==null)x.openG=0;
+    if(x.taken==null)x.taken=0;if(!x.unit)x.unit='sht';
+    x.mPer=Number(x.mPer)||0;x.gPer=Number(x.gPer)||0;
+  });
+  S.products.forEach(function(p){p.materials=p.materials||[];p.planQty=Number(p.planQty)||0;p.price=Number(p.price)||0;});
+  if(!S.tabs.length){S.tabs=[{id:uid('t'),name:'Пряжа',color:'#C4633F'}];}
+}
+function load(){
+  var ks=[LSKEY].concat(LEGACY);
+  for(var i=0;i<ks.length;i++){var raw=localStorage.getItem(ks[i]);if(!raw)continue;try{if(tryLoad(JSON.parse(raw)))return true;}catch(e){}}
+  for(var k in localStorage){if(ks.indexOf(k)>=0)continue;var raw2=localStorage.getItem(k);if(!raw2||raw2.charAt(0)!=='{'||raw2.length<12)continue;try{if(tryLoad(JSON.parse(raw2)))return true;}catch(e){}}
+  return false;
+}
+function hist(txt){S.hist.unshift({t:Date.now(),txt:txt});if(S.hist.length>400)S.hist.length=400;save();}
+function timeStr(t){var d=new Date(t);var h=d.getHours();var m=d.getMinutes();var mm=(m<10?'0':'')+m;var day=d.getDate();var mo=d.getMonth()+1;return day+'.'+(mo<10?'0':'')+mo+' '+h+':'+mm;}
+function toast(msg){var t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(function(){t.style.display='none';},2600);}
+
+function openModal(id){$('bk').classList.add('show');$(id).classList.add('show');}
+function closeAll(){var sh=document.querySelectorAll('.sheet');for(var i=0;i<sh.length;i++)sh[i].classList.remove('show');$('bk').classList.remove('show');}
+
+function setView(v){S.view=v;render();window.scrollTo(0,0);}
+function pickTab(id){S.curTab=id;render();}
+function fabClick(){if(S.view==='__items')openProdForm(null);else if(S.view==='__polka')openItemForm(null);}
+
+function render(){
+  $('tab__polka').className=S.view==='__polka'?'on':'';
+  $('tab__items').className=S.view==='__items'?'on':'';
+  $('tab__hist').className=S.view==='__hist'?'on':'';
+  renderKart();renderMain();
+  var fab=$('fab');
+  if(S.view==='__hist'){fab.style.display='none';}
+  else{fab.style.display='block';fab.textContent=S.view==='__items'?'+ Новое изделие':'+ Положить на полку';}
+}
+
+function renderKart(){
+  var h='<button class="ktab'+(S.curTab===null?' on':'')+'" style="background:#8A6248" onclick="pickTab(null)">Полка</button>';
+  S.tabs.forEach(function(t){h+='<button class="ktab'+(S.curTab===t.id?' on':'')+'" style="background:'+t.color+'" onclick="pickTab(\''+t.id+'\')">'+esc(t.name)+'</button>';});
+  h+='<div class="kbtns"><button class="kcir" onclick="tabNew()" title="Новая вкладка">＋</button><button class="kcir" onclick="tabEdit()" title="Вкладки">✎</button></div>';
+  $('kartoteka').innerHTML=h;
+}
+
+function visibleItems(){
+  var q=($('sQ')?$('sQ').value:'').toLowerCase();
+  var arr=S.items.slice();
+  if(S.curTab)arr=arr.filter(function(x){return x.tab===S.curTab;});
+  if(q)arr=arr.filter(function(x){return (x.name+' '+(x.mat||'')).toLowerCase().indexOf(q)>=0;});
+  arr.sort(function(a,b){return a.name.localeCompare(b.name,'ru');});
+  return arr;
+}
+
+function avgOf(it){return it.qty>0?it.cost/it.qty:(it.price1||0);}
+
+function cardItem(it){
+  var img=it.photo?'<img class="thumb" src="'+it.photo+'" alt="">':'<div class="thumb thumbClub">'+CLUB+'</div>';
+  var h='<div class="card">';
+  h+='<button class="usebtn" onclick="openUse(\''+it.id+'\')">− Расход</button>';
+  h+='<div class="row"><div>'+img+'</div><div style="min-width:0;flex:1">';
+  h+='<p class="nm">'+esc(it.name)+'</p>';
+  h+='<div class="sub">было: '+fmtN(Math.max(it.qty,0)+(it.taken||0))+' '+unitName(it.unit,it.qty+(it.taken||0))+'</div>';
+  h+='</div></div>';
+  h+='<div class="line">Осталось: <span class="big">'+remainStr(it)+'</span></div>';
+  h+='<div class="sub">взято всего: '+fmtN(it.taken||0)+' '+unitName(it.unit,it.taken||0)+'</div>';
+  if(it.mat)h+='<div class="line">Материал: '+esc(it.mat)+'</div>';
+  if(it.mPer)h+='<div class="sub">'+fmtN(it.mPer)+' м в 1 '+unitName(it.unit,1)+'</div>';
+  if(it.gPer)h+='<div class="sub">'+fmtN(it.gPer)+' г в 1 '+unitName(it.unit,1)+'</div>';
+  var a=avgOf(it);
+  h+='<div class="line">Стоимость: '+(it.cost>0?fmtM(it.cost):'0 ₽')+(a>0?' <span style="color:#9A8773;font-size:14px">(≈ '+fmtM(a)+' за 1 '+unitName(it.unit,1)+')</span>':'')+'</div>';
+  if(it.note)h+='<div class="note">'+esc(it.note)+'</div>';
+  if(it.tab){var t=tabById(it.tab);if(t)h+='<span class="badge"><span class="dot" style="background:'+t.color+'"></span>'+esc(t.name)+'</span>';}
+  if(it.link)h+='<a class="link" href="'+esc(it.link)+'" target="_blank" rel="noopener">🔗 Где покупали</a>';
+  h+='<div class="cardbtns"><button class="btn" onclick="openItemForm(\''+it.id+'\')">✎ Изменить</button><button class="btn" onclick="delItem(\''+it.id+'\')">🗑 Удалить</button></div>';
+  h+='</div>';
+  return h;
+}
+
+function renderMain(){
+  var el=$('main');
+  if(S.view==='__polka'){
+    var arr=visibleItems();
+    var h='<input class="search" id="sQ" placeholder="Поиск по названию или материалу" oninput="renderMain()" value="'+esc($('sQ')?$('sQ').value:'')+'">';
+    if(!arr.length){
+      h+='<div class="empty">'+CLUB+'<br><br>Пока пусто… Положите что-нибудь на полку 🙂</div>';
+    } else {
+      arr.forEach(function(it){h+=cardItem(it);});
     }
-    if(!p.materials.length)rows='<div class="line muted">Материалы пока не добавлены</div>';
-    var per='';if(p.plan>0&&p.price>0)per='1 '+p.planUnit+' ≈ '+fmtMoney(p.price/p.plan);
-    var profit=(p.price||0)-cost;
-    h+='<div class="card" data-id="'+p.id+'">'
-      +'<div class="ctitle"><b>'+esc(p.name||'Без названия')+'</b></div>'
-      +(p.plan?'<div class="line">План: '+esc(qtyStr(p.plan,p.planUnit||'шт'))+'</div>':'')
-      +(p.price?'<div class="line">Цена: '+fmtMoney(p.price)+(per?' ('+per+')':'')+'</div>':'')
-      +rows
-      +'<div class="line">Себестоимость: <b>'+fmtMoney(cost)+'</b></div>'
-      +(p.price?'<div class="line">Прибыль: <b style="color:'+(profit>=0?'#5f8f4f':'#c1543c')+'">'+fmtMoney(profit)+'</b></div>':'')
-      +'<div class="cbtns"><button data-act="edit" type="button">✎ Изменить</button><button data-act="del" type="button">🗑 Удалить</button></div>'
-      +'</div>';
-  }
-  box.innerHTML=h;
-  var bs=box.querySelectorAll('button[data-act]');
-  for(var k=0;k<bs.length;k++){
-    (function(b){
-      var act=b.getAttribute('data-act');
-      var id=b.closest('.card').getAttribute('data-id');
-      if(act==='edit')b.addEventListener('click',function(){openProduct(id);});
-      if(act==='del')b.addEventListener('click',function(){
-        if(!confirm('Удалить изделие?'))return;
-        S.products=S.products.filter(function(x){return x.id!==id;});
-        addHist('Удалили изделие');save();renderAll();
-      });
-    })(bs[k]);
+    el.innerHTML=h;
+  } else if(S.view==='__items'){
+    var h2='';
+    if(!S.products.length){h2='<div class="empty">'+CLUB+'<br><br>Изделий пока нет. Нажмите «+ Новое изделие» 🙂</div>';}
+    S.products.forEach(function(p){h2+=cardProd(p);});
+    el.innerHTML=h2;
+  } else {
+    var h3='';
+    if(!S.hist.length)h3='<div class="empty">История пока тиха. Как только что-то спишете или создадите — здесь появятся записи.</div>';
+    S.hist.forEach(function(r){h3+='<div class="histcard"><div class="tm">'+timeStr(r.t)+'</div>'+esc(r.txt)+'</div>';});
+    el.innerHTML=h3;
   }
 }
 
-function renderHistory(){
-  var box=$('histList'),h='';
-  if(!S.history.length){box.innerHTML='<div class="empty">История пока пуста 🙂</div>';return;}
-  for(var i=0;i<S.history.length;i++){
-    var e=S.history[i];
-    h+='<div class="hist"><div class="t">'+when(e.t)+'</div>'+esc(e.text)+'</div>';
+function cardProd(p){
+  var sum=0;
+  p.materials.forEach(function(m){sum+=Number(m.cost)||0;});
+  var per=p.planQty>0?p.price/p.planQty:0;
+  var h='<div class="card">';
+  h+='<p class="nm">'+esc(p.name)+'</p>';
+  if(p.planQty)h+='<div class="line">План: '+fmtN(p.planQty)+' '+unitName(p.planUnit,p.planQty)+'</div>';
+  if(p.materials.length){
+    h+='<div class="prodMats">';
+    p.materials.forEach(function(m){h+='· '+esc(m.name)+' — '+fmtN(m.amount)+' '+unitName(m.unit,m.amount)+' — '+fmtM(m.cost)+'<br>';});
+    h+='</div>';
   }
-  box.innerHTML=h;
+  h+='<div class="line">Себестоимость: <b>'+fmtM(sum)+'</b></div>';
+  if(p.price)h+='<div class="line">Цена: '+fmtM(p.price)+(per>0?' <span style="color:#9A8773;font-size:14px">(≈ '+fmtM(per)+' за 1 '+unitName(p.planUnit||'sht',1)+')</span>':'')+'</div>';
+  if(p.price&&sum>0)h+='<div class="line">Прибыль: <span class="big" style="color:#7C8C4F">'+fmtM(p.price-sum)+'</span></div>';
+  h+='<div class="cardbtns"><button class="btn" onclick="openProdForm(\''+p.id+'\')">✎ Изменить</button><button class="btn" onclick="delProd(\''+p.id+'\')">🗑 Удалить</button></div>';
+  h+='</div>';
+  return h;
 }
 
-function renderAll(){renderSpines();renderCards();renderProducts();renderHistory();renderDatalist();renderFab();}
-
-function renderDatalist(){
-  var dl=$('prodNames'),h='';
-  for(var i=0;i<S.products.length;i++)h+='<option value="'+esc(S.products[i].name)+'"></option>';
-  dl.innerHTML=h;
+/* ---- материал: форма ---- */
+function tabOptions(sel){
+  var h='<option value="__all"'+(!sel?' selected':'')+'>Полка (все)</option>';
+  S.tabs.forEach(function(t){h+='<option value="'+t.id+'"'+(sel===t.id?' selected':'')+'>'+esc(t.name)+'</option>';});
+  h+='<option value="__new">＋ Новая вкладка…</option>';
+  return h;
 }
-function renderFab(){$('fab').textContent=(S.activeTop==='shelf')?'＋ Положить на полку':'＋ Новое изделие';$('fab').hidden=(S.activeTop==='history');$('cardfile').hidden=(S.activeTop==='history');}
-
-function fillUnitSelect(sel,extra){
-  var h='';
-  for(var i=0;i<UNITS.length;i++)h+='<option value="'+UNITS[i]+'">'+UNITS[i]+'</option>';
-  sel.innerHTML=h;
+function fillTabSelect(){var cur=$('fTab').value;var sel=(cur==='__new'||cur==='__all')?null:cur;$('fTab').innerHTML=tabOptions(sel||T.tabDraftId||null);}
+function unitChanged(){var u=$('fUnit').value;$('wrapM').style.display=(u==='motok')?'block':'none';avgLive();}
+function avgLive(){
+  var q=num($('fQty')),c=num($('fCost')),u=$('fUnit').value;
+  if(q>0&&c>0)$('fAvg').textContent='≈ '+fmtM(c/q)+' за 1 '+unitName(u,1);
+  else $('fAvg').textContent='Заполните количество и стоимость — средняя цена посчитается сама';
 }
-
-function showPanel(id){
-  var pn=['pnMaterial','pnSpend','pnTab','pnTabs','pnProduct'];
-  $('overlay').hidden=false;
-  for(var i=0;i<pn.length;i++)$(pn[i]).hidden=(pn[i]!==id);
+function openItemForm(id){
+  S.editItem=id?findItem(id):null;
+  var it=S.editItem;
+  T.photo=it?it.photo||null:null;
+  $('mItemT').textContent=it?'Изменить материал':'Положить на полку';
+  $('fSave').textContent=it?'Сохранить':'На полку';
+  $('fName').value=it?it.name:'';
+  $('fTab').innerHTML=tabOptions(it?it.tab||null:null);
+  $('fUnit').value=it?it.unit:'sht';
+  unitChanged();
+  $('fM').value=it&&it.mPer?it.mPer:'';
+  $('fG').value=it&&it.gPer?it.gPer:'';
+  $('fQty').value=it?it.qty:'';
+  $('fCost').value=it?it.cost:'';
+  $('fMat').value=it?(it.mat||''):'';
+  $('fNote').value=it?(it.note||''):'';
+  $('fLink').value=it?(it.link||''):'';
+  clearPhotoView(false);
+  if(T.photo)$('phPrev').innerHTML='<img src="'+T.photo+'">';
+  avgLive();
+  openModal('mItem');
 }
-function closeModal(){$('overlay').hidden=true;}
-
-/* ---- материал ---- */
-function refreshTabSelect(sel,val){
-  var h='<option value="">Полка (общая)</option>';
-  for(var i=0;i<S.tabs.length;i++)h+='<option value="'+S.tabs[i].id+'">'+esc(S.tabs[i].name)+'</option>';
-  h+='<option value="__new__">＋ Новая вкладка…</option>';
-  sel.innerHTML=h;
-  sel.value=val||'';
+function clearPhoto(keepView){
+  if(!keepView){T.photo=null;$('phPrev').innerHTML=CLUB;}
+  $('phClear').style.display='none';
 }
-function photoBox(data){
-  $('mPhotoBox').innerHTML=data?'<img src="'+data+'" style="width:100%;height:100%;object-fit:cover" alt="">':clubok(110);
-}
-function openMaterial(id){
-  mEditId=id||null;
-  var it=mEditId?findItem(mEditId):null;
-  mPhotoData=it?(it.photo||null):null;
-  photoBox(mPhotoData);
-  $('mTitle').textContent=it?'Изменить на полке':'Что кладём на полку?';
-  $('mName').value=it?it.name:'';
-  $('mMaterial').value=it?(it.material||''):'';
-  $('mColor').value=it?(it.color||''):'';
-  $('mSpec').value=it?(it.spec||''):'';
-  $('mQty').value=it?(it.qty0!=null?it.qty0:it.qty):'';
-  fillUnitSelect($('mUnit'));
-  $('mUnit').value=it?it.unit:'моток';
-  $('mLen').value=it&&it.perLen?it.perLen:'';
-  $('mWeight').value=it&&it.perWeight?it.perWeight:'';
-  $('mCost').value=it?it.cost:'';
-  $('mLink').value=it?(it.link||''):'';
-  $('mNotes').value=it?(it.notes||''):'';
-  refreshTabSelect($('mTab'),it?it.tabId:S.activeTab);
-  updateUnitPrice();
-  showPanel('pnMaterial');
-}
-function updateUnitPrice(){
-  var q=num($('mQty').value),c=num($('mCost').value),u=$('mUnit').value;
-  if(q>0&&c>0)$('mUnitPrice').textContent='≈ '+fmtMoney(c/q)+' за 1 '+unitPl(1,u);
-  else $('mUnitPrice').textContent='';
-}
-function saveMaterial(){
-  var name=$('mName').value.trim();
-  var q=num($('mQty').value);
-  if(!name){alert('Напишите название');return;}
-  if(!(q>0)){alert('Укажите количество');return;}
-  var obj={
-    name:name,
-    material:$('mMaterial').value.trim(),
-    color:$('mColor').value.trim(),
-    spec:$('mSpec').value.trim(),
-    qty:q,qty0:q,unit:$('mUnit').value,
-    perLen:num($('mLen').value)||null,
-    perWeight:num($('mWeight').value)||null,
-    cost:num($('mCost').value)||0,
-    link:$('mLink').value.trim(),
-    notes:$('mNotes').value.trim(),
-    tabId:$('mTab').value||null,
-    photo:mPhotoData,
-    takenUnits:mEditId?(findItem(mEditId).takenUnits||0):0
+function clearPhotoView(){clearPhoto(false);}
+function pickPhoto(ev){
+  var f=ev.target.files[0];if(!f)return;
+  var rd=new FileReader();
+  rd.onload=function(e){
+    var img=new Image();
+    img.onload=function(){
+      var mx=800;var k=Math.min(1,mx/Math.max(img.width,img.height));
+      var cv=document.createElement('canvas');cv.width=Math.round(img.width*k);cv.height=Math.round(img.height*k);
+      cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+      T.photo=cv.toDataURL('image/jpeg',0.8);
+      $('phPrev').innerHTML='<img src="'+T.photo+'">';
+      $('phClear').style.display='inline-block';
+    };
+    img.src=e.target.result;
   };
-  if(mEditId){var it=findItem(mEditId);if(it){for(var k in obj)it[k]=obj[k];addHist('Изменили на полке: '+name);}}
-  else{obj.id=uid();S.items.push(obj);addHist('Положили на полку: '+name+' — '+qtyStr(q,obj.unit)+(obj.cost?' ('+fmtMoney(obj.cost)+')':''));}
-  save();closeModal();renderAll();
+  rd.readAsDataURL(f);
 }
-
-/* ---- расход ---- */
-function openSpend(id){
-  spItemId=id;var it=findItem(id);if(!it)return;
-  $('spInfo').innerHTML='На полке: <b>'+esc(remStr(it))+'</b> (всего было '+esc(wasStr(it))+')';
-  var opts='<option value="'+it.unit+'">'+it.unit+'</option>';
-  if(it.perLen&&it.unit!=='м')opts+='<option value="м">м</option>';
-  if(it.perWeight&&it.unit!=='г')opts+='<option value="г">г</option>';
-  if(it.perWeight&&it.unit!=='кг'&&it.unit!=='г')opts+='<option value="кг">кг</option>';
-  if(it.unit==='г'&&!it.perWeight)opts+='<option value="кг">кг</option>';
-  if(it.unit==='кг')opts+='<option value="г">г</option>';
-  if(it.unit==='мл')opts+='<option value="г">г</option>';
-  $('spUnit').innerHTML=opts;
-  $('spQty').value='';$('spFor').value='';$('spNote').value='';
-  renderDatalist();
-  updateSpendCalc();
-  showPanel('pnSpend');
-}
-function updateSpendCalc(){
-  var it=findItem(spItemId);if(!it)return;
-  var q=num($('spQty').value),u=$('spUnit').value;
-  if(!(q>0)){$('spCalc').textContent='';return;}
-  var un=toUnits(q,u,it);
-  if(un==null){$('spCalc').textContent='Не могу перевести в '+it.unit+' — заполните метраж/вес у материала';return;}
-  var txt='С полки спишется ≈ '+qtyStr(un,it.unit);
-  if(un>it.qty)txt+=' — больше, чем есть на полке!';
-  $('spCalc').textContent=txt;
-}
-function saveSpend(){
-  var it=findItem(spItemId);if(!it)return;
-  var q=num($('spQty').value),u=$('spUnit').value;
-  if(!(q>0)){alert('Укажите сколько берём');return;}
-  var un=toUnits(q,u,it);
-  if(un==null){alert('Не могу перевести в '+it.unit+' — заполните метраж/вес у материала');return;}
-  var over=un>it.qty;
-  it.qty=Math.max(0,it.qty-un);
-  it.takenUnits=(it.takenUnits||0)+un;
-  var forName=$('spFor').value.trim();
-  var cost=un*pricePerUnit(it);
-  if(forName){
-    var prod=null;
-    for(var i=0;i<S.products.length;i++)if(S.products[i].name.toLowerCase()===forName.toLowerCase())prod=S.products[i];
-    if(!prod){prod={id:uid(),name:forName,plan:null,planUnit:'шт',price:null,materials:[]};S.products.push(prod);}
-    prod.materials.push({name:it.name,qty:un,unit:it.unit,cost:cost});
+function saveItem(){
+  var name=$('fName').value.trim();
+  if(!name){toast('Введите название');return;}
+  var tab=$('fTab').value;
+  if(tab==='__new'){toast('Создайте вкладку или выберите «Полка»');return;}
+  if(tab==='__all')tab=null;
+  var qty=num($('fQty')),cost=num($('fCost'));
+  var unit=$('fUnit').value;
+  var data={name:name,tab:tab,photo:T.photo,qty:qty,unit:unit,
+    mPer:num($('fM')),gPer:num($('fG')),cost:cost,
+    mat:$('fMat').value.trim(),note:$('fNote').value.trim(),link:$('fLink').value.trim()};
+  data.price1=qty>0?cost/qty:0;
+  if(S.editItem){
+    var it=S.editItem;
+    for(var k in data)it[k]=data[k];
+    hist('Изменено на полке: '+name);
+  } else {
+    data.id=uid('m');data.openM=0;data.openG=0;data.taken=0;
+    S.items.push(data);
+    hist('На полку: '+name+' — '+fmtN(qty)+' '+unitName(unit,qty)+' за '+fmtM(cost));
   }
-  addHist('Расход: '+qtyStr(q,u)+' «'+it.name+'»'+(forName?' → изделие «'+forName+'»':'')+'. Было '+wasStr(it)+', осталось '+remStr(it)+(over?' (взяли больше, чем было)':'')+($('spNote').value.trim()?'. Заметка: '+$('spNote').value.trim():''));
-  save();closeModal();renderAll();
+  closeAll();save();render();
+}
+function delItem(id){
+  var it=findItem(id);if(!it)return;
+  if(!confirm('Удалить «'+it.name+'» с полки?'))return;
+  S.items=S.items.filter(function(x){return x.id!==id;});
+  hist('Удалено с полки: '+it.name);
+  closeAll();save();render();
 }
 
 /* ---- вкладки ---- */
-var tabSelColor=PALETTE[0],tabEditId=null;
-function renderSwatches(box,sel,cb){
-  var h='';
-  for(var i=0;i<PALETTE.length;i++)h+='<button class="sw'+(PALETTE[i]===sel?' sel':'')+'" data-c="'+PALETTE[i]+'" style="background:'+PALETTE[i]+'" type="button"></button>';
-  box.innerHTML=h;
-  var bs=box.querySelectorAll('.sw');
-  for(var k=0;k<bs.length;k++)bs[k].addEventListener('click',function(){
-    tabSelColor=this.getAttribute('data-c');
-    var s=box.querySelectorAll('.sw');
-    for(var m=0;m<s.length;m++)s[m].classList.toggle('sel',s[m]===this);
-    if(cb)cb();
+function drawPal(el,cur,cb){
+  el.innerHTML='';
+  COLORS.forEach(function(c){
+    var b=document.createElement('button');
+    b.className='pdot'+(c===cur?' on':'');b.style.background=c;
+    b.onclick=function(){S.color=c;drawPal(el,c,cb);};
+    el.appendChild(b);
   });
 }
-function openTabForm(fromMaterial,tabId){
-  tabFromMaterial=!!fromMaterial;tabEditId=tabId||null;
-  var t=tabEditId?null:null;
-  for(var i=0;i<S.tabs.length;i++)if(S.tabs[i].id===tabEditId)t=S.tabs[i];
-  $('tabTitle').textContent=t?'Изменить вкладку':'Новая вкладка';
-  $('tabName').value=t?t.name:'';
-  tabSelColor=t?t.color:PALETTE[S.tabs.length%PALETTE.length];
-  renderSwatches($('tabSwatches'),tabSelColor);
-  showPanel('pnTab');
+function tabNew(){
+  S.tabSelCtx=false;S.color=COLORS[0];
+  $('tName').value='';
+  drawPal($('tPal'),S.color);
+  openModal('mTabNew');
+  setTimeout(function(){$('tName').focus();},100);
 }
-function saveTabForm(){
-  var name=$('tabName').value.trim();
-  if(!name){alert('Напишите название вкладки');return;}
-  if(tabEditId){for(var i=0;i<S.tabs.length;i++)if(S.tabs[i].id===tabEditId){S.tabs[i].name=name;S.tabs[i].color=tabSelColor;}}
-  else S.tabs.push({id:uid(),name:name,color:tabSelColor});
+function saveTabNew(){
+  var nm=$('tName').value.trim();
+  if(!nm){toast('Введите название вкладки');return;}
+  var t={id:uid('t'),name:nm,color:S.color};
+  S.tabs.push(t);
   save();
-  if(tabFromMaterial){
-    var sel=$('mTab');
-    refreshTabSelect(sel,$('tabName')&&null);
-    var val=null;
-    for(var j=0;j<S.tabs.length;j++)if(S.tabs[j].name===name)val=S.tabs[j].id;
-    refreshTabSelect(sel,val);
-    showPanel('pnMaterial');
-  }else closeModal();
-  renderAll();
+  if(S.tabSelCtx){$('fTab').innerHTML=tabOptions(t.id);S.tabSelCtx=false;}
+  closeAll();render();
+  toast('Вкладка «'+nm+'» создана');
 }
-function renderTabsManager(){
+function tabFromSelect(v){
+  if(v==='__new'){S.tabSelCtx=true;tabNew();}
+}
+function tabEdit(){
+  S.draft=S.tabs.map(function(t){return {id:t.id,name:t.name,color:t.color};});
+  renderTabRows();openModal('mTabEdit');
+}
+function renderTabRows(){
   var h='';
-  for(var i=0;i<S.tabs.length;i++){
-    var t=S.tabs[i];
-    h+='<div class="trow" data-id="'+t.id+'"><input value="'+esc(t.name)+'" data-f="name">'
-      +'<select data-f="color">';
-    for(var c=0;c<PALETTE.length;c++)h+='<option value="'+PALETTE[c]+'"'+(PALETTE[c]===t.color?' selected':'')+'>'+PALETTE[c]+'</option>';
-    h+='</select><button class="del" data-act="del" type="button">🗑</button></div>';
-  }
-  if(!S.tabs.length)h='<div class="muted">Вкладок пока нет — создайте первую 🙂</div>';
-  $('tabsRows').innerHTML=h;
-  var rows=$('tabsRows').querySelectorAll('.trow');
-  for(var k=0;k<rows.length;k++){
-    (function(r){
-      var id=r.getAttribute('data-id');
-      var inp=r.querySelector('input');var sel=r.querySelector('select');
-      inp.addEventListener('input',function(){var t=findTab(id);if(t){t.name=inp.value;save();renderSpines();renderAll();}});
-      sel.addEventListener('change',function(){var t=findTab(id);if(t){t.color=sel.value;save();renderSpines();}});
-      r.querySelector('.del').addEventListener('click',function(){
-        var t=findTab(id);if(!t)return;
-        if(!confirm('Удалить вкладку «'+t.name+'»? Материалы останутся на общей полке.'))return;
-        S.tabs=S.tabs.filter(function(x){return x.id!==id;});
-        for(var j=0;j<S.items.length;j++)if(S.items[j].tabId===id)S.items[j].tabId=null;
-        if(S.activeTab===id)S.activeTab=null;
-        save();renderTabsManager();renderAll();
-      });
-    })(rows[k]);
-  }
+  S.draft.forEach(function(t,i){
+    h+='<div class="tRow"><div class="tHead"><input id="tn'+i+'" value="'+esc(t.name)+'"><button class="btn small" onclick="delTabDraft('+i+')">🗑</button></div><div class="pal" id="tp'+i+'"></div></div>';
+  });
+  if(!S.draft.length)h='<div class="empty">Вкладок пока нет. Создайте первую кнопкой ＋ 🙂</div>';
+  $('tEditRows').innerHTML=h;
+  S.draft.forEach(function(t,i){drawPal($('tp'+i),t.color,function(){});});
 }
-function findTab(id){for(var i=0;i<S.tabs.length;i++)if(S.tabs[i].id===id)return S.tabs[i];return null;}
+function delTabDraft(i){
+  var t=S.draft[i];
+  if(!confirm('Удалить вкладку «'+t.name+'»? Материалы останутся на полке.'))return;
+  S.tabs=S.tabs.filter(function(x){return x.id!==t.id;});
+  S.items.forEach(function(x){if(x.tab===t.id)x.tab=null;});
+  if(S.curTab===t.id)S.curTab=null;
+  S.draft.splice(i,1);
+  save();renderTabRows();render();
+}
+
+/* ---- расход ---- */
+function unitOptsFor(it,sel){
+  var opts=[];
+  function add(u){for(var i=0;i<opts.length;i++)if(opts[i]===u)return;opts.push(u);}
+  add(it.unit);
+  if(it.unit==='motok'){if(it.mPer)add('m');if(it.gPer)add('g');}
+  if(it.unit==='m'&&it.mPer)add('motok');
+  if(it.unit==='g'&&it.gPer)add('motok');
+  if(it.unit==='kat')add('sht');
+  if(it.unit==='sht')add('sht');
+  var h='';
+  opts.forEach(function(u){h+='<option value="'+u+'"'+(sel===u?' selected':'')+'>'+unitName(u,1)+'</option>';});
+  return h;
+}
+function openUse(id){
+  S.useId=id;var it=findItem(id);if(!it)return;
+  $('uInfo').textContent='«'+it.name+'» · осталось: '+remainStr(it);
+  $('uAmt').value='';
+  $('uUnit').innerHTML=unitOptsFor(it,it.unit);
+  $('uFor').value='';
+  fillProdDatalist();
+  usePrev();
+  openModal('mUse');
+  setTimeout(function(){$('uAmt').focus();},100);
+}
+function fillProdDatalist(){
+  $('prodNames').innerHTML=S.products.map(function(p){return '<option value="'+esc(p.name)+'">';}).join('');
+}
+function usePrev(){
+  var it=findItem(S.useId);if(!it)return;
+  var amt=num($('uAmt')),unit=$('uUnit').value;
+  if(!(amt>0)){$('uPrev').textContent='';return;}
+  var c={qty:it.qty,openM:it.openM,openG:it.openG,unit:it.unit,mPer:it.mPer,gPer:it.gPer};
+  deduct(c,amt,unit);
+  var cost=avgOf(it)*toPrimary(it,amt,unit);
+  $('uPrev').textContent='≈ '+fmtM(cost)+' · после расхода: '+remainStr(c);
+}
+function saveUse(){
+  var it=findItem(S.useId);if(!it)return;
+  var amt=num($('uAmt'));
+  if(!(amt>0)){toast('Введите сколько берём');return;}
+  var unit=$('uUnit').value;
+  var pname=$('uFor').value.trim();
+  var primary=toPrimary(it,amt,unit);
+  var over=deduct(it,amt,unit);
+  var cost=avgOf(it)*primary;
+  if(cost>it.cost)cost=Math.max(it.cost,0);
+  it.cost=Math.max(0,it.cost-cost);
+  it.taken=(it.taken||0)+primary;
+  var pSuffix='';
+  if(pname){
+    var p=findProdByName(pname);
+    if(!p){p={id:uid('p'),name:pname,materials:[],planQty:0,planUnit:'sht',price:0,photo:null};S.products.push(p);pSuffix=' — изделие «'+pname+'» создано';}
+    var ent=null;
+    p.materials.forEach(function(o){if(o.name===it.name)ent=o;});
+    if(ent){ent.amount+=amt;ent.cost+=cost;}
+    else p.materials.push({itemId:it.id,name:it.name,amount:amt,unit:unit,cost:cost});
+    pSuffix=' — на «'+pname+'»';
+  }
+  hist('Списано с полки: '+it.name+' — '+fmtN(amt)+' '+unitName(unit,amt)+' ('+fmtM(cost)+')'+pSuffix);
+  closeAll();save();render();
+  if(over>0)toast('На полке было меньше, чем нужно — списали сколько было');
+}
 
 /* ---- изделие ---- */
-function fillItemSelect(){
+function openProdForm(id){
+  S.editProd=id?findProd(id):null;
+  var p=S.editProd;
+  T.matRows=p?p.materials.map(function(m){return {itemId:m.itemId,name:m.name,amount:Number(m.amount)||0,unit:m.unit,cost:Number(m.cost)||0};}):[];
+  $('mProdT').textContent=p?'Изменить изделие':'Новое изделие';
+  $('pName').value=p?p.name:'';
+  $('pPlan').value=p&&p.planQty?p.planQty:'';
+  $('pPlanU').value=p?(p.planUnit||'sht'):'sht';
+  $('pPrice').value=p&&p.price?p.price:'';
+  refreshPick();renderMatRows();pPrev();
+  openModal('mProd');
+}
+function refreshPick(){
   var h='';
-  for(var i=0;i<S.items.length;i++)h+='<option value="'+S.items[i].id+'">'+esc(S.items[i].name)+'</option>';
-  $('pItem').innerHTML=h;
-  syncPUunit();
+  S.items.forEach(function(x){h+='<option value="'+x.id+'">'+esc(x.name)+'</option>';});
+  $('pPick').innerHTML=h||'<option value="">— полка пуста —</option>';
+  updPU();
 }
-function syncPUunit(){
-  var it=findItem($('pItem').value);
-  var opts='<option value="'+(it?it.unit:'шт')+'">'+(it?it.unit:'шт')+'</option>';
-  if(it){
-    if(it.perLen)opts+='<option value="м">м</option>';
-    if(it.perWeight)opts+='<option value="г">г</option>';
-    if(it.perWeight)opts+='<option value="кг">кг</option>';
-    if(it.unit==='г')opts='<option value="г">г</option><option value="кг">кг</option>';
-    if(it.unit==='кг')opts='<option value="кг">кг</option><option value="г">г</option>';
-  }
-  $('pUnit').innerHTML=opts;
+function updPU(){
+  var it=findItem($('pPick').value);
+  if(it){$('pUnit').innerHTML=unitOptsFor(it,it.unit);}
+  else{$('pUnit').innerHTML='<option value="sht">штук</option>';}
 }
-function openProduct(id){
-  pEditId=id||null;
-  var p=id?findProduct(id):null;
-  pDraft=p?{name:p.name,plan:p.plan,planUnit:p.planUnit||'шт',price:p.price,materials:JSON.parse(JSON.stringify(p.materials||[]))}:{name:'',plan:'',planUnit:'шт',price:'',materials:[]};
-  $('pTitle').textContent=p?'Изменить изделие':'Новое изделие';
-  $('pName').value=pDraft.name||'';
-  $('pPlan').value=pDraft.plan!=null?pDraft.plan:'';
-  $('pPlanUnit').value=pDraft.planUnit||'шт';
-  $('pPrice').value=pDraft.price!=null?pDraft.price:'';
-  fillItemSelect();
+function addMatRowSel(){
+  var it=findItem($('pPick').value);
+  if(!it){toast('Сначала положите что-нибудь на полку');return;}
+  var amt=num($('pQty'));
+  if(!(amt>0)){toast('Введите количество');return;}
+  T.matRows.push({itemId:it.id,name:it.name,amount:amt,unit:$('pUnit').value,cost:0});
   $('pQty').value='';
-  renderProductRows();updateProductHints();
-  showPanel('pnProduct');
+  renderMatRows();pPrev();
 }
-function findProduct(id){for(var i=0;i<S.products.length;i++)if(S.products[i].id===id)return S.products[i];return null;}
-function renderProductRows(){
+function delMatRow(i){T.matRows.splice(i,1);renderMatRows();pPrev();}
+function renderMatRows(){
   var h='';
-  for(var i=0;i<pDraft.materials.length;i++){
-    var m=pDraft.materials[i];
-    h+='<div class="prow"><div class="txt">'+esc(m.name)+' — '+esc(qtyStr(m.qty,m.unit))+' — '+fmtMoney(m.cost)+'</div><button class="del" data-i="'+i+'" type="button">✕</button></div>';
-  }
-  if(!pDraft.materials.length)h='<div class="muted" style="margin-top:8px">Материалы пока не добавлены</div>';
-  $('pRows').innerHTML=h;
-  var bs=$('pRows').querySelectorAll('.del');
-  for(var k=0;k<bs.length;k++)bs[k].addEventListener('click',function(){
-    pDraft.materials.splice(parseInt(this.getAttribute('data-i'),10),1);
-    renderProductRows();updateProductHints();
+  T.matRows.forEach(function(r,i){
+    h+='<div class="matRow"><div class="mLine"><b style="flex:1">'+esc(r.name)+'</b><button class="xbtn" onclick="delMatRow('+i+')">✕</button></div>';
+    h+='<div class="mLine"><input class="qty" type="number" inputmode="decimal" value="'+fmtN(r.amount)+'" oninput="editMatRow('+i+',this.value)"><span style="font-size:14px;color:#9A8773">'+unitName(r.unit,r.amount)+'</span></div></div>';
   });
+  $('pRows').innerHTML=h;
 }
-function productCost(){var c=0;for(var i=0;i<pDraft.materials.length;i++)c+=pDraft.materials[i].cost||0;return c;}
-function updateProductHints(){
-  var plan=num(pDraft.plan),price=num(pDraft.price);
-  var pp='';
-  if(plan>0&&price>0)pp='1 '+pDraft.planUnit+' ≈ '+fmtMoney(price/plan);
-  $('pPerPiece').textContent=pp;
-  var cost=productCost(),s='';
-  if(cost>0)s='Себестоимость материалов: '+fmtMoney(cost);
-  if(price>0)s+=(s?';  ':'')+'Прибыль: '+fmtMoney(price-cost);
-  $('pSummary').textContent=s;
+function editMatRow(i,v){var x=parseFloat(v);if(isFinite(x))T.matRows[i].amount=x;pPrev();}
+function matsCost(){var s=0;T.matRows.forEach(function(r){var it=findItem(r.itemId);if(it)s+=avgOf(it)*toPrimary(it,r.amount,r.unit);});return s;}
+function pPrev(){
+  var c=matsCost();
+  var price=num($('pPrice'));
+  var plan=num($('pPlan'));
+  var per=plan>0?price/plan:0;
+  var h='Материалы: '+fmtM(c);
+  if(price>0)h+=' · цена: '+fmtM(price)+(per>0?' (≈ '+fmtM(per)+' за 1 '+unitName($('pPlanU').value,1)+')':'')+' · прибыль: '+fmtM(price-c);
+  $('pMats').textContent='Себестоимость по материалам: '+fmtM(c);
+  $('pPrevLine').textContent=h;
 }
-function addProductMaterial(){
-  var it=findItem($('pItem').value);
-  if(!it){alert('Сначала положите материалы на полку');return;}
-  var q=num($('pQty').value),u=$('pUnit').value;
-  if(!(q>0)){alert('Укажите количество');return;}
-  var un=toUnits(q,u,it);
-  if(un==null){alert('Не могу перевести в '+it.unit+' — заполните метраж/вес у материала на полке');return;}
-  var cost=un*pricePerUnit(it);
-  pDraft.materials.push({name:it.name,qty:un,unit:it.unit,cost:cost,itemId:it.id});
-  $('pQty').value='';
-  renderProductRows();updateProductHints();
-}
-function saveProduct(){
+function saveProd(){
   var name=$('pName').value.trim();
-  if(!name){alert('Напишите название изделия');return;}
-  pDraft.name=name;
-  pDraft.plan=num($('pPlan').value)||null;
-  pDraft.planUnit=$('pPlanUnit').value;
-  pDraft.price=num($('pPrice').value)||null;
-  if(pEditId){var p=findProduct(pEditId);for(var k in pDraft)p[k]=pDraft[k];addHist('Изменили изделие «'+name+'»');}
-  else{pDraft.id=uid();S.products.push(pDraft);addHist('Создали изделие «'+name+'»'+(pDraft.materials.length?' — материалов: '+pDraft.materials.length:''));}
-  save();closeModal();renderAll();
+  if(!name){toast('Введите название изделия');return;}
+  var planQty=num($('pPlan')),planU=$('pPlanU').value,price=num($('pPrice'));
+  var mats=T.matRows.map(function(r){
+    var it=findItem(r.itemId);
+    var cost=it?avgOf(it)*toPrimary(it,r.amount,r.unit):0;
+    return {itemId:r.itemId,name:it?it.name:r.name,amount:r.amount,unit:r.unit,cost:cost};
+  });
+  if(S.editProd){
+    var p=S.editProd;
+    mats.forEach(function(m){
+      var old=null;
+      p.materials.forEach(function(o){if(o.itemId===m.itemId)old=o;});
+      var add=m.amount-(old?old.amount:0);
+      if(add>0.000001){
+        var it=findItem(m.itemId);
+        if(it){
+          deduct(it,add,m.unit);
+          var c=avgOf(it)*toPrimary(it,add,m.unit);
+          it.cost=Math.max(0,it.cost-c);it.taken=(it.taken||0)+toPrimary(it,add,m.unit);
+        }
+      }
+    });
+    p.name=name;p.materials=mats;p.planQty=planQty;p.planUnit=planU;p.price=price;
+    hist('Изменено изделие: '+name);
+  } else {
+    var np={id:uid('p'),name:name,materials:mats,planQty:planQty,planUnit:planU,price:price,photo:null};
+    S.products.push(np);
+    var used=[];
+    mats.forEach(function(m){
+      var it=findItem(m.itemId);if(!it)return;
+      deduct(it,m.amount,m.unit);
+      var c=avgOf(it)*toPrimary(it,m.amount,m.unit);
+      it.cost=Math.max(0,it.cost-c);it.taken=(it.taken||0)+toPrimary(it,m.amount,m.unit);
+      used.push(it.name+' — '+fmtN(m.amount)+' '+unitName(m.unit,m.amount));
+    });
+    hist('Создано изделие: '+name+(used.length?' (списано: '+used.join('; ')+')':''));
+  }
+  closeAll();save();setView('__items');
+}
+function delProd(id){
+  var p=findProd(id);if(!p)return;
+  if(!confirm('Удалить изделие «'+p.name+'»? Материалы на полку не вернутся.'))return;
+  S.products=S.products.filter(function(x){return x.id!==id;});
+  hist('Удалено изделие: '+p.name);
+  closeAll();save();render();
 }
 
 /* ---- копия и восстановление ---- */
-$('btnBackup').addEventListener('click',function(){
-  var blob=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});
+function doBackup(){
+  var d={app:'Полка Lovesheri',v:2,date:new Date().toISOString(),items:S.items,products:S.products,tabs:S.tabs,hist:S.hist};
+  try{localStorage.setItem('pl_backup',JSON.stringify(d));}catch(e){}
+  var blob=new Blob([JSON.stringify(d)],{type:'application/json'});
   var a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);
-  a.download='polka-lovesheri-backup.json';
+  a.href=URL.createObjectURL(blob);a.download='polka-copy.json';
   document.body.appendChild(a);a.click();a.remove();
-});
-$('btnRestore').addEventListener('click',function(){$('restoreFile').click();});
-$('restoreFile').addEventListener('change',function(){
-  var f=this.files&&this.files[0];if(!f)return;
+  toast('Копия сохранена в «Загрузки»');
+}
+function pickRestore(){$('fileRestore').click();}
+$('fileRestore').addEventListener('change',function(ev){
+  var f=ev.target.files[0];if(!f)return;
   var rd=new FileReader();
-  rd.onload=function(){
+  rd.onload=function(e){
     try{
-      var d=JSON.parse(rd.result);
-      if(Array.isArray(d))d={items:d};
-      S.items=d.items||[];S.products=d.products||[];S.history=d.history||[];S.tabs=d.tabs||[];
-      for(var j=0;j<S.items.length;j++)migrateItem(S.items[j]);
-      save();renderAll();alert('Восстановлено: материалов '+S.items.length+', изделий '+S.products.length);
-    }catch(e){alert('Не получилось прочитать файл копии');}
+      var d=JSON.parse(e.target.result);
+      if(tryLoad(d)){save();render();toast('Полка восстановлена ✨');}
+      else toast('В файле не нашлись данные полки');
+    }catch(err){toast('Не удалось прочитать файл');}
   };
-  rd.readAsText(f);this.value='';
+  rd.readAsText(f);
+  ev.target.value='';
 });
 
-/* ---- вкладки-кнопки и прочее ---- */
-$('mPhotoBtn').addEventListener('click',function(){$('mPhotoFile').click();});
-$('mPhotoFile').addEventListener('change',function(){
-  var f=this.files&&this.files[0];if(!f)return;
-  var rd=new FileReader();
-  rd.onload=function(){mPhotoData=rd.result;photoBox(mPhotoData);};
-  rd.readAsDataURL(f);this.value='';
-});
-$('mQty').addEventListener('input',updateUnitPrice);
-$('mCost').addEventListener('input',updateUnitPrice);
-$('mUnit').addEventListener('change',updateUnitPrice);
-$('mTab').addEventListener('change',function(){
-  if(this.value==='__new__'){this.value=S.activeTab?S.activeTab:'';openTabForm(true);}
-});
-$('mCancel').addEventListener('click',closeModal);
-$('mSave').addEventListener('click',saveMaterial);
-$('spQty').addEventListener('input',updateSpendCalc);
-$('spUnit').addEventListener('change',updateSpendCalc);
-$('spCancel').addEventListener('click',closeModal);
-$('spSave').addEventListener('click',saveSpend);
-$('tabCancel').addEventListener('click',function(){if(tabFromMaterial)showPanel('pnMaterial');else closeModal();});
-$('tabSave').addEventListener('click',saveTabForm);
-$('tabAdd').addEventListener('click',function(){openTabForm(false);});
-$('tabEdit').addEventListener('click',function(){renderTabsManager();showPanel('pnTabs');});
-$('tabNewRow').addEventListener('click',function(){openTabForm(false);});
-$('tabsDone').addEventListener('click',closeModal);
-$('pCancel').addEventListener('click',closeModal);
-$('pSave').addEventListener('click',saveProduct);
-$('pAdd').addEventListener('click',addProductMaterial);
-$('pItem').addEventListener('change',syncPUunit);
-$('pName').addEventListener('input',function(){pDraft.name=this.value;});
-$('pPlan').addEventListener('input',function(){pDraft.plan=this.value;updateProductHints();});
-$('pPlanUnit').addEventListener('change',function(){pDraft.planUnit=this.value;updateProductHints();});
-$('pPrice').addEventListener('input',function(){pDraft.price=this.value;updateProductHints();});
-$('search').addEventListener('input',renderCards);
-
-var tops=document.querySelectorAll('.ttab');
-for(var ti=0;ti<tops.length;ti++)tops[ti].addEventListener('click',function(){
-  S.activeTop=this.getAttribute('data-top');
-  var bs=document.querySelectorAll('.ttab');
-  for(var k=0;k<bs.length;k++)bs[k].classList.toggle('active',bs[k]===this);
-  $('secShelf').hidden=S.activeTop!=='shelf';
-  $('secItems').hidden=S.activeTop!=='items';
-  $('secHistory').hidden=S.activeTop!=='history';
-  renderFab();renderCards();
-});
-$('fab').addEventListener('click',function(){
-  if(S.activeTop==='shelf')openMaterial(null);else openProduct(null);
-});
-
+/* ---- старт ---- */
+$('logoBox').innerHTML=CLUB;
 load();
-renderAll();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(function(){});
+render();
+fillProdDatalist();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 </script>
 </body>
 </html>
